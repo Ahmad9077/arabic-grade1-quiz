@@ -3,10 +3,10 @@ import { Art } from '../art/Art'
 import { burst } from '../art/confetti'
 import { useNarrator } from '../audio/NarratorContext'
 import { sfx } from '../audio/sfx'
-import { FORMATS, type Question } from '../data/catalog'
+import type { Question } from '../data/catalog'
 import { TONES, toneStyle } from '../data/tones'
 import { arabicNumber } from '../domain/format'
-import { starsFor } from '../domain/round'
+import { instructionFor, starsFor } from '../domain/round'
 import { doneLine } from '../domain/voice'
 import type { Attempt } from '../hub/bridge'
 import type { Round } from './QuizScreen'
@@ -77,14 +77,14 @@ export function ResultsScreen({ round, attempts, onAgain, onHome }: ResultsProps
           <h2 className="review-title">خلينا نتذكر</h2>
           <ul className="review-list">
             {missed.map((question) => {
-              const art = question.subject ?? (question.format === 'blend' ? '🧩' : question.format === 'copy' ? '✏️' : '💡')
+              const art = question.subject ?? (question.format === 'order' ? '🧩' : question.format === 'copy' ? '✏️' : '💡')
               return (
                 <li key={question.key} className="review-item" style={toneStyle(question.topic)}>
                   <span className="review-art" aria-hidden="true">
                     <Art art={art} />
                   </span>
                   <span className="review-text">
-                    <span className="review-q">{FORMATS[question.format].instruction}</span>
+                    <span className="review-q">{instructionFor(question)}</span>
                     <span className="review-fact">{question.note}</span>
                   </span>
                 </li>

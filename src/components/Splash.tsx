@@ -1,7 +1,7 @@
 import { Art } from '../art/Art'
 import { BigButton, PreviewBadge, order } from './ui'
 
-const ORBIT = ['🦌', 'txt:غ', '🐘', 'txt:ق', '📖', 'txt:م', '🌴', 'txt:ي']
+const ORBIT = ['✏️', 'txt:قَلَم', '🏠', 'txt:أَمَل', '👫', 'txt:نَحْنُ', '🔺', 'txt:أَنَا']
 
 export function Splash({ onStart }: { onStart: () => void }) {
   return (
@@ -39,7 +39,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
       </div>
 
       <p className="splash-tagline rise" style={order(0, { '--base-delay': '450ms' })}>
-        نتدرب معا على حروف اللغة العربية للصف الأول
+        نتدرب معا على دروس اللغة العربية للصف الأول
       </p>
 
       <div className="rise" style={order(0, { '--base-delay': '700ms' })}>

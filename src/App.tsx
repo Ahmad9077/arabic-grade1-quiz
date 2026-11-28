@@ -104,7 +104,7 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
   return (
     <NarratorContext.Provider value={narrator}>
       <div className="paper" aria-hidden="true">
-        {['غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ي'].map((glyph, n) => (
+        {['ع', 'م', 'أ', 'ن', 'ح', 'ق', 'ب', 'س'].map((glyph, n) => (
           <span key={n} className={`float-glyph glyph-${n + 1}`}>
             {glyph}
           </span>

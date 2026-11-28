@@ -32,7 +32,7 @@ SETTINGS = {'stability': 0.5, 'similarity_boost': 0.8, 'style': 0.2}
 # Explanations and single letters are read a little slower so a young learner can follow them.
 SPEED = {
     # Words are read a little slower so heavy letters (ص ض ط ظ) keep their weight.
-    'fs/name/': 0.9, 'fs/starts/': 0.9, 'fs/word/': 0.85, 'fs/blend/': 0.85, 'fs/sentence/': 0.82,
+    'fs/word/': 0.85, 'fs/sentence/': 0.82, 'fs/stem/': 0.85,
     'ar/q/': 0.94, 'ar/ui/': 0.96,
 }
 SAFETY_MARGIN = 400

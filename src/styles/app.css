@@ -3258,3 +3258,369 @@ p {
     font-size: 3.4rem;
   }
 }
+
+/* ── The third test: the lessons «مع حمد قلم» and «أنا أمل», «أنا» and «نحن» ──────────────
+   Sentences and questions are read in the book's naskh with their short vowels; a gap is a
+   dashed box that takes the chosen word. Pictures of the lessons' people are emoji scenes. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.stage.has-both {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.prompt-line {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-reading);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.9;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gap-box {
+  display: inline-block;
+  min-width: 2.6em;
+  min-height: 1.5em;
+  margin: 0 0.15em;
+  padding: 0 0.25em;
+  border: 3px dashed var(--tone);
+  border-radius: 14px;
+  background: var(--tint);
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.gap-box.is-filled {
+  border-style: solid;
+}
+
+.gap-box.is-good {
+  border-color: var(--good);
+  background: var(--good-tint);
+  color: var(--good-deep);
+}
+
+.gap-box.is-miss {
+  border-color: var(--miss);
+  background: var(--miss-tint);
+  color: var(--miss-deep);
+}
+
+/* The big word to find again, and the shape to match. */
+.subject-text .subject-art {
+  font-size: 4.2rem;
+}
+
+.subject-shape .subject-art {
+  width: 132px;
+  height: 132px;
+  padding: 10px;
+  border: var(--edge);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+
+.has-both .subject-picture .subject-art {
+  font-size: 88px;
+}
+
+/* A person and what goes with them: the person large, the thing beside their hand. */
+.art-scene {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: var(--font-emoji);
+  line-height: 1;
+}
+
+.scene-main {
+  font-size: 1em;
+  letter-spacing: -0.12em;
+  white-space: nowrap;
+}
+
+/* The thing sits at the person's side, low, as if held: it never widens the picture. */
+.scene-prop {
+  position: absolute;
+  bottom: -0.04em;
+  inset-inline-end: -0.3em;
+  font-size: 0.55em;
+}
+
+/* A plural: four of the same thing, a little apart. */
+.art-many {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.04em 0.1em;
+  font-family: var(--font-emoji);
+  font-size: 0.46em;
+  line-height: 1.05;
+}
+
+/* Drawn shapes take the lesson's colour. */
+.art-shape {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
+
+.art-shape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shape-body {
+  fill: var(--tint);
+  stroke: var(--deep);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.is-face .shape-body {
+  fill: #d7c6ee;
+}
+
+.shape-face circle {
+  fill: var(--ink);
+}
+
+.shape-face path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.subject-shape .art-shape {
+  width: 100%;
+  height: 100%;
+}
+
+/* Choices: words in the reading font, pictures, scenes, groups and shapes, across the box. */
+.paper-box > .options {
+  width: min(100%, 700px);
+}
+
+.question-pick .option-text .option-art {
+  font-family: var(--font-reading);
+  font-size: clamp(2rem, 9vw, 2.9rem);
+}
+
+.option-scene .option-art {
+  font-size: 92px;
+}
+
+.option-many .option-art {
+  font-size: 104px;
+}
+
+.option-shape .option-art {
+  font-size: 92px;
+}
+
+.options.count-4.holds-option-picture .option-slot,
+.options.count-4.holds-option-shape .option-slot {
+  flex-basis: calc(50% - 12px);
+}
+
+/* «أرتب»: the line the sentence is built on, and the words to tap. */
+.order-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.order-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px 10px;
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px 8px;
+  border-bottom: 3px solid var(--rule-blue);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, transparent calc(100% - 3px), var(--rule-blue) calc(100% - 3px)),
+    #ffffff;
+}
+
+.order-line.is-good {
+  background: var(--good-tint);
+  box-shadow: 0 0 0 3px var(--good);
+}
+
+.order-line.is-miss {
+  background: var(--miss-tint);
+  box-shadow: 0 0 0 3px var(--miss);
+}
+
+.order-gap {
+  width: 3.4em;
+  height: 1.6em;
+  border: 3px dashed var(--tone);
+  border-radius: 12px;
+  font-family: var(--font-reading);
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  opacity: 0.55;
+}
+
+.order-word,
+.order-tile {
+  padding: 0 0.4em;
+  border: var(--edge);
+  border-radius: 14px;
+  color: var(--ink);
+  font-family: var(--font-reading);
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.order-word {
+  border-color: var(--deep);
+  background: var(--tint);
+}
+
+.order-end {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.order-stop {
+  align-self: flex-end;
+  font-family: var(--font-reading);
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.order-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  min-height: 70px;
+}
+
+.order-tile {
+  background: var(--paper);
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.order-tile.is-used {
+  visibility: hidden;
+}
+
+.feedback-note.is-plain {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.feedback-answer.option-scene,
+.feedback-answer.option-many,
+.feedback-answer.option-shape {
+  font-size: 64px;
+}
+
+@media (max-width: 480px) {
+  .has-both .subject-picture .subject-art {
+    font-size: 72px;
+  }
+
+  .subject-shape .subject-art {
+    width: 108px;
+    height: 108px;
+  }
+
+  .option-scene .option-art,
+  .option-shape .option-art {
+    font-size: 76px;
+  }
+
+  .option-many .option-art {
+    font-size: 88px;
+  }
+
+  .order-line {
+    min-height: 78px;
+    gap: 8px 6px;
+  }
+
+  .order-gap {
+    width: 2.5em;
+  }
+}
+
+@media (min-width: 760px) {
+  .prompt-line {
+    font-size: 3rem;
+  }
+
+  .subject-text .subject-art {
+    font-size: 5.6rem;
+  }
+
+  .subject-shape .subject-art {
+    width: 170px;
+    height: 170px;
+  }
+
+  .has-both .subject-picture .subject-art {
+    font-size: 120px;
+  }
+
+  .question-pick .option-text .option-art {
+    font-size: 3.4rem;
+  }
+
+  .option-scene .option-art,
+  .option-shape .option-art {
+    font-size: 120px;
+  }
+
+  .option-many .option-art {
+    font-size: 140px;
+  }
+
+  .options.count-4.holds-option-picture .option-slot,
+  .options.count-4.holds-option-shape .option-slot {
+    flex-basis: calc(25% - 12px);
+    max-width: calc(25% - 9px);
+  }
+
+  .order-gap,
+  .order-word,
+  .order-tile,
+  .order-stop {
+    font-size: 2.9rem;
+  }
+
+  .order-line {
+    min-height: 120px;
+  }
+}

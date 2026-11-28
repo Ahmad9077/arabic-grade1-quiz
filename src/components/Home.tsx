@@ -42,7 +42,7 @@ export function Home({ progress, muted, onToggleSound, onOpenTopic, onStartTest 
 
         <h2 className="section-title rise" style={order(1)}>
           أسئلة الاختبار
-          <span className="section-sub">الوحدة الثالثة · كتاب الجزء الثاني ص ١٤٥–١٩٦ · الأحد ٢٢ نوفمبر</span>
+          <span className="section-sub">الدرس الأول ص ٢٠٦–٢١١ · الدرس الثاني ص ٢٢٢–٢٢٧ · السلامة اللغوية ص ٢٣٦ و٢٥٣</span>
         </h2>
 
         <div className="topic-grid">

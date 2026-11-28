@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test'
-import { practiceSize } from '../../src/domain/round'
+import { TEST_SIZE, practiceSize } from '../../src/domain/round'
 import { answer, current, start } from './helpers'
 
 // Visual review captures: run with SCREENS=1 npx playwright test screens
 // (SCREENS_TOPIC picks one lesson; by default every lesson and the mock test).
 test.skip(!process.env.SCREENS, 'screenshots only on request')
 
-const TOPICS = process.env.SCREENS_TOPIC ? [process.env.SCREENS_TOPIC] : ['picture', 'sound', 'missing', 'blend', 'handwriting']
+const TOPICS = process.env.SCREENS_TOPIC ? [process.env.SCREENS_TOPIC] : ['understand', 'sentences', 'vocab', 'rhetoric', 'pronouns', 'handwriting']
 
 test('capture the splash, home and results', async ({ page }, info) => {
   test.setTimeout(120_000)
@@ -18,7 +18,7 @@ test('capture the splash, home and results', async ({ page }, info) => {
   await page.waitForTimeout(1200)
   await shot('2-home')
   await page.locator('.test-banner').click()
-  for (let n = 0; n < 12; n += 1) {
+  for (let n = 0; n < TEST_SIZE; n += 1) {
     await page.waitForTimeout(500)
     if (n === 0) await page.screenshot({ path: `test-results/screens/${info.project.name}-3-test-first.png` })
     await answer(page, n % 4 !== 3)

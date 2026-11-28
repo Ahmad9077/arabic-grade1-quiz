@@ -4,10 +4,10 @@ import { celebrate } from '../art/confetti'
 import { useNarrator } from '../audio/NarratorContext'
 import type { Cue } from '../audio/player'
 import { sfx } from '../audio/sfx'
-import { CHEERS, FORMATS, joinedPieces, lettersOf, roundClips, shown, type Line as Spoken, type Option, type Question } from '../data/catalog'
+import { CHEERS, GAP, bare, roundClips, shown, type Line as Spoken, type Option, type Question } from '../data/catalog'
 import { TONES, toneStyle, type ToneId } from '../data/tones'
 import { arabicNumber } from '../domain/format'
-import { arrangeOptions, testSlot } from '../domain/round'
+import { arrangeOptions, instructionFor, scrambleWords, testSlot } from '../domain/round'
 import { cheerFor, explainClips, kindWord, sayLine } from '../domain/voice'
 import type { Attempt } from '../hub/bridge'
 import { TraceBoard } from './TraceBoard'
@@ -39,7 +39,6 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
   const [phase, setPhase] = useState<Phase>('asking')
   const [chosen, setChosen] = useState<string | null>(null)
   const [attempts, setAttempts] = useState<Attempt[]>([])
-  const [speakingOption, setSpeakingOption] = useState<string | null>(null)
   // What was said after the answer: the cheer or the kind word, then what «إعادة» replays.
   const [said, setSaid] = useState<{ line: Spoken; replay: Cue[] }>({ line: CHEERS[0]!, replay: [] })
   const streak = useRef(0)
@@ -49,19 +48,11 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
 
   const question = round.questions[index]!
   const options = useMemo(() => arrangeOptions(question), [question])
-  const info = FORMATS[question.format]
   const slot = round.kind === 'test' ? testSlot(index) : null
   const tone = round.kind === 'test' ? question.topic : round.tone
   const correctOption = question.options.find((option) => option.id === question.answer)
   const revealCues: Cue[] = question.reveal.map((id, n) => ({ clip: id, gap: n === 0 ? 300 : 220 }))
-  // After the question, each picture's name is read while its tile lights up.
-  const askCues = useMemo<Cue[]>(
-    () => [
-      ...question.ask.map((id, n) => ({ clip: id, gap: n === 0 ? 0 : 160, onStart: () => setSpeakingOption(null) })),
-      ...options.flatMap((option) => (option.clip ? [{ clip: option.clip, gap: 320, onStart: () => setSpeakingOption(option.id) }] : [])),
-    ],
-    [question, options],
-  )
+  const askCues = useMemo<Cue[]>(() => question.ask.map((id, n) => ({ clip: id, gap: n === 0 ? 0 : 160 })), [question])
 
   // Load every clip of the round up front, so no question waits for its audio.
   useEffect(() => {
@@ -75,9 +66,7 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
       ...(slot?.first ? [{ clip: sayLine(`part-${slot.part}` as 'part-1').clip, gap: 300 }] : []),
     ]
     const opening = before.length > 0 ? [...before, { ...askCues[0]!, gap: 500 }, ...askCues.slice(1)] : askCues
-    const timer = window.setTimeout(() => {
-      void narrator.play(opening).then(() => setSpeakingOption(null))
-    }, ASK_DELAY_MS)
+    const timer = window.setTimeout(() => void narrator.play(opening), ASK_DELAY_MS)
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the intro plays once, before question one
   }, [askCues, narrator])
@@ -102,14 +91,13 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
   }, [phase])
 
   function replay() {
-    void narrator.play(phase === 'asking' ? askCues : said.replay).then(() => setSpeakingOption(null))
+    void narrator.play(phase === 'asking' ? askCues : said.replay)
   }
 
   function settle(correct: boolean, chosenId: string, anchor?: HTMLElement | null) {
     setPhase('answered')
-    setSpeakingOption(null)
     setAttempts((list) => [...list, { questionKey: question.key, chosen: chosenId, correct }])
-    // A miss explains the answer: how to find the picture, the letter, the word or the sentence.
+    // A miss explains the answer: the word, or the sentence it makes.
     const explainCues: Cue[] = explainClips(question).map((id, n) => ({ clip: id, gap: n === 0 ? 300 : 220 }))
     if (correct) {
       sfx.correct()
@@ -148,11 +136,12 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
 
   const lastCorrect = attempts.at(-1)?.correct ?? false
   const answered = phase === 'answered'
+  const chosenOption = question.options.find((option) => option.id === chosen)
 
   function optionState(option: Option): string {
     const isChosen = chosen === option.id
     const isAnswer = option.id === question.answer
-    if (!answered) return speakingOption === option.id ? 'is-speaking' : ''
+    if (!answered) return ''
     if (isChosen) return isAnswer ? 'is-correct' : 'is-wrong'
     return isAnswer ? 'is-reveal' : 'is-dim'
   }
@@ -163,30 +152,6 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
       else tileRefs.current.delete(id)
     }
   }
-
-  // The letter written in the box or the gap: the child's, then the answer.
-  const written = answered ? (chosen ?? question.answer) : null
-  const writtenTone = answered ? (lastCorrect ? 'good' : 'miss') : null
-
-  const keys = (
-    <div className="letter-keys" dir="rtl">
-      {options.map((option, n) => (
-        <button
-          key={option.id}
-          ref={tileRef(option.id)}
-          type="button"
-          className={`letter-key press rise ${optionState(option)}`}
-          style={order(n, { '--base-delay': '160ms' })}
-          onClick={() => answer(option)}
-          disabled={answered}
-          aria-label={option.label}
-          data-option={option.id}
-        >
-          {option.id}
-        </button>
-      ))}
-    </div>
-  )
 
   return (
     <main className={`screen quiz-screen ${answered ? 'has-feedback' : ''}`} style={toneStyle(tone)}>
@@ -221,7 +186,7 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
         <div className="paper-head">
           <div className="paper-line">
             {slot ? <span className="paper-part">{slot.title}:</span> : null}
-            <h1 className="paper-instruction">{info.instruction}</h1>
+            <h1 className="paper-instruction">{instructionFor(question)}</h1>
           </div>
           <div className="paper-help">
             <SpeakerButton onClick={replay} />
@@ -243,48 +208,24 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
             />
           ) : null}
 
-          {question.format === 'letter-sound' ? (
-            <div className="missing-board">
-              <span className="missing-picture pop" aria-hidden="true">
-                <Art art={question.subject ?? ''} />
-              </span>
-              <span className={`sound-box ${written ? `is-filled is-${writtenTone} pop` : ''}`} aria-label={written ? `حرف ${written}` : 'المربع فاضي'}>
-                {written ?? ''}
-              </span>
-              {keys}
-            </div>
-          ) : null}
-
-          {question.format === 'missing' && question.word !== undefined && question.gap !== undefined ? (
-            <div className="missing-board">
-              <span className="missing-picture pop" aria-hidden="true">
-                <Art art={question.subject ?? ''} />
-              </span>
-              <GapWord word={question.word} index={question.gap} filled={written} tone={writtenTone} />
-              {keys}
-            </div>
+          {question.kind === 'order' && question.words ? (
+            <OrderBoard key={question.key} words={question.words} answered={answered} good={lastCorrect} onDone={(built, anchor) => settle(built === question.answer, built, anchor)} />
           ) : null}
 
           {question.kind === 'pick' ? (
             <>
-              {question.format === 'blend' && question.syllables ? (
-                <div className="build-row pop" dir="rtl" aria-label={`${question.syllables.join(' و ')}`}>
-                  {question.syllables.map((syllable, n) => (
-                    <span key={n} className="build-group">
-                      {n > 0 ? <span className="build-sign">+</span> : null}
-                      <span className="build-tile rise" style={order(n, { '--base-delay': '120ms' })}>
-                        {syllable}
+              {question.subject || question.prompt ? (
+                <div className={`stage ${question.subject && question.prompt ? 'has-both' : ''}`}>
+                  {question.subject ? (
+                    <div className={`subject pop ${subjectKind(question.subject)}`} style={order(0, { '--base-delay': '80ms' })} aria-hidden="true">
+                      <span className="subject-art">
+                        <Art art={question.subject} />
                       </span>
-                    </span>
-                  ))}
-                  <span className="build-sign">=</span>
-                  <span className={`build-answer ${answered ? `is-filled is-${lastCorrect ? 'good' : 'miss'}` : ''}`}>{answered && correctOption ? correctOption.label : ''}</span>
-                </div>
-              ) : question.subject ? (
-                <div className={`subject pop ${question.subject.startsWith('txt:') ? 'subject-text' : 'subject-picture'}`} style={order(0, { '--base-delay': '80ms' })} aria-hidden="true">
-                  <span className="subject-art">
-                    <Art art={question.subject} />
-                  </span>
+                    </div>
+                  ) : null}
+                  {question.prompt ? (
+                    <Prompt text={question.prompt} filled={answered ? fillText(chosenOption ?? correctOption) : null} tone={answered ? (lastCorrect ? 'good' : 'miss') : null} />
+                  ) : null}
                 </div>
               ) : null}
               <div className={`options holds-${optionKind(options[0]?.art ?? '')} count-${options.length}`} dir="rtl">
@@ -328,16 +269,14 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
               </span>
             )}
             <div className="feedback-titles">
-              {lastCorrect ? (
-                <p className="feedback-title">{shown(said.line.text)}</p>
-              ) : question.kind === 'trace' ? (
+              {lastCorrect || question.kind === 'trace' ? (
                 <p className="feedback-title">{shown(said.line.text)}</p>
               ) : (
                 <>
                   <p className="feedback-encourage">{shown(said.line.text)}</p>
                   <p className="feedback-title">الجواب الصحيح:</p>
-                  {question.format === 'pic-for-letter' && correctOption ? (
-                    <span className="feedback-answer" aria-label={correctOption.label}>
+                  {correctOption && !correctOption.art.startsWith('txt:') ? (
+                    <span className={`feedback-answer ${optionKind(correctOption.art)}`} aria-label={correctOption.label}>
                       <Art art={correctOption.art} />
                     </span>
                   ) : null}
@@ -345,8 +284,8 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
               )}
             </div>
           </div>
-          <p className="feedback-note" dir="rtl">
-            <FeedbackNote question={question} />
+          <p className={`feedback-note ${question.topic === 'rhetoric' ? 'is-plain' : ''}`} dir="rtl">
+            {question.note}
           </p>
           <div className="feedback-actions">
             <SpeakerButton onClick={() => void narrator.play(said.replay)} label="إعادة" />
@@ -378,35 +317,112 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
   )
 }
 
-/** The answer in words: the word with its letter in colour, the joined word, or the sentence. */
-function FeedbackNote({ question }: { question: Question }) {
-  if (question.format === 'missing' && question.word !== undefined && question.gap !== undefined) {
-    const pieces = joinedPieces(lettersOf(question.word))
-    return (
-      <>
-        {pieces.slice(0, question.gap).join('')}
-        <span className="first-letter">{pieces[question.gap]}</span>
-        {pieces.slice(question.gap + 1).join('')}
-      </>
-    )
-  }
-  if (question.format === 'letter-sound' && question.word) {
-    const pieces = joinedPieces(lettersOf(question.word))
-    return (
-      <>
-        <span className="first-letter">{pieces[0]}</span>
-        {pieces.slice(1).join('')}
-        <span className="note-sep"> ← </span>
-        <span className="first-letter">{question.answer}</span>
-      </>
-    )
-  }
-  return <>{question.note}</>
+/** The word that goes into a sentence's gap: a word choice as written, a picture by its name. */
+function fillText(option: Option | undefined): string | null {
+  if (!option) return null
+  return option.art.startsWith('txt:') ? option.art.slice(4) : option.label
 }
 
-/** Letters and words are set in the reading font; pictures are emoji. */
+/** The sentence or question to read, with its gap as a dashed box until it is filled. */
+function Prompt({ text, filled, tone }: { text: string; filled: string | null; tone: 'good' | 'miss' | null }) {
+  const [before, after] = text.includes(GAP) ? text.split(GAP) : [text, null]
+  return (
+    <p className="prompt-line pop" dir="rtl" style={order(1, { '--base-delay': '100ms' })}>
+      {before}
+      {after !== null ? (
+        <>
+          <span className={`gap-box ${filled ? `is-filled is-${tone} pop` : ''}`} aria-label={filled ? bare(filled) : 'فراغ'}>
+            {filled ?? '\u00a0'}
+          </span>
+          {after}
+        </>
+      ) : null}
+    </p>
+  )
+}
+
+/**
+ * «أرتب»: the sentence's words, shuffled; each tap moves one onto the line, from the right.
+ * A word on the line goes back with a tap until the last one is placed: then it is marked.
+ */
+function OrderBoard({ words, answered, good, onDone }: { words: string[]; answered: boolean; good: boolean; onDone: (built: string, anchor: HTMLElement | null) => void }) {
+  const tiles = useMemo(() => scrambleWords(words), [words])
+  const [placed, setPlaced] = useState<number[]>([])
+  const lineRef = useRef<HTMLDivElement>(null)
+
+  function put(tile: number) {
+    if (answered || placed.includes(tile)) return
+    sfx.tap()
+    const next = [...placed, tile]
+    setPlaced(next)
+    if (next.length === tiles.length) onDone(next.map((n) => bare(tiles[n]!)).join(' '), lineRef.current)
+  }
+
+  function takeBack(at: number) {
+    if (answered) return
+    sfx.tap()
+    setPlaced(placed.filter((_, n) => n !== at))
+  }
+
+  return (
+    <div className="order-board">
+      <div ref={lineRef} className={`order-line ${answered ? (good ? 'is-good' : 'is-miss') : ''}`} dir="rtl" aria-label="الجملة">
+        {words.map((_, n) => {
+          const tile = placed[n]
+          const slot =
+            tile === undefined ? (
+              <span key={`gap-${n}`} className="order-gap" aria-hidden="true" />
+            ) : (
+              <button key={`word-${tile}`} type="button" className="order-word pop" onClick={() => takeBack(n)} disabled={answered} aria-label={`${bare(tiles[tile]!)}، نرجعها`}>
+                {tiles[tile]}
+              </button>
+            )
+          // The full stop stays with the last word, never alone on a line.
+          return n < words.length - 1 ? (
+            slot
+          ) : (
+            <span key="end" className="order-end">
+              {slot}
+              <span className="order-stop" aria-hidden="true">
+                .
+              </span>
+            </span>
+          )
+        })}
+      </div>
+      <div className="order-tiles" dir="rtl">
+        {tiles.map((word, n) => (
+          <button
+            key={n}
+            type="button"
+            className={`order-tile press rise ${placed.includes(n) ? 'is-used' : ''}`}
+            style={order(n, { '--base-delay': '140ms' })}
+            onClick={() => put(n)}
+            disabled={answered || placed.includes(n)}
+            aria-label={bare(word)}
+            data-word={bare(word)}
+          >
+            {word}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** Words are set in the reading font; scenes, groups and shapes have their own frames. */
 export function optionKind(art: string): string {
-  return art.startsWith('txt:') ? 'option-text' : 'option-picture'
+  if (art.startsWith('txt:')) return 'option-text'
+  if (art.startsWith('scene:')) return 'option-scene'
+  if (art.startsWith('many:')) return 'option-many'
+  if (art.startsWith('shape:') || art.startsWith('face:')) return 'option-shape'
+  return 'option-picture'
+}
+
+function subjectKind(art: string): string {
+  if (art.startsWith('txt:')) return 'subject-text'
+  if (art.startsWith('shape:')) return 'subject-shape'
+  return 'subject-picture'
 }
 
 /** A hand-drawn ring, like the pen circle on a marked test paper. */
@@ -415,19 +431,5 @@ function InkRing({ tone }: { tone: 'good' | 'miss' }) {
     <svg className={`ink-ring ink-${tone}`} viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">
       <path d="M58 7 C 24 6, 4 24, 6 50 C 8 79, 34 95, 64 94 C 96 93, 115 74, 114 49 C 113 24, 90 8, 54 9 C 42 10, 32 13, 25 18" pathLength="100" />
     </svg>
-  )
-}
-
-/** A word with one letter missing: its neighbours keep their joined shapes around a dashed box. */
-function GapWord({ word, index, filled, tone }: { word: string; index: number; filled: string | null; tone: 'good' | 'miss' | null }) {
-  const letters = lettersOf(word)
-  // The written letter takes the shape it has in the word.
-  const pieces = joinedPieces(filled ? letters.map((char, n) => (n === index ? filled : char)) : letters)
-  return (
-    <span className="gap-word pop" dir="rtl" role="img" aria-label={filled ? word : 'كلمة ناقصها حرف'}>
-      <span>{pieces.slice(0, index).join('')}</span>
-      <span className={`gap-slot ${filled ? `is-filled is-${tone}` : ''}`}>{filled ? pieces[index] : ' '}</span>
-      <span>{pieces.slice(index + 1).join('')}</span>
-    </span>
   )
 }

@@ -59,7 +59,7 @@ test('the sound comes back with the first tap after leaving the browser', async 
   await expect.poll(async () => (await sound(page)).played.filter((p) => p.ended).length, { timeout: 15_000 }).toBeGreaterThan(0)
 
   await leaveAndComeBack(page)
-  await page.locator('.topic-card[data-topic="picture"]').click()
+  await page.locator('.topic-card[data-topic="understand"]').click()
 
   // A fresh sound context, the old one closed, and the question is said in full.
   await expect.poll(async () => (await sound(page)).states, { timeout: 10_000 }).toEqual(['closed', 'running'])
@@ -73,7 +73,7 @@ test('the sound comes back with the first tap after leaving the browser', async 
 
 test('leaving in the middle of a sentence stops it, and the speaker button says it again on return', async ({ page }) => {
   await start(page)
-  await page.locator('.topic-card[data-topic="missing"]').click()
+  await page.locator('.topic-card[data-topic="pronouns"]').click()
   await expect.poll(async () => (await sound(page)).played.length, { timeout: 15_000 }).toBeGreaterThan(1)
 
   await leaveAndComeBack(page)
@@ -95,7 +95,7 @@ test('leaving while the sounds are still loading: they load again and play on re
     await route.continue()
   })
   await start(page)
-  await page.locator('.topic-card[data-topic="picture"]').click()
+  await page.locator('.topic-card[data-topic="understand"]').click()
   await leaveAndComeBack(page)
   await page.locator('section.question .speaker-button').first().click()
   await expect.poll(async () => (await sound(page)).played.filter((p) => p.ctx > 0 && p.ended).length, { timeout: 20_000 }).toBeGreaterThan(0)
@@ -146,7 +146,7 @@ test.describe('under the iPhone and iPad rule for sound', () => {
     await expect.poll(async () => (await sound(page)).played.filter((p) => p.ended).length, { timeout: 15_000 }).toBeGreaterThan(0)
 
     await leaveAndComeBack(page)
-    await page.locator('.topic-card[data-topic="picture"]').tap()
+    await page.locator('.topic-card[data-topic="understand"]').tap()
     // The question is said, to its end.
     await expect.poll(async () => (await sound(page)).played.filter((p) => p.ended).length, { timeout: 15_000 }).toBeGreaterThan(1)
 

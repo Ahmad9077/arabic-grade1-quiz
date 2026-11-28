@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import { QUESTIONS, lettersOf, type Question } from '../../src/data/catalog'
+import { QUESTIONS, bare, type Question } from '../../src/data/catalog'
 
 export async function start(page: Page, path = '/') {
   await page.goto(path)
@@ -71,22 +71,19 @@ export async function answer(page: Page, correct: boolean): Promise<Question> {
         await page.waitForTimeout(1300)
       }
     }
+  } else if (question.kind === 'order') {
+    // The sentence's words in their order, or the same words the other way round.
+    const words = question.words!.map((word) => bare(word.replace(/\.$/, '')))
+    for (const word of correct ? words : [...words].reverse()) await section.locator(`.order-tile[data-word="${word}"]`).click()
   } else {
-    // A picture, a word or a letter key: the right one, or any other.
+    // A picture or a word: the right one, or any other.
     const tiles = section.locator('[data-option]')
     const ids = await tiles.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-option') ?? ''))
-    const answerId = rightOption(question, ids)
-    const id = correct ? answerId : ids.find((entry) => entry !== answerId)!
+    const id = correct ? question.answer : ids.find((entry) => entry !== question.answer)!
     await section.locator(`[data-option="${id}"]`).click()
   }
   await expect(page.locator('.feedback')).toBeVisible()
   return question
-}
-
-/** A picture question's answer is drawn per round: the only picture whose word starts with the letter. */
-function rightOption(question: Question, ids: string[]): string {
-  if (question.format !== 'pic-for-letter') return question.answer
-  return ids.find((id) => lettersOf(id)[0] === question.letter)!
 }
 
 export async function noHorizontalScroll(page: Page) {

@@ -1,4 +1,4 @@
-import { FORMATS, PART_TITLES, QUESTIONS, SENTENCES, type Format, type Option, type Question, type Random, type TopicId } from '../data/catalog'
+import { FORMATS, PART_TITLES, QUESTIONS, type Format, type Option, type Question, type Random, type TopicId } from '../data/catalog'
 import { shuffle } from './variety'
 import { voiceQuestion } from './voice'
 
@@ -6,35 +6,34 @@ export type { Random }
 export { shuffle }
 
 export const PRACTICE_SIZE = 8
-/** Copying a sentence takes a while: a writing round is shorter. */
-const PRACTICE_SIZES: Partial<Record<TopicId, number>> = { handwriting: 4 }
+/** Copying a sentence takes a while: a writing round is shorter. The vocabulary pages hold five questions. */
+const PRACTICE_SIZES: Partial<Record<TopicId, number>> = { handwriting: 4, vocab: 5 }
 
 export function practiceSize(topic: TopicId): number {
   return PRACTICE_SIZES[topic] ?? PRACTICE_SIZE
 }
 
-/** The mock test, in the order of the school's card: «السؤال الأول» to «السؤال الخامس». */
+/** One question of the mock test: any of these styles. */
 export interface Slot {
-  format: Format
-  /** Only questions whose key is one of these. */
-  keys?: string[]
+  formats: Format[]
 }
 
-const BOOK_SENTENCES = SENTENCES.filter((entry) => entry.page).map((entry) => `handwriting:${entry.id}`)
-
+/** The mock test, in the book's order: «السؤال الأول» to «السؤال السادس». */
 export const TEST_PLAN: Slot[] = [
-  { format: 'pic-for-letter' },
-  { format: 'pic-for-letter' },
-  { format: 'pic-for-letter' },
-  { format: 'letter-sound' },
-  { format: 'letter-sound' },
-  { format: 'letter-sound' },
-  { format: 'missing' },
-  { format: 'missing' },
-  { format: 'missing' },
-  { format: 'blend' },
-  { format: 'blend' },
-  { format: 'copy', keys: BOOK_SENTENCES },
+  { formats: ['completion'] },
+  { formats: ['scene'] },
+  { formats: ['question'] },
+  { formats: ['same'] },
+  { formats: ['order'] },
+  { formats: ['fill'] },
+  { formats: ['plural-pic', 'plural-word'] },
+  { formats: ['synonym'] },
+  { formats: ['odd-shape', 'like-shape'] },
+  { formats: ['odd-one'] },
+  { formats: ['find'] },
+  { formats: ['pronoun'] },
+  { formats: ['pronoun'] },
+  { formats: ['copy'] },
 ]
 
 export const TEST_SIZE = TEST_PLAN.length
@@ -60,7 +59,7 @@ export function questionsFor(topic: TopicId): Question[] {
   return QUESTIONS.filter((question) => question.topic === topic)
 }
 
-/** The question with this round's own draw of pictures or keys. */
+/** The question with this round's own draw of pictures or words. */
 export function dressQuestion(question: Question, random: Random = Math.random): Question {
   if (!question.vary) return question
   return { ...question, ...question.vary(random) }
@@ -73,7 +72,7 @@ export function buildPractice(
   random: Random = Math.random,
 ): Question[] {
   const chosen = orderQuestions(questionsFor(topic), preferredKeys, recentKeys, random).slice(0, practiceSize(topic))
-  return dressRound(spreadLetters(chosen), random)
+  return dressRound(spreadFocus(chosen), random)
 }
 
 export function buildTest(
@@ -83,11 +82,11 @@ export function buildTest(
 ): Question[] {
   const chosen: Question[] = []
   for (const slot of TEST_PLAN) {
-    const pool = QUESTIONS.filter((question) => question.format === slot.format && (!slot.keys || slot.keys.includes(question.key)) && !chosen.includes(question))
+    const pool = QUESTIONS.filter((question) => slot.formats.includes(question.format) && !chosen.includes(question))
     const ordered = orderQuestions(pool, preferredKeys, recentKeys, random)
-    // Each letter once across the test where the bank allows it.
-    const letters = new Set(chosen.map((question) => question.letter).filter(Boolean))
-    const pick = ordered.find((question) => !question.letter || !letters.has(question.letter)) ?? ordered[0]
+    // Each sentence or word once across the test where the bank allows it.
+    const seen = new Set(chosen.map((question) => question.focus).filter(Boolean))
+    const pick = ordered.find((question) => !question.focus || !seen.has(question.focus)) ?? ordered[0]
     if (pick) chosen.push(pick)
   }
   return dressRound(chosen, random)
@@ -106,31 +105,48 @@ function dressRound(questions: Question[], random: Random): Question[] {
 }
 
 /**
- * A practice round never asks about the same letter twice running. The order otherwise stays as
- * chosen: questions not seen lately open the round, so it never starts with the one just done.
+ * A practice round never asks about the same sentence or word twice running. The order otherwise
+ * stays as chosen: questions not seen lately open the round, so it never starts with the one just done.
  */
-function spreadLetters(questions: Question[]): Question[] {
+function spreadFocus(questions: Question[]): Question[] {
   const result: Question[] = []
   const pool = [...questions]
   while (pool.length > 0) {
     const last = result.at(-1)
-    const index = pool.findIndex((question) => !last?.letter || question.letter !== last.letter)
+    const index = pool.findIndex((question) => !last?.focus || question.focus !== last.focus)
     result.push(...pool.splice(index === -1 ? 0 : index, 1))
   }
   return result
 }
 
-/** The test's heading for question `index`: «السؤال الأول» and the book's instruction. */
-export function testSlot(index: number): { part: number; title: string; instruction: string; first: boolean } {
+/** The test's heading for question `index`: «السؤال الأول», and whether this question opens its part. */
+export function testSlot(index: number): { part: number; title: string; first: boolean } {
+  const partOf = (slot: Slot) => FORMATS[slot.formats[0]!].part
   const slot = TEST_PLAN[index] ?? TEST_PLAN[0]!
-  const info = FORMATS[slot.format]
   const before = TEST_PLAN[index - 1]
-  return { part: info.part, title: PART_TITLES[info.part], instruction: info.instruction, first: !before || FORMATS[before.format].part !== info.part }
+  const part = partOf(slot)
+  return { part, title: PART_TITLES[part], first: !before || partOf(before) !== part }
 }
 
-/** Picture choices are shuffled; the letter keys keep the book's letter order. */
+/** The book's instruction line for a question: its own, when it names its word. */
+export function instructionFor(question: Pick<Question, 'format' | 'instruction'>): string {
+  return question.instruction ?? FORMATS[question.format].instruction
+}
+
+/** Choices are shuffled for every question. */
 export function arrangeOptions(question: Question, random: Random = Math.random): Option[] {
-  return question.kind === 'pick' ? shuffle(question.options, random) : [...question.options]
+  return shuffle(question.options, random)
+}
+
+/** The words of a sentence to put in order, never already in their right order. */
+export function scrambleWords(words: readonly string[], random: Random = Math.random): string[] {
+  const plain = words.map((word) => word.replace(/\.$/, ''))
+  if (plain.length < 2) return plain
+  for (let tries = 0; tries < 20; tries += 1) {
+    const mixed = shuffle(plain, random)
+    if (mixed.join(' ') !== plain.join(' ')) return mixed
+  }
+  return [...plain.slice(1), plain[0]!]
 }
 
 export function starsFor(score: number, total: number): 1 | 2 | 3 {

@@ -18,29 +18,23 @@
     "style": 0.2
   },
   "clips": {
-    "ar/q/blend-1": {
-      "text": "نركب الحروف مع بعض، شنو الكلمة؟",
-      "hash": "bab96b0645c454de",
-      "durationMs": 2911,
-      "bytes": 23866
+    "ar/q/completion-1": {
+      "text": "شنو يكمل الجملة صح؟",
+      "hash": "aa5ccb2488e25ecf",
+      "durationMs": 2250,
+      "bytes": 18642
     },
-    "ar/q/blend-2": {
-      "text": "نقرا الحروف من اليمين، حرف حرف، ونلقى الكلمة.",
-      "hash": "bc1b1fda08f2930e",
-      "durationMs": 4091,
-      "bytes": 33270
+    "ar/q/completion-2": {
+      "text": "نقرا البداية، ونختار التكملة.",
+      "hash": "626cb5a521328732",
+      "durationMs": 2733,
+      "bytes": 22403
     },
-    "ar/q/blend-3": {
-      "text": "ثلاثة حروف تصير كلمة وحدة، أي كلمة؟",
-      "hash": "730e3c6f61e17d1e",
-      "durationMs": 3704,
-      "bytes": 30136
-    },
-    "ar/q/blend-4": {
-      "text": "نجمع الحروف بالترتيب، ونختار الكلمة اللي تطلع.",
-      "hash": "e7d62c01dff776c3",
-      "durationMs": 3790,
-      "bytes": 30972
+    "ar/q/completion-3": {
+      "text": "وحدة بس تكمل الجملة، وينها؟",
+      "hash": "14f8aa81f63507c1",
+      "durationMs": 2727,
+      "bytes": 22403
     },
     "ar/q/copy-1": {
       "text": "ننسخ الجملة بخط حلو، نمشي بإصبعنا فوق الرمادي.",
@@ -60,83 +54,191 @@
       "durationMs": 4252,
       "bytes": 34524
     },
-    "ar/q/letter-sound-1": {
-      "text": "نكتب حرف أول صوت نسمعه.",
-      "hash": "68914d2749e59e9c",
-      "durationMs": 2949,
+    "ar/q/fill-1": {
+      "text": "الجملة ناقصها كلمة، شنو هي؟",
+      "hash": "d1948c846cd87337",
+      "durationMs": 3106,
+      "bytes": 25329
+    },
+    "ar/q/fill-2": {
+      "text": "نقرا الجملة، ونحط الكلمة الناقصة.",
+      "hash": "82db1843122e6d21",
+      "durationMs": 2899,
+      "bytes": 23657
+    },
+    "ar/q/fill-3": {
+      "text": "كلمة ضايعة، نرجعها مكانها.",
+      "hash": "444c89d1d4443d70",
+      "durationMs": 2640,
+      "bytes": 21776
+    },
+    "ar/q/like-shape-1": {
+      "text": "أي صورة شكلها مثله؟",
+      "hash": "6ad32359e0d9be19",
+      "durationMs": 2151,
+      "bytes": 17806
+    },
+    "ar/q/like-shape-2": {
+      "text": "ندور على شي بنفس الشكل.",
+      "hash": "98f94ef85c3ac5fc",
+      "durationMs": 2261,
+      "bytes": 18642
+    },
+    "ar/q/like-shape-3": {
+      "text": "نطالع الشكل، ونلقى شي يشبهه.",
+      "hash": "50e18e013be7965c",
+      "durationMs": 2811,
+      "bytes": 23030
+    },
+    "ar/q/odd-1": {
+      "text": "وحدة مو مثل الباقين، وينها؟",
+      "hash": "29a5c50c74879dd8",
+      "durationMs": 2638,
+      "bytes": 21567
+    },
+    "ar/q/odd-2": {
+      "text": "نطالع زين، شنو اللي يختلف؟",
+      "hash": "0a3a91fb552c2a69",
+      "durationMs": 2720,
+      "bytes": 22403
+    },
+    "ar/q/odd-3": {
+      "text": "أي وحدة ما تناسب البقية؟",
+      "hash": "22826b4b2c8758f4",
+      "durationMs": 2365,
+      "bytes": 19478
+    },
+    "ar/q/order-1": {
+      "text": "ندوس الكلمات بالترتيب، ونسوي الجملة.",
+      "hash": "7f3385f857cd4738",
+      "durationMs": 3288,
+      "bytes": 26792
+    },
+    "ar/q/order-2": {
+      "text": "نرتبها كلمة كلمة، من أول الجملة.",
+      "hash": "2a2804c5b88777c9",
+      "durationMs": 3267,
+      "bytes": 26792
+    },
+    "ar/q/order-3": {
+      "text": "نرتب الكلمات، وتطلع جملة حلوة.",
+      "hash": "34c411a8c0336594",
+      "durationMs": 2958,
+      "bytes": 24284
+    },
+    "ar/q/plural-1": {
+      "text": "الجمع يعني وايد، مو واحد.",
+      "hash": "e6250522b07b2135",
+      "durationMs": 2930,
       "bytes": 24075
     },
-    "ar/q/letter-sound-2": {
-      "text": "نقول اسم الصورة على مهل، ونكتب أول حرف فيها.",
-      "hash": "9cafffc9a3f6310f",
-      "durationMs": 4059,
-      "bytes": 33061
+    "ar/q/plural-2": {
+      "text": "شنو جمع هالكلمة؟",
+      "hash": "c93f28e14abb879a",
+      "durationMs": 1482,
+      "bytes": 12372
     },
-    "ar/q/letter-sound-3": {
-      "text": "بأي حرف تبدأ هالكلمة؟ نكتبه في المربع.",
-      "hash": "78e2bd6c8f13c675",
-      "durationMs": 3717,
-      "bytes": 30345
+    "ar/q/plural-3": {
+      "text": "نختار الجمع، أكثر من اثنين.",
+      "hash": "22f8d564111589a4",
+      "durationMs": 2666,
+      "bytes": 21985
     },
-    "ar/q/letter-sound-4": {
-      "text": "نسمع الكلمة زين، ونلقى حرفها الأول.",
-      "hash": "c92be73dc253b003",
-      "durationMs": 3155,
-      "bytes": 25747
-    },
-    "ar/q/missing-1": {
-      "text": "الكلمة ناقصها حرف، شنو هو؟",
-      "hash": "d6eaa99721c68ac8",
-      "durationMs": 3001,
+    "ar/q/pronoun-1": {
+      "text": "نطالع الصورة، أنا ولا نحن؟",
+      "hash": "4369ff6902d51393",
+      "durationMs": 2984,
       "bytes": 24493
     },
-    "ar/q/missing-2": {
-      "text": "نقرا الكلمة مع الصورة، ونكمل الحرف الناقص.",
-      "hash": "ab0bcc331cb3ef86",
-      "durationMs": 3727,
-      "bytes": 30345
+    "ar/q/pronoun-2": {
+      "text": "في الصورة واحد بروحه، ولا أكثر من واحد؟",
+      "hash": "05bfd7cac3a45975",
+      "durationMs": 3463,
+      "bytes": 28255
     },
-    "ar/q/missing-3": {
-      "text": "حرف طاح من الكلمة، نرجعه مكانه.",
-      "hash": "208a00242017bfb1",
-      "durationMs": 2976,
+    "ar/q/pronoun-3": {
+      "text": "أنا أكتب، ونحن نكتب، شنو يناسب؟",
+      "hash": "4d62e5cb8e33c5db",
+      "durationMs": 3634,
+      "bytes": 29718
+    },
+    "ar/q/question-1": {
+      "text": "جواب السؤال في الدرس، شنو هو؟",
+      "hash": "1ddab721e831f0a1",
+      "durationMs": 2650,
+      "bytes": 21776
+    },
+    "ar/q/question-2": {
+      "text": "نتذكر الدرس، ونختار الجواب.",
+      "hash": "b3a20ac2cfac72c2",
+      "durationMs": 2729,
+      "bytes": 22403
+    },
+    "ar/q/question-3": {
+      "text": "سؤال سهل، نختار الصح.",
+      "hash": "ec73f1368dc6d9ca",
+      "durationMs": 2320,
+      "bytes": 19060
+    },
+    "ar/q/same-1": {
+      "text": "ندور عليها، نفسها بالضبط.",
+      "hash": "10558402c291e39a",
+      "durationMs": 2958,
       "bytes": 24284
     },
-    "ar/q/missing-4": {
-      "text": "نسمع الكلمة على مهل، وين الحرف الناقص؟",
-      "hash": "8ed9d256ee4711e9",
-      "durationMs": 3709,
-      "bytes": 30136
+    "ar/q/same-2": {
+      "text": "نطالع حرف حرف، وين نفس الكلمة؟",
+      "hash": "48306131105a2ecd",
+      "durationMs": 2937,
+      "bytes": 24075
     },
-    "ar/q/pic-for-letter-1": {
-      "text": "وين الصورة اللي تبدأ بهالحرف؟",
-      "hash": "13a26e6be5d98ccb",
-      "durationMs": 2457,
-      "bytes": 20314
+    "ar/q/same-3": {
+      "text": "كلمات تتشابه، وحدة بس هي نفسها.",
+      "hash": "07632eb2e3c93111",
+      "durationMs": 3479,
+      "bytes": 28464
     },
-    "ar/q/pic-for-letter-2": {
-      "text": "نسمع اسم كل صورة، ونختار اللي أولها هالحرف.",
-      "hash": "9d9e553fbc7472fc",
-      "durationMs": 3894,
-      "bytes": 31807
+    "ar/q/scene-1": {
+      "text": "أي صورة تحكي هالجملة؟",
+      "hash": "d0515aec36d422c1",
+      "durationMs": 2063,
+      "bytes": 16970
     },
-    "ar/q/pic-for-letter-3": {
-      "text": "أي صورة اسمها يبدأ بهالحرف؟",
-      "hash": "5680b8a8ea64c23b",
-      "durationMs": 2983,
-      "bytes": 24493
+    "ar/q/scene-2": {
+      "text": "نسمع الجملة، ونلقى صورتها.",
+      "hash": "70c920da9a2db304",
+      "durationMs": 2526,
+      "bytes": 20732
     },
-    "ar/q/pic-for-letter-4": {
-      "text": "ننتبه لأول صوت في اسم الصورة.",
-      "hash": "8c4bce9b7251ef74",
-      "durationMs": 2960,
-      "bytes": 24284
+    "ar/q/scene-3": {
+      "text": "الصورة اللي تشبه الدرس، وينها؟",
+      "hash": "56ad0b427c7cb009",
+      "durationMs": 2601,
+      "bytes": 21358
+    },
+    "ar/q/synonym-1": {
+      "text": "المرادف كلمة بنفس المعنى.",
+      "hash": "da6074d99b7bdc8e",
+      "durationMs": 2880,
+      "bytes": 23657
+    },
+    "ar/q/synonym-2": {
+      "text": "أي كلمة معناها مثلها؟",
+      "hash": "2125947c392e2eb0",
+      "durationMs": 2177,
+      "bytes": 18015
+    },
+    "ar/q/synonym-3": {
+      "text": "كلمة ثانية تعطي نفس المعنى، وينها؟",
+      "hash": "2192a534b560c24d",
+      "durationMs": 3192,
+      "bytes": 26165
     },
     "ar/ui/cheer-1": {
-      "text": "الحروف صارت صحابنا!",
-      "hash": "dc0e8e33cee14590",
-      "durationMs": 1913,
-      "bytes": 15925
+      "text": "الكلمات صارت صحابنا!",
+      "hash": "3f11572a0fb793fc",
+      "durationMs": 2160,
+      "bytes": 17806
     },
     "ar/ui/cheer-10": {
       "text": "الله الله، صح!",
@@ -205,10 +307,10 @@
       "bytes": 12790
     },
     "ar/ui/cheer-6": {
-      "text": "حروفنا قوية!",
-      "hash": "fae44fb094da878a",
-      "durationMs": 1728,
-      "bytes": 14462
+      "text": "قرايتنا قوية!",
+      "hash": "f96fde5b13a174c0",
+      "durationMs": 1768,
+      "bytes": 14671
     },
     "ar/ui/cheer-7": {
       "text": "العربي حلو، والجواب أحلى!",
@@ -228,77 +330,41 @@
       "durationMs": 1245,
       "bytes": 10492
     },
-    "ar/ui/cheer-blend-1": {
-      "text": "ركبناها صح!",
-      "hash": "faf4105cb326c9d1",
-      "durationMs": 1406,
-      "bytes": 11745
+    "ar/ui/cheer-pronouns-1": {
+      "text": "أنا ونحن صاروا سهلين!",
+      "hash": "a0a3ec8aa65ed80b",
+      "durationMs": 2391,
+      "bytes": 19687
     },
-    "ar/ui/cheer-blend-2": {
-      "text": "الحروف صارت كلمة!",
-      "hash": "c389e8c13e56cce6",
-      "durationMs": 2063,
-      "bytes": 16970
+    "ar/ui/cheer-pronouns-2": {
+      "text": "اخترنا الكلمة اللي تناسب!",
+      "hash": "dd9b68a05210acce",
+      "durationMs": 2209,
+      "bytes": 18224
     },
-    "ar/ui/cheer-blend-3": {
-      "text": "تركيب مضبوط!",
-      "hash": "2c2dbc7e6153f58a",
-      "durationMs": 1624,
-      "bytes": 13626
+    "ar/ui/cheer-rhetoric-1": {
+      "text": "عين تلقط كل شي!",
+      "hash": "1c0b954fa6796950",
+      "durationMs": 2010,
+      "bytes": 16552
     },
-    "ar/ui/cheer-missing-1": {
-      "text": "الحرف رجع لبيته!",
-      "hash": "9abd93fa57d8421a",
-      "durationMs": 1768,
-      "bytes": 14671
-    },
-    "ar/ui/cheer-missing-2": {
-      "text": "كملنا الكلمة!",
-      "hash": "761935d70844c560",
-      "durationMs": 1301,
-      "bytes": 10909
-    },
-    "ar/ui/cheer-missing-3": {
-      "text": "ولا حرف ناقص!",
-      "hash": "f18f14f5a05c250c",
-      "durationMs": 1727,
-      "bytes": 14462
-    },
-    "ar/ui/cheer-picture-1": {
-      "text": "الصورة والحرف أصحاب!",
-      "hash": "198796212050ffb9",
-      "durationMs": 2477,
-      "bytes": 20314
-    },
-    "ar/ui/cheer-picture-2": {
-      "text": "عرفناها من أول صوت!",
-      "hash": "58df63d4dbfd4140",
-      "durationMs": 2065,
-      "bytes": 17179
-    },
-    "ar/ui/cheer-picture-3": {
-      "text": "نظرة وحدة وعرفناها!",
-      "hash": "1059e814c5303eb8",
-      "durationMs": 2178,
-      "bytes": 18015
-    },
-    "ar/ui/cheer-sound-1": {
-      "text": "الأذن ذكية!",
-      "hash": "c2d65d3d5bf9c9c0",
-      "durationMs": 1480,
+    "ar/ui/cheer-rhetoric-2": {
+      "text": "لقيناها بسرعة!",
+      "hash": "6ad79f4c79daa013",
+      "durationMs": 1471,
       "bytes": 12372
     },
-    "ar/ui/cheer-sound-2": {
-      "text": "سمعنا الصوت صح!",
-      "hash": "c37e10b79058582b",
-      "durationMs": 1720,
-      "bytes": 14253
+    "ar/ui/cheer-sentences-1": {
+      "text": "الجملة صارت مرتبة!",
+      "hash": "fd987e20297ba065",
+      "durationMs": 1924,
+      "bytes": 15925
     },
-    "ar/ui/cheer-sound-3": {
-      "text": "أول صوت، وأول حرف!",
-      "hash": "8eb391d2a824915a",
-      "durationMs": 2530,
-      "bytes": 20732
+    "ar/ui/cheer-sentences-2": {
+      "text": "كلمة كلمة، وكلها صح!",
+      "hash": "71c7ed683bf47929",
+      "durationMs": 2606,
+      "bytes": 21358
     },
     "ar/ui/cheer-trace-1": {
       "text": "خط يجنن!",
@@ -318,6 +384,30 @@
       "durationMs": 2347,
       "bytes": 19269
     },
+    "ar/ui/cheer-understand-1": {
+      "text": "فهمنا الدرس زين!",
+      "hash": "ddf37bd50dc3bc36",
+      "durationMs": 1542,
+      "bytes": 12999
+    },
+    "ar/ui/cheer-understand-2": {
+      "text": "قرينا وفهمنا!",
+      "hash": "1476654da34f49b1",
+      "durationMs": 1765,
+      "bytes": 14671
+    },
+    "ar/ui/cheer-vocab-1": {
+      "text": "كلمة يديدة صارت لنا!",
+      "hash": "a46d081345541e56",
+      "durationMs": 2090,
+      "bytes": 17179
+    },
+    "ar/ui/cheer-vocab-2": {
+      "text": "عرفنا معناها!",
+      "hash": "4bd998f117382f88",
+      "durationMs": 1281,
+      "bytes": 10909
+    },
     "ar/ui/done-good-1": {
       "text": "زين! نعيدها ونصير أشطر.",
       "hash": "9a4044c7ec4af3b8",
@@ -331,10 +421,10 @@
       "bytes": 24493
     },
     "ar/ui/done-great-1": {
-      "text": "النجوم كلها لنا، والحروف بعد!",
-      "hash": "fd75c4a62e39fbf0",
-      "durationMs": 3152,
-      "bytes": 25747
+      "text": "النجوم كلها لنا، والكلمات بعد!",
+      "hash": "f64eee1911e184a2",
+      "durationMs": 3298,
+      "bytes": 27001
     },
     "ar/ui/done-great-2": {
       "text": "جولة تفرح الأهل!",
@@ -371,6 +461,12 @@
       "hash": "2578a5343eb7b6e3",
       "durationMs": 1680,
       "bytes": 14044
+    },
+    "ar/ui/part-6-1": {
+      "text": "السؤال السادس",
+      "hash": "1b7c7a5f6cd9c493",
+      "durationMs": 1465,
+      "bytes": 12372
     },
     "ar/ui/retry-1": {
       "text": "قريبة حيل!",
@@ -475,466 +571,190 @@
       "bytes": 29927
     },
     "ar/ui/welcome-1": {
-      "text": "هلا والله! جاهزين نتدرب على العربي؟ نختار درس.",
-      "hash": "92343ad179c47b33",
-      "durationMs": 4193,
-      "bytes": 34106
+      "text": "هلا والله! درس حمد ودرس أمل ينطرونا، نختار درس.",
+      "hash": "d5bafec7829730ee",
+      "durationMs": 4537,
+      "bytes": 36823
     },
     "ar/ui/welcome-2": {
-      "text": "يا هلا! حروف الوحدة الثالثة تنطرنا، من وين نبدأ؟",
-      "hash": "726e17be24536552",
-      "durationMs": 4305,
-      "bytes": 34942
+      "text": "يا هلا! جمل وكلمات حلوة اليوم، من وين نبدأ؟",
+      "hash": "ba1a7471906e6c93",
+      "durationMs": 4196,
+      "bytes": 34106
     },
-    "ar/ui/x-blend-1": {
-      "text": "الحروف مع بعض تصير",
-      "hash": "6b4aa80ae99f216d",
-      "durationMs": 2030,
+    "fs/sentence/ana-aktubu": {
+      "text": "أَنَا أَكْتُبُ بِالْقَلَمِ.",
+      "hash": "e682a9e42be24c65",
+      "durationMs": 2035,
       "bytes": 16761
     },
-    "ar/ui/x-blend-2": {
-      "text": "نقراها مع بعض",
-      "hash": "981684dfb452cbf2",
-      "durationMs": 1357,
-      "bytes": 11327
-    },
-    "ar/ui/x-missing-1": {
-      "text": "الحرف الناقص هو",
-      "hash": "4fa2d37b2c651fbf",
-      "durationMs": 1777,
-      "bytes": 14880
-    },
-    "ar/ui/x-missing-2": {
-      "text": "الكلمة ناقصها",
-      "hash": "910bf382f5e0b45b",
-      "durationMs": 1722,
-      "bytes": 14253
-    },
-    "fs/blend/akala": {
-      "text": "أَكَلَ.",
-      "hash": "c8f251cce7670b3b",
-      "durationMs": 772,
-      "bytes": 6730
-    },
-    "fs/blend/amina": {
-      "text": "أَمِنَ.",
-      "hash": "d0ee6e43fbf5c5a5",
-      "durationMs": 769,
-      "bytes": 6730
-    },
-    "fs/blend/daghata": {
-      "text": "ضَغَطَ.",
-      "hash": "80e6e685869d935e",
-      "durationMs": 1200,
-      "bytes": 10074
-    },
-    "fs/blend/dahika": {
-      "text": "ضَحِكَ.",
-      "hash": "428c2c8a3b670c35",
-      "durationMs": 914,
-      "bytes": 7775
-    },
-    "fs/blend/fariha": {
-      "text": "فَرِحَ.",
-      "hash": "5f2b283952d61b28",
-      "durationMs": 946,
-      "bytes": 8193
-    },
-    "fs/blend/fataha": {
-      "text": "فَتَحَ.",
-      "hash": "70b06c296d71be74",
-      "durationMs": 914,
-      "bytes": 7775
-    },
-    "fs/blend/ghamura": {
-      "text": "غَمُرَ.",
-      "hash": "3c2e7c859d82445c",
-      "durationMs": 929,
-      "bytes": 7984
-    },
-    "fs/blend/gharafa": {
-      "text": "غَرَفَ.",
-      "hash": "53b96c7274de4899",
-      "durationMs": 893,
-      "bytes": 7775
-    },
-    "fs/blend/gharasa": {
-      "text": "غَرَسَ.",
-      "hash": "3e182ef60a7d5f7f",
-      "durationMs": 951,
-      "bytes": 8193
-    },
-    "fs/blend/hamida": {
-      "text": "حَمِدَ.",
-      "hash": "e9a18b5ecf1b4562",
-      "durationMs": 854,
-      "bytes": 7357
-    },
-    "fs/blend/hatala": {
-      "text": "هَطَلَ.",
-      "hash": "4e7de50dd995b510",
-      "durationMs": 840,
-      "bytes": 7357
-    },
-    "fs/blend/jarafa": {
-      "text": "جَرَفَ.",
-      "hash": "3b28684b377a8f3f",
-      "durationMs": 946,
-      "bytes": 8193
-    },
-    "fs/blend/kabura": {
-      "text": "كَبُرَ.",
-      "hash": "f4cbfc7173edbae2",
-      "durationMs": 837,
-      "bytes": 7357
-    },
-    "fs/blend/kataba": {
-      "text": "كَتَبَ.",
-      "hash": "42b014eaa2b1692c",
-      "durationMs": 824,
-      "bytes": 7148
-    },
-    "fs/blend/labisa": {
-      "text": "لَبِسَ.",
-      "hash": "ed43450f70359ed9",
-      "durationMs": 925,
-      "bytes": 7984
-    },
-    "fs/blend/masaha": {
-      "text": "مَسَحَ.",
-      "hash": "b7ce065cbc0f24b6",
-      "durationMs": 863,
-      "bytes": 7566
-    },
-    "fs/blend/masaka": {
-      "text": "مَسَكَ.",
-      "hash": "b2a5bed5e9b48f54",
-      "durationMs": 933,
-      "bytes": 7984
-    },
-    "fs/blend/nabata": {
-      "text": "نَبَتَ.",
-      "hash": "e5ef3e480927cf2a",
-      "durationMs": 928,
-      "bytes": 7984
-    },
-    "fs/blend/nahada": {
-      "text": "نَهَضَ.",
-      "hash": "692a11efe05936ab",
-      "durationMs": 946,
-      "bytes": 8193
-    },
-    "fs/blend/najaha": {
-      "text": "نَجَحَ.",
-      "hash": "1565ea8bbe152a28",
-      "durationMs": 862,
-      "bytes": 7357
-    },
-    "fs/blend/nasiya": {
-      "text": "نَسِيَ.",
-      "hash": "d539771e1fc07af3",
-      "durationMs": 955,
-      "bytes": 8193
-    },
-    "fs/blend/qaraa": {
-      "text": "قَرَأَ.",
-      "hash": "78ff83978b2b439b",
-      "durationMs": 760,
-      "bytes": 6730
-    },
-    "fs/blend/qaruba": {
-      "text": "قَرُبَ.",
-      "hash": "a0737986b8158d76",
-      "durationMs": 775,
-      "bytes": 6730
-    },
-    "fs/blend/qataa": {
-      "text": "قَطَعَ.",
-      "hash": "fe72fa366720a1a2",
-      "durationMs": 770,
-      "bytes": 6730
-    },
-    "fs/blend/raghiba": {
-      "text": "رَغِبَ.",
-      "hash": "38415a36accebb55",
-      "durationMs": 970,
-      "bytes": 8402
-    },
-    "fs/blend/rakada": {
-      "text": "رَكَضَ.",
-      "hash": "9ab0a6205eff1dce",
-      "durationMs": 954,
-      "bytes": 8193
-    },
-    "fs/blend/saala": {
-      "text": "سَأَلَ.",
-      "hash": "57fcc6c803e860c5",
-      "durationMs": 879,
-      "bytes": 7566
-    },
-    "fs/blend/saghura": {
-      "text": "صَغُرَ.",
-      "hash": "f60bdef5799e7ef1",
-      "durationMs": 946,
-      "bytes": 8193
-    },
-    "fs/blend/sahira": {
-      "text": "سَهِرَ.",
-      "hash": "2721c03c0ef60003",
-      "durationMs": 880,
-      "bytes": 7566
-    },
-    "fs/blend/thaqifa": {
-      "text": "ثَقِفَ.",
-      "hash": "ab9e82b40401b549",
-      "durationMs": 930,
-      "bytes": 7984
-    },
-    "fs/blend/thaqula": {
-      "text": "ثَقُلَ.",
-      "hash": "fa99d29065bc9af5",
-      "durationMs": 935,
-      "bytes": 7984
-    },
-    "fs/blend/waada": {
-      "text": "وَعَدَ.",
-      "hash": "6feaad7d3d6d8df0",
-      "durationMs": 840,
-      "bytes": 7357
-    },
-    "fs/blend/wahaba": {
-      "text": "وَهَبَ.",
-      "hash": "d80f8f1d7fa43e5d",
-      "durationMs": 901,
-      "bytes": 7775
-    },
-    "fs/blend/wajada": {
-      "text": "وَجَدَ.",
-      "hash": "6e6a3f560c7c8f51",
-      "durationMs": 922,
-      "bytes": 7984
-    },
-    "fs/blend/wasia": {
-      "text": "وَسِعَ.",
-      "hash": "8fd1fb7285198d1b",
-      "durationMs": 897,
-      "bytes": 7775
-    },
-    "fs/blend/yaqifu": {
-      "text": "يَقِفُ.",
-      "hash": "e919e52870928e8d",
-      "durationMs": 943,
-      "bytes": 8193
-    },
-    "fs/blend/yazinu": {
-      "text": "يَزِنُ.",
-      "hash": "aa325158ab1c162e",
-      "durationMs": 971,
-      "bytes": 8402
-    },
-    "fs/name/fa": {
-      "text": "حَرْفُ الفَاءِ.",
-      "hash": "79b912c5ccbf9bf6",
-      "durationMs": 1397,
-      "bytes": 11745
-    },
-    "fs/name/ghayn": {
-      "text": "حَرْفُ الغَيْنِ.",
-      "hash": "ca814758d46ba296",
-      "durationMs": 1520,
-      "bytes": 12790
-    },
-    "fs/name/haa": {
-      "text": "حَرْفُ الهَاءِ.",
-      "hash": "00c19182a72274ac",
-      "durationMs": 1391,
-      "bytes": 11745
-    },
-    "fs/name/kaf": {
-      "text": "حَرْفُ الكَافِ.",
-      "hash": "3b69b012a558816f",
-      "durationMs": 1478,
-      "bytes": 12372
-    },
-    "fs/name/lam": {
-      "text": "حَرْفُ اللَّامِ.",
-      "hash": "9259cdb01fb12a39",
-      "durationMs": 1386,
-      "bytes": 11745
-    },
-    "fs/name/mim": {
-      "text": "حَرْفُ المِيمِ.",
-      "hash": "e1241fb25d36ce9e",
-      "durationMs": 1352,
-      "bytes": 11327
-    },
-    "fs/name/nun": {
-      "text": "حَرْفُ النُّونِ.",
-      "hash": "dbc30410a6ca6dab",
-      "durationMs": 1413,
-      "bytes": 11954
-    },
-    "fs/name/qaf": {
-      "text": "حَرْفُ القَافِ.",
-      "hash": "6da678f3b4546079",
-      "durationMs": 1478,
-      "bytes": 12372
-    },
-    "fs/name/waw": {
-      "text": "حَرْفُ الوَاوِ.",
-      "hash": "558e12b3514af6f4",
-      "durationMs": 1353,
-      "bytes": 11327
-    },
-    "fs/name/ya": {
-      "text": "حَرْفُ اليَاءِ.",
-      "hash": "280f71cd3deb2363",
-      "durationMs": 1376,
-      "bytes": 11536
-    },
-    "fs/sentence/dhahaba-hamad": {
-      "text": "ذَهَبَ حَمَدٌ.",
-      "hash": "8591ace3365c5aad",
-      "durationMs": 1341,
-      "bytes": 11327
-    },
-    "fs/sentence/dhahaba-hamad-amal": {
-      "text": "ذَهَبَ حَمَدٌ وَأَمَلُ.",
-      "hash": "27f09a78086c7f0a",
-      "durationMs": 2094,
-      "bytes": 17388
-    },
-    "fs/sentence/fariha-umar": {
-      "text": "فَرِحَ عُمَرُ.",
-      "hash": "407b4e7091df4aa8",
-      "durationMs": 1326,
-      "bytes": 11118
-    },
-    "fs/sentence/laiba-hamad-anas": {
-      "text": "لَعِبَ حَمَدٌ مَعَ أَنَسٍ.",
-      "hash": "3cf5f8adf4e2a808",
-      "durationMs": 2177,
-      "bytes": 18015
-    },
-    "fs/sentence/qaraa-hamad": {
-      "text": "قَرَأَ حَمَدٌ.",
-      "hash": "31ada6e85269b7ac",
-      "durationMs": 1307,
-      "bytes": 11118
-    },
-    "fs/sentence/qaraa-hamad-anas": {
-      "text": "قَرَأَ حَمَدٌ مَعَ أَنَسٍ.",
-      "hash": "855edaf945f26449",
-      "durationMs": 2264,
-      "bytes": 18642
-    },
-    "fs/sentence/saala-anas": {
-      "text": "سَأَلَ أَنَسٌ.",
-      "hash": "64677549832189cc",
-      "durationMs": 1360,
-      "bytes": 11536
-    },
-    "fs/sentence/yaqifu-hamad-umar": {
-      "text": "يَقِفُ حَمَدٌ مَعَ عُمَرَ.",
-      "hash": "f076b292fc8d4877",
-      "durationMs": 2191,
-      "bytes": 18015
-    },
-    "fs/starts/fa": {
-      "text": "تَبْدَأُ بِحَرْفِ الفَاءِ.",
-      "hash": "47337d36ac3e1e24",
-      "durationMs": 2080,
-      "bytes": 17179
-    },
-    "fs/starts/ghayn": {
-      "text": "تَبْدَأُ بِحَرْفِ الغَيْنِ.",
-      "hash": "50c640e196b78c63",
-      "durationMs": 2009,
-      "bytes": 16552
-    },
-    "fs/starts/haa": {
-      "text": "تَبْدَأُ بِحَرْفِ الهَاءِ.",
-      "hash": "85885809c1ab0687",
-      "durationMs": 1908,
-      "bytes": 15925
-    },
-    "fs/starts/kaf": {
-      "text": "تَبْدَأُ بِحَرْفِ الكَافِ.",
-      "hash": "ca0e8b1477b80e0f",
-      "durationMs": 1959,
-      "bytes": 16134
-    },
-    "fs/starts/lam": {
-      "text": "تَبْدَأُ بِحَرْفِ اللَّامِ.",
-      "hash": "a4c877f1a5b1c74e",
-      "durationMs": 1933,
-      "bytes": 15925
-    },
-    "fs/starts/mim": {
-      "text": "تَبْدَأُ بِحَرْفِ المِيمِ.",
-      "hash": "4e9afcbd8692a0e3",
-      "durationMs": 1925,
-      "bytes": 15925
-    },
-    "fs/starts/nun": {
-      "text": "تَبْدَأُ بِحَرْفِ النُّونِ.",
-      "hash": "4e14701897fe1cb8",
-      "durationMs": 1951,
-      "bytes": 16134
-    },
-    "fs/starts/qaf": {
-      "text": "تَبْدَأُ بِحَرْفِ القَافِ.",
-      "hash": "f9273a3de47f9090",
-      "durationMs": 1983,
-      "bytes": 16343
-    },
-    "fs/starts/waw": {
-      "text": "تَبْدَأُ بِحَرْفِ الوَاوِ.",
-      "hash": "dfd3f5f0fc4dd1f7",
+    "fs/sentence/ana-amal": {
+      "text": "أَنَا أَمَلُ.",
+      "hash": "887392a44bd3d463",
+      "durationMs": 1221,
+      "bytes": 10283
+    },
+    "fs/sentence/ana-aqrau": {
+      "text": "أَنَا أَقْرَأُ الْقِصَّةَ.",
+      "hash": "03a90dd1f60c18c9",
+      "durationMs": 1760,
+      "bytes": 14671
+    },
+    "fs/sentence/ana-ashrabu": {
+      "text": "أَنَا أَشْرَبُ الْحَلِيبَ.",
+      "hash": "5e15891270493928",
       "durationMs": 1893,
       "bytes": 15716
     },
-    "fs/starts/ya": {
-      "text": "تَبْدَأُ بِحَرْفِ اليَاءِ.",
-      "hash": "1d590634b1bd1b02",
-      "durationMs": 1920,
-      "bytes": 15925
+    "fs/sentence/ana-askunu": {
+      "text": "أَنَا أَسْكُنُ فِي بَيْتٍ سَعِيدٍ.",
+      "hash": "2692a1f7f5f542c5",
+      "durationMs": 2655,
+      "bytes": 21776
     },
-    "fs/word/anf": {
-      "text": "أَنْف.",
-      "hash": "7d992a1675b4344e",
-      "durationMs": 1040,
-      "bytes": 8820
+    "fs/sentence/ana-unazzifu": {
+      "text": "أَنَا أُنَظِّفُ أَسْنَانِي بَعْدَ الْأَكْلِ.",
+      "hash": "56c193c654b8a509",
+      "durationMs": 2834,
+      "bytes": 23239
     },
-    "fs/word/asal": {
-      "text": "عَسَل.",
-      "hash": "2f77da1a18e7db59",
-      "durationMs": 854,
-      "bytes": 7357
+    "fs/sentence/ana-usaidu": {
+      "text": "أَنَا أُسَاعِدُ أُمِّي.",
+      "hash": "bff885a097fc3621",
+      "durationMs": 1686,
+      "bytes": 14044
     },
-    "fs/word/ayn": {
-      "text": "عَيْن.",
-      "hash": "2966cdfa55cf26fa",
-      "durationMs": 815,
-      "bytes": 7148
+    "fs/sentence/askunu": {
+      "text": "أَسْكُنُ فِي بَيْتٍ سَعِيدٍ.",
+      "hash": "911bd5221a58c814",
+      "durationMs": 2480,
+      "bytes": 20314
     },
-    "fs/word/babbagha": {
-      "text": "بَبَّغَاء.",
-      "hash": "657fb5e9afcfddf0",
-      "durationMs": 1299,
+    "fs/sentence/maa-hamad-qalam": {
+      "text": "مَعَ حَمَدٍ قَلَمٌ.",
+      "hash": "e79bdd57d4a77bc3",
+      "durationMs": 1880,
+      "bytes": 15507
+    },
+    "fs/sentence/nahnu-nadhhabu": {
+      "text": "نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ.",
+      "hash": "bf3399bc042e8090",
+      "durationMs": 2183,
+      "bytes": 18015
+    },
+    "fs/sentence/nahnu-nakulu": {
+      "text": "نَحْنُ نَأْكُلُ مَعًا.",
+      "hash": "cc2e7583f90122bf",
+      "durationMs": 1650,
+      "bytes": 13835
+    },
+    "fs/sentence/nahnu-nalabu": {
+      "text": "نَحْنُ نَلْعَبُ فِي الْحَدِيقَةِ.",
+      "hash": "067496315ae41450",
+      "durationMs": 2018,
+      "bytes": 16761
+    },
+    "fs/sentence/nahnu-nuhibbu": {
+      "text": "نَحْنُ نُحِبُّ الْكُوَيْتَ.",
+      "hash": "ed1810214aa53084",
+      "durationMs": 1946,
+      "bytes": 16134
+    },
+    "fs/sentence/nahnu-usra": {
+      "text": "نَحْنُ أُسْرَةٌ سَعِيدَةٌ.",
+      "hash": "aa193c85e20ed0c2",
+      "durationMs": 1958,
+      "bytes": 16134
+    },
+    "fs/stem/amal-house": {
+      "text": "تَسْكُنُ أَمَلُ فِي بَيْتٍ",
+      "hash": "98742e4fbdd2ff22",
+      "durationMs": 2320,
+      "bytes": 19060
+    },
+    "fs/stem/amal-lives": {
+      "text": "أَيْنَ تَسْكُنُ أَمَلُ؟",
+      "hash": "1c0aef8b3697a439",
+      "durationMs": 1635,
+      "bytes": 13626
+    },
+    "fs/stem/hamad-holds": {
+      "text": "مَاذَا يُمْسِكُ حَمَدٌ بِيَدِهِ؟",
+      "hash": "738113b0e3a3e9d7",
+      "durationMs": 2441,
+      "bytes": 20105
+    },
+    "fs/stem/plural-bayt": {
+      "text": "جَمْعُ كَلِمَةِ بَيْتٍ",
+      "hash": "75bbf72f2d1b48ab",
+      "durationMs": 2174,
+      "bytes": 18015
+    },
+    "fs/stem/plural-qalam": {
+      "text": "جَمْعُ كَلِمَةِ قَلَمٍ",
+      "hash": "24dac7239db5f2e0",
+      "durationMs": 2160,
+      "bytes": 17806
+    },
+    "fs/stem/synonym": {
+      "text": "مُرَادِفُ كَلِمَةِ أَسْكُنُ",
+      "hash": "62dc21f489ca2901",
+      "durationMs": 2414,
+      "bytes": 19896
+    },
+    "fs/stem/who-house": {
+      "text": "مَنْ تَسْكُنُ فِي بَيْتٍ سَعِيدٍ؟",
+      "hash": "3a25741b9ee3784d",
+      "durationMs": 2425,
+      "bytes": 19896
+    },
+    "fs/stem/who-pen": {
+      "text": "مَعَ مَنِ الْقَلَمُ؟",
+      "hash": "5225d7f5942db807",
+      "durationMs": 1398,
+      "bytes": 11745
+    },
+    "fs/stem/writing": {
+      "text": "أَحْتَاجُ عِنْدَ الْكِتَابَةِ إِلَى",
+      "hash": "16775d3073f76fa9",
+      "durationMs": 2514,
+      "bytes": 20732
+    },
+    "fs/word/aishu": {
+      "text": "أَعِيشُ.",
+      "hash": "05943bdcc3281f21",
+      "durationMs": 958,
+      "bytes": 8193
+    },
+    "fs/word/amal": {
+      "text": "أَمَل.",
+      "hash": "69876ffdae03d2f0",
+      "durationMs": 880,
+      "bytes": 7566
+    },
+    "fs/word/ana": {
+      "text": "أَنَا.",
+      "hash": "fffaf067aacfd13a",
+      "durationMs": 669,
+      "bytes": 5894
+    },
+    "fs/word/aqlam": {
+      "text": "أَقْلَام.",
+      "hash": "6f4c089f083a5faa",
+      "durationMs": 996,
+      "bytes": 8611
+    },
+    "fs/word/askunu": {
+      "text": "أَسْكُنُ.",
+      "hash": "0265bc8cbe687059",
+      "durationMs": 918,
+      "bytes": 7984
+    },
+    "fs/word/baydawi": {
+      "text": "بَيْضَاوِيّ.",
+      "hash": "2b9d93106e0602dc",
+      "durationMs": 1293,
       "bytes": 10909
-    },
-    "fs/word/basal": {
-      "text": "بَصَل.",
-      "hash": "23cb5a2f4d31b627",
-      "durationMs": 802,
-      "bytes": 6939
-    },
-    "fs/word/bayd": {
-      "text": "بَيْض.",
-      "hash": "2fa128af279dc3b5",
-      "durationMs": 852,
-      "bytes": 7357
     },
     "fs/word/bayt": {
       "text": "بَيْت.",
@@ -942,287 +762,47 @@
       "durationMs": 1120,
       "bytes": 9447
     },
-    "fs/word/burtuqal": {
-      "text": "بُرْتُقَال.",
-      "hash": "16cfb6f2d5d5a910",
-      "durationMs": 1152,
-      "bytes": 9865
+    "fs/word/buyut": {
+      "text": "بُيُوت.",
+      "hash": "625b2ae19e28bfa8",
+      "durationMs": 982,
+      "bytes": 8402
     },
-    "fs/word/dalw": {
-      "text": "دَلْو.",
-      "hash": "871fa63f8d4d63c1",
-      "durationMs": 755,
-      "bytes": 6521
-    },
-    "fs/word/difda": {
-      "text": "ضِفْدَع.",
-      "hash": "afb60db8048e173b",
-      "durationMs": 944,
-      "bytes": 8193
-    },
-    "fs/word/dik": {
-      "text": "دِيك.",
-      "hash": "307ae540d0149044",
-      "durationMs": 854,
-      "bytes": 7357
-    },
-    "fs/word/dimagh": {
-      "text": "دِمَاغ.",
-      "hash": "6a6b3bfbae93b383",
-      "durationMs": 1006,
-      "bytes": 8611
-    },
-    "fs/word/fahd": {
-      "text": "فَهْد.",
-      "hash": "6741c2f9b7939bb4",
-      "durationMs": 848,
-      "bytes": 7357
-    },
-    "fs/word/far": {
-      "text": "فَأْر.",
-      "hash": "d0afc7669a8b98ac",
-      "durationMs": 847,
-      "bytes": 7357
-    },
-    "fs/word/farasha": {
-      "text": "فَرَاشَة.",
-      "hash": "888b687a97b9f734",
+    "fs/word/daira": {
+      "text": "دَائِرَة.",
+      "hash": "8560df90fdd5cee2",
       "durationMs": 992,
       "bytes": 8402
     },
-    "fs/word/fas": {
-      "text": "فَأْس.",
-      "hash": "c63cc83c831c0197",
-      "durationMs": 944,
-      "bytes": 8193
-    },
-    "fs/word/fil": {
-      "text": "فِيل.",
-      "hash": "5e9ccfefd30a5213",
-      "durationMs": 853,
-      "bytes": 7357
-    },
-    "fs/word/filfil": {
-      "text": "فِلْفِل.",
-      "hash": "69494344662d03f3",
-      "durationMs": 932,
-      "bytes": 7984
-    },
-    "fs/word/furshat": {
-      "text": "فُرْشَاة.",
-      "hash": "28c193516f19eaa0",
-      "durationMs": 923,
-      "bytes": 7984
-    },
-    "fs/word/futr": {
-      "text": "فُطْر.",
-      "hash": "474231e7d48cd692",
-      "durationMs": 880,
-      "bytes": 7566
-    },
-    "fs/word/ghazal": {
-      "text": "غَزَال.",
-      "hash": "15c3328c02a6afab",
-      "durationMs": 1040,
-      "bytes": 8820
-    },
-    "fs/word/ghurila": {
-      "text": "غُورِيلَا.",
-      "hash": "f54f38888f14ad9d",
-      "durationMs": 1026,
-      "bytes": 8820
-    },
-    "fs/word/ghuyum": {
-      "text": "غُيُوم.",
-      "hash": "00c5db08842b2685",
-      "durationMs": 994,
-      "bytes": 8611
-    },
-    "fs/word/hadaf": {
-      "text": "هَدَف.",
-      "hash": "7da2d0699f302ea8",
-      "durationMs": 873,
-      "bytes": 7566
-    },
-    "fs/word/hadiyya": {
-      "text": "هَدِيَّة.",
-      "hash": "57f7a9df579769bb",
-      "durationMs": 919,
-      "bytes": 7984
-    },
-    "fs/word/halib": {
-      "text": "حَلِيب.",
-      "hash": "0385f21df9cb2fb3",
-      "durationMs": 965,
-      "bytes": 8193
-    },
-    "fs/word/hilal": {
-      "text": "هِلَال.",
-      "hash": "a10697c42c3dce1d",
-      "durationMs": 880,
-      "bytes": 7566
-    },
-    "fs/word/hisan": {
-      "text": "حِصَان.",
-      "hash": "fbb2b5940137af42",
-      "durationMs": 1040,
-      "bytes": 8820
-    },
-    "fs/word/hudu": {
-      "text": "هُدُوء.",
-      "hash": "a9af20664e99db3b",
-      "durationMs": 1047,
-      "bytes": 9029
-    },
-    "fs/word/hut": {
-      "text": "حُوت.",
-      "hash": "9f24dcb43bbd7c93",
-      "durationMs": 960,
-      "bytes": 8193
-    },
-    "fs/word/inab": {
-      "text": "عِنَب.",
-      "hash": "92b56a55ac216f0b",
-      "durationMs": 1040,
-      "bytes": 8820
-    },
-    "fs/word/jamal": {
-      "text": "جَمَل.",
-      "hash": "6cd929af8ceaa902",
-      "durationMs": 868,
-      "bytes": 7566
-    },
-    "fs/word/jarw": {
-      "text": "جَرْو.",
-      "hash": "513bfdf953383866",
-      "durationMs": 809,
-      "bytes": 6939
-    },
-    "fs/word/kalb": {
-      "text": "كَلْب.",
-      "hash": "72d4c19994d16082",
-      "durationMs": 773,
+    "fs/word/fi": {
+      "text": "فِي.",
+      "hash": "968852b4cda2c8f6",
+      "durationMs": 768,
       "bytes": 6730
     },
-    "fs/word/karaz": {
-      "text": "كَرَز.",
-      "hash": "16aec037a0206ed9",
-      "durationMs": 865,
-      "bytes": 7566
-    },
-    "fs/word/kas": {
-      "text": "كَأْس.",
-      "hash": "8b520192c3e9f005",
-      "durationMs": 855,
+    "fs/word/hamad": {
+      "text": "حَمَد.",
+      "hash": "572548516d6f0b0d",
+      "durationMs": 837,
       "bytes": 7357
     },
-    "fs/word/kawkab": {
-      "text": "كَوْكَب.",
-      "hash": "e2e604cbef55ead6",
-      "durationMs": 815,
-      "bytes": 7148
-    },
-    "fs/word/kharuf": {
-      "text": "خَرُوف.",
-      "hash": "92c82d59f42ca7ca",
-      "durationMs": 1023,
-      "bytes": 8820
-    },
-    "fs/word/kitab": {
-      "text": "كِتَاب.",
-      "hash": "e5f34a7034ed9b51",
-      "durationMs": 880,
-      "bytes": 7566
-    },
-    "fs/word/kura": {
-      "text": "كُرَة.",
-      "hash": "e6890d57c18a6dd9",
-      "durationMs": 685,
+    "fs/word/maa": {
+      "text": "مَعْ.",
+      "hash": "fd3c9c780442ecb9",
+      "durationMs": 690,
       "bytes": 6103
     },
-    "fs/word/kursi": {
-      "text": "كُرْسِيّ.",
-      "hash": "b695300e83a306d5",
-      "durationMs": 916,
-      "bytes": 7984
-    },
-    "fs/word/lahm": {
-      "text": "لَحْم.",
-      "hash": "cc853d789d27122e",
-      "durationMs": 817,
-      "bytes": 7148
-    },
-    "fs/word/lawha": {
-      "text": "لَوْحَة.",
-      "hash": "199535835e251f9e",
-      "durationMs": 845,
-      "bytes": 7357
-    },
-    "fs/word/laymun": {
-      "text": "لَيْمُون.",
-      "hash": "a7bcdb618cca643e",
-      "durationMs": 1058,
-      "bytes": 9029
-    },
-    "fs/word/maghnatis": {
-      "text": "مِغْنَاطِيس.",
-      "hash": "d517648b9896ca17",
-      "durationMs": 1269,
-      "bytes": 10700
-    },
-    "fs/word/malab": {
-      "text": "مَلْعَب.",
-      "hash": "28c6ebc49d846935",
-      "durationMs": 941,
-      "bytes": 8193
-    },
-    "fs/word/man": {
-      "text": "مَنْع.",
-      "hash": "4f99a474d446e7b8",
-      "durationMs": 872,
-      "bytes": 7566
-    },
-    "fs/word/masjid": {
-      "text": "مَسْجِد.",
-      "hash": "35033e594d4d6e70",
+    "fs/word/murabba": {
+      "text": "مُرَبَّع.",
+      "hash": "53394cd5f3e2f5cf",
       "durationMs": 1040,
       "bytes": 8820
     },
-    "fs/word/mawz": {
-      "text": "مَوْز.",
-      "hash": "8fa7c7548f116ab1",
-      "durationMs": 960,
-      "bytes": 8193
-    },
-    "fs/word/miftah": {
-      "text": "مِفْتَاح.",
-      "hash": "ecb57bf19f1e6cc1",
-      "durationMs": 1099,
-      "bytes": 9447
-    },
-    "fs/word/miknasa": {
-      "text": "مِكْنَسَة.",
-      "hash": "6e2881a5a248277a",
-      "durationMs": 1028,
-      "bytes": 8820
-    },
-    "fs/word/miqass": {
-      "text": "مِقَصّ.",
-      "hash": "063abcdff72a9083",
-      "durationMs": 1010,
-      "bytes": 8611
-    },
-    "fs/word/miyah": {
-      "text": "مِيَاه.",
-      "hash": "15b4d36647e363d7",
-      "durationMs": 1123,
-      "bytes": 9447
-    },
-    "fs/word/muharrij": {
-      "text": "مُهَرِّج.",
-      "hash": "12ff1c8e65f723bc",
-      "durationMs": 1154,
-      "bytes": 9865
+    "fs/word/mustatil": {
+      "text": "مُسْتَطِيل.",
+      "hash": "c385c181d741967b",
+      "durationMs": 1263,
+      "bytes": 10700
     },
     "fs/word/muthallath": {
       "text": "مُثَلَّث.",
@@ -1230,53 +810,11 @@
       "durationMs": 1109,
       "bytes": 9447
     },
-    "fs/word/nahla": {
-      "text": "نَحْلَة.",
-      "hash": "952b3f9c28f43342",
-      "durationMs": 843,
+    "fs/word/nahnu": {
+      "text": "نَحْنُ.",
+      "hash": "9c1a0fbf2dcd3b64",
+      "durationMs": 844,
       "bytes": 7357
-    },
-    "fs/word/nahr": {
-      "text": "نَهْر.",
-      "hash": "31035a206a43d54a",
-      "durationMs": 800,
-      "bytes": 6939
-    },
-    "fs/word/nakhla": {
-      "text": "نَخْلَة.",
-      "hash": "6c6deb4d88b3f307",
-      "durationMs": 865,
-      "bytes": 7566
-    },
-    "fs/word/namla": {
-      "text": "نَمْلَة.",
-      "hash": "23b9ca72252784ea",
-      "durationMs": 831,
-      "bytes": 7148
-    },
-    "fs/word/nasr": {
-      "text": "نَسْر.",
-      "hash": "edd53b8c1e2c05dc",
-      "durationMs": 880,
-      "bytes": 7566
-    },
-    "fs/word/nayzak": {
-      "text": "نَيْزَك.",
-      "hash": "22a94fd6f32cff4f",
-      "durationMs": 1028,
-      "bytes": 8820
-    },
-    "fs/word/nazzara": {
-      "text": "نَظَّارَة.",
-      "hash": "a129b0955ce2ee5d",
-      "durationMs": 1097,
-      "bytes": 9238
-    },
-    "fs/word/nuqud": {
-      "text": "نُقُود.",
-      "hash": "94c8fd6532de84d1",
-      "durationMs": 1070,
-      "bytes": 9029
     },
     "fs/word/qalam": {
       "text": "قَلَم.",
@@ -1284,191 +822,11 @@
       "durationMs": 786,
       "bytes": 6939
     },
-    "fs/word/qamh": {
-      "text": "قَمْح.",
-      "hash": "72c7f8ab2cc8be2a",
-      "durationMs": 895,
-      "bytes": 7775
-    },
-    "fs/word/qar": {
-      "text": "قَرْع.",
-      "hash": "580f61e8a10d6773",
-      "durationMs": 729,
-      "bytes": 6312
-    },
-    "fs/word/qird": {
-      "text": "قِرْد.",
-      "hash": "eb8764b277e49536",
-      "durationMs": 728,
-      "bytes": 6312
-    },
-    "fs/word/qirsh": {
-      "text": "قِرْش.",
-      "hash": "be71708311719c8c",
-      "durationMs": 829,
-      "bytes": 7148
-    },
-    "fs/word/qitar": {
-      "text": "قِطَار.",
-      "hash": "4d46457efb5c13fd",
-      "durationMs": 1040,
+    "fs/word/said": {
+      "text": "سَعِيد.",
+      "hash": "b8baea2e3558e3d1",
+      "durationMs": 1038,
       "bytes": 8820
-    },
-    "fs/word/quffaz": {
-      "text": "قُفَّاز.",
-      "hash": "cd5a40db16901452",
-      "durationMs": 1012,
-      "bytes": 8611
-    },
-    "fs/word/qunfudh": {
-      "text": "قُنْفُذ.",
-      "hash": "4b34db9f357d8a46",
-      "durationMs": 973,
-      "bytes": 8402
-    },
-    "fs/word/raghif": {
-      "text": "رَغِيف.",
-      "hash": "c99b9269de4f21da",
-      "durationMs": 1006,
-      "bytes": 8611
-    },
-    "fs/word/samaka": {
-      "text": "سَمَكَة.",
-      "hash": "cc9c82238b25877c",
-      "durationMs": 916,
-      "bytes": 7984
-    },
-    "fs/word/sarukh": {
-      "text": "صَارُوخ.",
-      "hash": "b6a73038b9386c26",
-      "durationMs": 1360,
-      "bytes": 11536
-    },
-    "fs/word/sayyara": {
-      "text": "سَيَّارَة.",
-      "hash": "daa49383a2ae3a05",
-      "durationMs": 1085,
-      "bytes": 9238
-    },
-    "fs/word/shama": {
-      "text": "شَمْعَة.",
-      "hash": "c1210d92e76affb9",
-      "durationMs": 838,
-      "bytes": 7357
-    },
-    "fs/word/shams": {
-      "text": "شَمْس.",
-      "hash": "914bb2caacdea470",
-      "durationMs": 910,
-      "bytes": 7775
-    },
-    "fs/word/shubbak": {
-      "text": "شُبَّاك.",
-      "hash": "e57b905b9276f58a",
-      "durationMs": 1161,
-      "bytes": 9865
-    },
-    "fs/word/sinjab": {
-      "text": "سِنْجَاب.",
-      "hash": "bffe69f55d430ff1",
-      "durationMs": 1013,
-      "bytes": 8611
-    },
-    "fs/word/suf": {
-      "text": "صُوف.",
-      "hash": "2e546727494aa728",
-      "durationMs": 1120,
-      "bytes": 9447
-    },
-    "fs/word/sullam": {
-      "text": "سُلَّم.",
-      "hash": "63137da6651f9426",
-      "durationMs": 930,
-      "bytes": 7984
-    },
-    "fs/word/sunduq": {
-      "text": "صُنْدُوق.",
-      "hash": "e1646085694ecd5f",
-      "durationMs": 1090,
-      "bytes": 9238
-    },
-    "fs/word/tifl": {
-      "text": "طِفْل.",
-      "hash": "9b68baeb4bae5aa3",
-      "durationMs": 752,
-      "bytes": 6521
-    },
-    "fs/word/tuffah": {
-      "text": "تُفَّاح.",
-      "hash": "20f651b7e33cb03e",
-      "durationMs": 1073,
-      "bytes": 9238
-    },
-    "fs/word/wajh": {
-      "text": "وَجْه.",
-      "hash": "3ec8f3af02d09885",
-      "durationMs": 827,
-      "bytes": 7148
-    },
-    "fs/word/walad": {
-      "text": "وَلَد.",
-      "hash": "3c9a654c2731fb1c",
-      "durationMs": 837,
-      "bytes": 7357
-    },
-    "fs/word/waraq": {
-      "text": "وَرَق.",
-      "hash": "2d0eebf37aa17f89",
-      "durationMs": 945,
-      "bytes": 8193
-    },
-    "fs/word/ward": {
-      "text": "وَرْد.",
-      "hash": "417527b1e586a5e3",
-      "durationMs": 880,
-      "bytes": 7566
-    },
-    "fs/word/wazn": {
-      "text": "وَزْن.",
-      "hash": "64395f9299749420",
-      "durationMs": 847,
-      "bytes": 7357
-    },
-    "fs/word/wia": {
-      "text": "وِعَاء.",
-      "hash": "c6a304305ae20358",
-      "durationMs": 948,
-      "bytes": 8193
-    },
-    "fs/word/wishah": {
-      "text": "وِشَاح.",
-      "hash": "c571d169bc74eb11",
-      "durationMs": 1058,
-      "bytes": 9029
-    },
-    "fs/word/yad": {
-      "text": "يَد.",
-      "hash": "270cd99d895b9729",
-      "durationMs": 776,
-      "bytes": 6730
-    },
-    "fs/word/yakht": {
-      "text": "يَخْت.",
-      "hash": "1ca03456bdd78ffe",
-      "durationMs": 916,
-      "bytes": 7984
-    },
-    "fs/word/yamama": {
-      "text": "يَمَامَة.",
-      "hash": "71bc6110a3d1894e",
-      "durationMs": 1034,
-      "bytes": 8820
-    },
-    "fs/word/zaytun": {
-      "text": "زَيْتُون.",
-      "hash": "ef1bccf9c0c0d604",
-      "durationMs": 1001,
-      "bytes": 8611
     }
   }
 }

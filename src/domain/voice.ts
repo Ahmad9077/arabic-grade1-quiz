@@ -18,13 +18,13 @@ export function sayLine(group: ArGroup, random: Random = Math.random): Line {
 
 /**
  * The cheer for a right answer: a streak cheer on the third and fifth right answer running,
- * otherwise now and then one made for this kind of question, otherwise any cheer.
+ * otherwise now and then one made for this lesson, otherwise any cheer.
  */
 export function cheerFor(question: Question, streak: number, random: Random = Math.random): Line {
   const streakLines = STREAKS[streak]
   if (streakLines) return deck(`streak:${streak}`, streakLines).next(random)
   const own = ownCheers(question)
-  if (own.length > 0 && random() < 0.4) return deck(`cheer:${question.format}`, own).next(random)
+  if (own.length > 0 && random() < 0.4) return deck(`cheer:${question.topic}`, own).next(random)
   return deck('cheer', CHEERS).next(random)
 }
 

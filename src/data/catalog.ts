@@ -1,29 +1,52 @@
-// Content for «اللغة العربية - الأول الابتدائي» — the second short Arabic test (Sunday 22 Nov 2026).
-// The school's card (a girls' primary school): unit 3 of the Ministry book «لغتي العربية», Grade 1,
-// term 1, part 2 (2026/2027), pages 145–196: the letters غ ف ق ك ل م ن ه و ي, and five skills —
-//   1. تحديد الصورة المناسبة للحرف المحدد     → topic `picture`     (a letter, three pictures)
-//   2. كتابة صوت الحرف الدال على الصورة      → topic `sound`       (a picture, write its first letter)
-//   3. إكمال الكلمة بالحرف الناقص            → topic `missing`     (the book's «أكمل» words)
-//   4. تركيب الحروف لتكوين كلمة              → topic `blend`       (the book's «أركب» rows)
-//   5. نسخ جملة بخط جميل                    → topic `handwriting` (the book's «أقرأ» sentences)
-// Each question carries the book's own instruction line (Modern Standard Arabic, as printed in the
-// unit's review on pages 195–196); the mock test follows the card's order, «السؤال الأول» to
-// «السؤال الخامس».
+// Content for «اللغة العربية - الأول الابتدائي» — the third Arabic test.
+// The school's card: «لغتي العربية», Grade 1, term 1, part 2 (2026/2027) —
+//   الدرس الأول  pp. 206–211  «مَعَ حَمَدٍ قَلَمٌ.»
+//   الدرس الثاني pp. 222–227  «أَنَا أَمَلُ. أَسْكُنُ فِي بَيْتٍ سَعِيدٍ.»
+//   السلامة اللغوية pp. 236 + 253  «أنا» and «نحن»
+// Each lesson's pages hold the same activities, and each becomes a lesson here, in the book's order:
+//   الفهم والاستيعاب  → topic `understand`  (the right ending, the picture for the lesson, the text)
+//   «أصل – أرتب – أكمل» → topic `sentences` (the same word, the words in order, the missing word)
+//   الحصيلة اللغوية    → topic `vocab`       (the plural of قلم and بيت, the synonym of أسكن)
+//   البلاغة            → topic `rhetoric`    (the different shape, the like shape, the odd one out)
+//   السلامة اللغوية    → topic `pronouns`    (finding أنا and نحن, and choosing one for a sentence)
+//   «أكتب»             → topic `handwriting` (the lessons' sentences, written over in grey)
+// The book's «أصل» boards are asked as choices (the family's rule: no matching boards unless the
+// school's card asks for them). Each question carries the book's own instruction line; the mock
+// test follows the same order, «السؤال الأول» to «السؤال السادس».
 //
-// Voices: letters, words and sentences in Modern Standard Arabic with full diacritics (Layla, the
-// approved Arabic phonics voice); everything else in Kuwaiti (Maryam), written for this quiz only,
-// several lines for every moment, dealt so the same words do not come twice running. Spoken lines
-// carry no «…» (the voice reads it as a sigh). Wording never speaks to a girl or a boy.
+// Voices: words, sentences and the book's questions in Modern Standard Arabic with full diacritics
+// (Layla); everything else in Kuwaiti (Maryam), written for this quiz only, several lines for every
+// moment, dealt so the same words do not come twice running. Spoken lines carry no «…» (the voice
+// reads it as a sigh). Wording never speaks to a girl or a boy.
 // Question keys are permanent Hub identifiers: never rename or reuse one.
 // This file is self-contained so Node scripts can import it directly.
 
 export const QUIZ_ID = 'arabic-grade1'
 
-export type TopicId = 'picture' | 'sound' | 'missing' | 'blend' | 'handwriting'
-export type QuestionKind = 'pick' | 'keys' | 'trace'
-export type Format = 'pic-for-letter' | 'letter-sound' | 'missing' | 'blend' | 'copy'
+export type TopicId = 'understand' | 'sentences' | 'vocab' | 'rhetoric' | 'pronouns' | 'handwriting'
+export type QuestionKind = 'pick' | 'order' | 'trace'
+export type Format =
+  | 'completion'
+  | 'scene'
+  | 'question'
+  | 'same'
+  | 'order'
+  | 'fill'
+  | 'plural-pic'
+  | 'plural-word'
+  | 'synonym'
+  | 'odd-shape'
+  | 'like-shape'
+  | 'odd-one'
+  | 'find'
+  | 'pronoun'
+  | 'copy'
 
-/** An emoji, or `txt:<text>` (letters or words in the reading font). */
+/**
+ * A picture: an emoji; `txt:<text>` (words in the reading font); `scene:<a>|<b>` (a person and
+ * what goes with them); `many:<emoji>` (a group of the same thing); `shape:<kind>` or
+ * `face:<kind>` (a drawn shape, plain or with a smiling face).
+ */
 export type ArtRef = string
 
 export type Random = () => number
@@ -33,8 +56,6 @@ export interface Option {
   art: ArtRef
   /** Accessible name. */
   label: string
-  /** Said while the tile lights up after the question (picture names). */
-  clip?: string
 }
 
 /** A clip, or one of Maryam's connecting lines (a round picks which of its variants). */
@@ -42,13 +63,9 @@ export type Spoken = string | { line: ArGroup }
 
 /** The parts of a question that a round may draw afresh. */
 export interface Dress {
-  ask?: string[]
-  subject?: ArtRef
-  word?: string
   options?: Option[]
   answer?: string
-  reveal?: string[]
-  explain?: Spoken[]
+  subject?: ArtRef
   note?: string
 }
 
@@ -57,42 +74,42 @@ export interface Question {
   topic: TopicId
   kind: QuestionKind
   format: Format
-  /** The letter the question is about (a mock test asks about each letter once where it can). */
-  letter?: string
-  /** What the question says, in order: Layla's letter, word or sentence, then Maryam's line. */
+  /** The book's instruction line, when it names the question's own word. */
+  instruction?: string
+  /** What the question is about (a sentence or a word): a round does not ask about it twice running. */
+  focus?: string
+  /** What the question says, in order: Layla's word, question or sentence, then Maryam's line. */
   ask: string[]
   /** The style's set of Maryam's lines; each round says one of them. */
   lines: LineGroup
   /** The Arabic line under the instruction: the one Maryam says. */
   help: string
-  /** The big letter or picture the question is about. */
+  /** The words to read in the box, with their diacritics; `＿` marks the missing word. */
+  prompt?: string
+  /** The picture beside the words, or the big word or shape the question is about. */
   subject?: ArtRef
-  /** letter-sound and missing: the picture's word. */
-  word?: string
-  /** missing: the index of the missing letter in `word`. */
-  gap?: number
-  /** blend: the letters with their short vowels, in order. */
-  syllables?: string[]
+  /** order: the sentence's words in their right order (the last one carries the full stop). */
+  words?: string[]
   /** copy: the sentence to write over, with its diacritics as printed in the book. */
   text?: string
   options: Option[]
   answer: string
   /** Said after a right answer. */
   reveal: string[]
-  /** Said after a miss, after a kind word: how to find the answer. */
+  /** Said after a miss, after a kind word: the answer, or the sentence it makes. */
   explain: Spoken[]
   /** Shown in the feedback. */
   note: string
   difficulty: number
   skills: string[]
-  /** Draws new pictures or keys for each round; the key and its skill stay the same. */
+  /** Draws new pictures or words for each round; the key and its skill stay the same. */
   vary?: (random: Random) => Dress
 }
 
 export interface Topic {
   id: TopicId
   title: string
-  /** The skill as the school's card words it. */
+  /** Where it is in the book. */
   card: string
   /** Two pictures for the lesson card. */
   art: [ArtRef, ArtRef]
@@ -102,304 +119,102 @@ export interface FormatInfo {
   /** The book's instruction line. */
   instruction: string
   /** The question's number on the mock test. */
-  part: 1 | 2 | 3 | 4 | 5
+  part: 1 | 2 | 3 | 4 | 5 | 6
 }
 
-// ── Letters ───────────────────────────────────────────────────────────────
-export interface Letter {
-  char: string
-  /** Permanent Latin id, used in question keys and clip names. */
-  id: string
-  /** Name as written on screen, e.g. «الفاء». */
-  name: string
-  /** Name with diacritics, in the genitive after «حرف». */
-  spoken: string
-}
+/** The blank in a sentence to complete. */
+export const GAP = '＿'
 
-/** The ten letters of unit 3, in the book's order. */
-export const LETTERS: Letter[] = [
-  { char: 'غ', id: 'ghayn', name: 'الغين', spoken: 'الغَيْنِ' },
-  { char: 'ف', id: 'fa', name: 'الفاء', spoken: 'الفَاءِ' },
-  { char: 'ق', id: 'qaf', name: 'القاف', spoken: 'القَافِ' },
-  { char: 'ك', id: 'kaf', name: 'الكاف', spoken: 'الكَافِ' },
-  { char: 'ل', id: 'lam', name: 'اللام', spoken: 'اللَّامِ' },
-  { char: 'م', id: 'mim', name: 'الميم', spoken: 'المِيمِ' },
-  { char: 'ن', id: 'nun', name: 'النون', spoken: 'النُّونِ' },
-  { char: 'ه', id: 'haa', name: 'الهاء', spoken: 'الهَاءِ' },
-  { char: 'و', id: 'waw', name: 'الواو', spoken: 'الوَاوِ' },
-  { char: 'ي', id: 'ya', name: 'الياء', spoken: 'اليَاءِ' },
-]
-
-const LETTER = new Map(LETTERS.map((letter) => [letter.char, letter]))
-export function letterOf(char: string): Letter {
-  const letter = LETTER.get(char)
-  if (!letter) throw new Error(`Unknown letter ${char}`)
-  return letter
-}
-
-/** Letters a child mixes up with each one: the same body with other dots, or a close shape. */
-const LOOK_ALIKE: Record<string, string[]> = {
-  غ: ['ف', 'ق'],
-  ف: ['ق', 'غ'],
-  ق: ['ف', 'ك'],
-  ك: ['ق', 'ل'],
-  ل: ['ك', 'ن'],
-  م: ['ه', 'و'],
-  ن: ['ي', 'ل'],
-  ه: ['م', 'و'],
-  و: ['م', 'ف'],
-  ي: ['ن', 'ل'],
-}
-
-// ── Words and pictures from the book ──────────────────────────────────────
+// ── The book's words and sentences ────────────────────────────────────────
 export interface Word {
-  /** Permanent Latin id, used in question keys and clip names. */
+  /** Permanent Latin id, used in clip names. */
   id: string
-  art: string
-  /** With diacritics, for the voice (pausal form). */
+  /** As it reads in the lesson's text, with its diacritics. */
+  text: string
+  /** For the voice, alone (pausal form). */
   spoken: string
 }
 
-// The unit's pictures (each lesson's «أتحدث - أحوط», «أظلل - أنطق», «أضع» and «أكمل» rows),
-// drawn as emoji. Words the book shows without a clear picture are left out.
-export const WORDS: Record<string, Word> = {
-  // غ
-  'غزال': { id: 'ghazal', art: '🦌', spoken: 'غَزَال' },
-  'غيوم': { id: 'ghuyum', art: '☁️', spoken: 'غُيُوم' },
-  'غوريلا': { id: 'ghurila', art: '🦍', spoken: 'غُورِيلَا' },
-  'ببغاء': { id: 'babbagha', art: '🦜', spoken: 'بَبَّغَاء' },
-  'مغناطيس': { id: 'maghnatis', art: '🧲', spoken: 'مِغْنَاطِيس' },
-  'دماغ': { id: 'dimagh', art: '🧠', spoken: 'دِمَاغ' },
-  // ف
-  'فيل': { id: 'fil', art: '🐘', spoken: 'فِيل' },
-  'فأس': { id: 'fas', art: '🪓', spoken: 'فَأْس' },
-  'فطر': { id: 'futr', art: '🍄', spoken: 'فُطْر' },
-  'فأر': { id: 'far', art: '🐭', spoken: 'فَأْر' },
-  'فراشة': { id: 'farasha', art: '🦋', spoken: 'فَرَاشَة' },
-  'فرشاة': { id: 'furshat', art: '🪥', spoken: 'فُرْشَاة' },
-  'فلفل': { id: 'filfil', art: '🫑', spoken: 'فِلْفِل' },
-  'تفاح': { id: 'tuffah', art: '🍎', spoken: 'تُفَّاح' },
-  'رغيف': { id: 'raghif', art: '🍞', spoken: 'رَغِيف' },
-  'صوف': { id: 'suf', art: '🧶', spoken: 'صُوف' },
-  'خروف': { id: 'kharuf', art: '🐑', spoken: 'خَرُوف' },
-  'ضفدع': { id: 'difda', art: '🐸', spoken: 'ضِفْدَع' },
-  // ق
-  'قمح': { id: 'qamh', art: '🌾', spoken: 'قَمْح' },
-  'قرع': { id: 'qar', art: '🎃', spoken: 'قَرْع' },
-  'قفاز': { id: 'quffaz', art: '🧤', spoken: 'قُفَّاز' },
-  'قنفذ': { id: 'qunfudh', art: '🦔', spoken: 'قُنْفُذ' },
-  'قلم': { id: 'qalam', art: '🖊️', spoken: 'قَلَم' },
-  'قرد': { id: 'qird', art: '🐒', spoken: 'قِرْد' },
-  'قرش': { id: 'qirsh', art: '🦈', spoken: 'قِرْش' },
-  'قطار': { id: 'qitar', art: '🚆', spoken: 'قِطَار' },
-  'نقود': { id: 'nuqud', art: '💵', spoken: 'نُقُود' },
-  'ورق': { id: 'waraq', art: '📄', spoken: 'وَرَق' },
-  'صندوق': { id: 'sunduq', art: '📦', spoken: 'صُنْدُوق' },
-  // ك
-  'كتاب': { id: 'kitab', art: '📖', spoken: 'كِتَاب' },
-  'كرز': { id: 'karaz', art: '🍒', spoken: 'كَرَز' },
-  'كرة': { id: 'kura', art: '⚽', spoken: 'كُرَة' },
-  'كلب': { id: 'kalb', art: '🐕', spoken: 'كَلْب' },
-  'كرسي': { id: 'kursi', art: '🪑', spoken: 'كُرْسِيّ' },
-  'كأس': { id: 'kas', art: '🏆', spoken: 'كَأْس' },
-  'كوكب': { id: 'kawkab', art: '🪐', spoken: 'كَوْكَب' },
-  'سمكة': { id: 'samaka', art: '🐟', spoken: 'سَمَكَة' },
-  'ديك': { id: 'dik', art: '🐓', spoken: 'دِيك' },
-  'نيزك': { id: 'nayzak', art: '☄️', spoken: 'نَيْزَك' },
-  'شباك': { id: 'shubbak', art: '🪟', spoken: 'شُبَّاك' },
-  'مكنسة': { id: 'miknasa', art: '🧹', spoken: 'مِكْنَسَة' },
-  // ل
-  'ليمون': { id: 'laymun', art: '🍋', spoken: 'لَيْمُون' },
-  'لحم': { id: 'lahm', art: '🥩', spoken: 'لَحْم' },
-  'لوحة': { id: 'lawha', art: '🖼️', spoken: 'لَوْحَة' },
-  'حليب': { id: 'halib', art: '🥛', spoken: 'حَلِيب' },
-  'عسل': { id: 'asal', art: '🍯', spoken: 'عَسَل' },
-  'برتقال': { id: 'burtuqal', art: '🍊', spoken: 'بُرْتُقَال' },
-  'طفل': { id: 'tifl', art: '👶', spoken: 'طِفْل' },
-  'جمل': { id: 'jamal', art: '🐪', spoken: 'جَمَل' },
-  'بصل': { id: 'basal', art: '🧅', spoken: 'بَصَل' },
-  // م
-  'موز': { id: 'mawz', art: '🍌', spoken: 'مَوْز' },
-  'مفتاح': { id: 'miftah', art: '🔑', spoken: 'مِفْتَاح' },
-  'مقص': { id: 'miqass', art: '✂️', spoken: 'مِقَصّ' },
-  'مسجد': { id: 'masjid', art: '🕌', spoken: 'مَسْجِد' },
-  'مهرج': { id: 'muharrij', art: '🤡', spoken: 'مُهَرِّج' },
-  'ملعب': { id: 'malab', art: '🏟️', spoken: 'مَلْعَب' },
-  'مثلث': { id: 'muthallath', art: '🔺', spoken: 'مُثَلَّث' },
-  'شمس': { id: 'shams', art: '☀️', spoken: 'شَمْس' },
-  'سلم': { id: 'sullam', art: '🪜', spoken: 'سُلَّم' },
-  'شمعة': { id: 'shama', art: '🕯️', spoken: 'شَمْعَة' },
-  // ن
-  'نملة': { id: 'namla', art: '🐜', spoken: 'نَمْلَة' },
-  'نحلة': { id: 'nahla', art: '🐝', spoken: 'نَحْلَة' },
-  'نخلة': { id: 'nakhla', art: '🌴', spoken: 'نَخْلَة' },
-  'نظارة': { id: 'nazzara', art: '👓', spoken: 'نَظَّارَة' },
-  'نسر': { id: 'nasr', art: '🦅', spoken: 'نَسْر' },
-  'منع': { id: 'man', art: '🚫', spoken: 'مَنْع' },
-  'وزن': { id: 'wazn', art: '⚖️', spoken: 'وَزْن' },
-  'عين': { id: 'ayn', art: '👁️', spoken: 'عَيْن' },
-  'أنف': { id: 'anf', art: '👃', spoken: 'أَنْف' },
-  'سنجاب': { id: 'sinjab', art: '🐿️', spoken: 'سِنْجَاب' },
-  'حصان': { id: 'hisan', art: '🐴', spoken: 'حِصَان' },
-  'عنب': { id: 'inab', art: '🍇', spoken: 'عِنَب' },
-  // ه
-  'هدية': { id: 'hadiyya', art: '🎁', spoken: 'هَدِيَّة' },
-  'هلال': { id: 'hilal', art: '🌙', spoken: 'هِلَال' },
-  'هدف': { id: 'hadaf', art: '🥅', spoken: 'هَدَف' },
-  'هدوء': { id: 'hudu', art: '🤫', spoken: 'هُدُوء' },
-  'وجه': { id: 'wajh', art: '😊', spoken: 'وَجْه' },
-  'مياه': { id: 'miyah', art: '💧', spoken: 'مِيَاه' },
-  'نهر': { id: 'nahr', art: '🏞️', spoken: 'نَهْر' },
-  'فهد': { id: 'fahd', art: '🐆', spoken: 'فَهْد' },
-  // و
-  'ورد': { id: 'ward', art: '🌹', spoken: 'وَرْد' },
-  'ولد': { id: 'walad', art: '👦', spoken: 'وَلَد' },
-  'وشاح': { id: 'wishah', art: '🧣', spoken: 'وِشَاح' },
-  'وعاء': { id: 'wia', art: '🍲', spoken: 'وِعَاء' },
-  'دلو': { id: 'dalw', art: '🪣', spoken: 'دَلْو' },
-  'جرو': { id: 'jarw', art: '🐶', spoken: 'جَرْو' },
-  'حوت': { id: 'hut', art: '🐳', spoken: 'حُوت' },
-  'صاروخ': { id: 'sarukh', art: '🚀', spoken: 'صَارُوخ' },
-  'زيتون': { id: 'zaytun', art: '🫒', spoken: 'زَيْتُون' },
-  // ي
-  'يد': { id: 'yad', art: '✋', spoken: 'يَد' },
-  'يخت': { id: 'yakht', art: '🛥️', spoken: 'يَخْت' },
-  'يمامة': { id: 'yamama', art: '🕊️', spoken: 'يَمَامَة' },
-  'بيت': { id: 'bayt', art: '🏠', spoken: 'بَيْت' },
-  'بيض': { id: 'bayd', art: '🥚', spoken: 'بَيْض' },
-  'سيارة': { id: 'sayyara', art: '🚗', spoken: 'سَيَّارَة' },
-}
+export const WORDS = {
+  maa: { id: 'maa', text: 'مَعَ', spoken: 'مَعْ' },
+  hamad: { id: 'hamad', text: 'حَمَدٍ', spoken: 'حَمَد' },
+  qalam: { id: 'qalam', text: 'قَلَمٌ', spoken: 'قَلَم' },
+  ana: { id: 'ana', text: 'أَنَا', spoken: 'أَنَا' },
+  amal: { id: 'amal', text: 'أَمَلُ', spoken: 'أَمَل' },
+  askunu: { id: 'askunu', text: 'أَسْكُنُ', spoken: 'أَسْكُنُ' },
+  fi: { id: 'fi', text: 'فِي', spoken: 'فِي' },
+  bayt: { id: 'bayt', text: 'بَيْتٍ', spoken: 'بَيْت' },
+  said: { id: 'said', text: 'سَعِيدٍ', spoken: 'سَعِيد' },
+  nahnu: { id: 'nahnu', text: 'نَحْنُ', spoken: 'نَحْنُ' },
+  aqlam: { id: 'aqlam', text: 'أَقْلَامٌ', spoken: 'أَقْلَام' },
+  buyut: { id: 'buyut', text: 'بُيُوتٌ', spoken: 'بُيُوت' },
+  aishu: { id: 'aishu', text: 'أَعِيشُ', spoken: 'أَعِيشُ' },
+} as const satisfies Record<string, Word>
 
-/** Words for each letter that start with it and have a clear picture. */
-export const PICTURE_WORDS: Record<string, string[]> = {
-  غ: ['غزال', 'غيوم', 'غوريلا'],
-  ف: ['فيل', 'فأس', 'فطر', 'فأر', 'فراشة', 'فرشاة', 'فلفل'],
-  ق: ['قمح', 'قرع', 'قفاز', 'قنفذ', 'قلم', 'قرد', 'قرش', 'قطار'],
-  ك: ['كتاب', 'كرز', 'كرة', 'كلب', 'كرسي', 'كأس', 'كوكب'],
-  ل: ['ليمون', 'لحم', 'لوحة'],
-  م: ['موز', 'مفتاح', 'مقص', 'مسجد', 'مهرج', 'ملعب', 'مثلث'],
-  ن: ['نملة', 'نحلة', 'نخلة', 'نظارة', 'نسر', 'نقود'],
-  ه: ['هدية', 'هلال', 'هدف', 'هدوء'],
-  و: ['ورد', 'ولد', 'وجه', 'ورق', 'وشاح', 'وعاء'],
-  ي: ['يد', 'يخت', 'يمامة'],
-}
-
-// ── Arabic letter shapes ──────────────────────────────────────────────────
-const ZWJ = '‍'
-/** Letters that never join the letter after them. */
-const NON_JOINING = new Set(['ا', 'أ', 'إ', 'آ', 'د', 'ذ', 'ر', 'ز', 'و', 'ؤ', 'ة', 'ء', 'ى'])
-const joinsNext = (char: string | undefined) => char !== undefined && !NON_JOINING.has(char)
-
-export type Position = 'initial' | 'medial' | 'final' | 'isolated'
-
-/** Where a letter sits in a word decides its shape. */
-export function positionIn(letters: string[], index: number): Position {
-  const fromPrev = index > 0 && joinsNext(letters[index - 1])
-  const toNext = index < letters.length - 1 && joinsNext(letters[index])
-  if (fromPrev && toNext) return 'medial'
-  if (fromPrev) return 'final'
-  if (toNext) return 'initial'
-  return 'isolated'
-}
-
-/** Each letter of a word as shown inside the word: zero-width joiners keep the joined shape per letter. */
-export function joinedPieces(letters: string[]): string[] {
-  return letters.map((char, index) => {
-    const position = positionIn(letters, index)
-    const before = position === 'medial' || position === 'final' ? ZWJ : ''
-    const after = position === 'medial' || position === 'initial' ? ZWJ : ''
-    return before + char + after
-  })
-}
-
-/** Unicode letters of a word (Arabic letters are single code points here). */
-export const lettersOf = (word: string) => [...word]
-
-// ── Building words and the book's sentences ───────────────────────────────
-export interface Blend {
-  id: string
-  /** With its short vowels. */
-  word: string
-  syllables: string[]
-}
-
-// The unit's «أركب - أقرأ - أكتب» rows and its «أمرح» games, in the book's order, and the
-// review's «وَ + هـ + بَ» (page 196).
-export const BLENDS: Blend[] = [
-  { id: 'gharasa', word: 'غَرَسَ', syllables: ['غَ', 'رَ', 'سَ'] },
-  { id: 'raghiba', word: 'رَغِبَ', syllables: ['رَ', 'غِ', 'بَ'] },
-  { id: 'saghura', word: 'صَغُرَ', syllables: ['صَ', 'غُ', 'رَ'] },
-  { id: 'daghata', word: 'ضَغَطَ', syllables: ['ضَ', 'غَ', 'طَ'] },
-  { id: 'fataha', word: 'فَتَحَ', syllables: ['فَ', 'تَ', 'حَ'] },
-  { id: 'fariha', word: 'فَرِحَ', syllables: ['فَ', 'رِ', 'حَ'] },
-  { id: 'jarafa', word: 'جَرَفَ', syllables: ['جَ', 'رَ', 'فَ'] },
-  { id: 'gharafa', word: 'غَرَفَ', syllables: ['غَ', 'رَ', 'فَ'] },
-  { id: 'qaraa', word: 'قَرَأَ', syllables: ['قَ', 'رَ', 'أَ'] },
-  { id: 'thaqifa', word: 'ثَقِفَ', syllables: ['ثَ', 'قِ', 'فَ'] },
-  { id: 'qaruba', word: 'قَرُبَ', syllables: ['قَ', 'رُ', 'بَ'] },
-  { id: 'qataa', word: 'قَطَعَ', syllables: ['قَ', 'طَ', 'عَ'] },
-  { id: 'kataba', word: 'كَتَبَ', syllables: ['كَ', 'تَ', 'بَ'] },
-  { id: 'dahika', word: 'ضَحِكَ', syllables: ['ضَ', 'حِ', 'كَ'] },
-  { id: 'kabura', word: 'كَبُرَ', syllables: ['كَ', 'بُ', 'رَ'] },
-  { id: 'rakada', word: 'رَكَضَ', syllables: ['رَ', 'كَ', 'ضَ'] },
-  { id: 'saala', word: 'سَأَلَ', syllables: ['سَ', 'أَ', 'لَ'] },
-  { id: 'labisa', word: 'لَبِسَ', syllables: ['لَ', 'بِ', 'سَ'] },
-  { id: 'thaqula', word: 'ثَقُلَ', syllables: ['ثَ', 'قُ', 'لَ'] },
-  { id: 'akala', word: 'أَكَلَ', syllables: ['أَ', 'كَ', 'لَ'] },
-  { id: 'masaha', word: 'مَسَحَ', syllables: ['مَ', 'سَ', 'حَ'] },
-  { id: 'hamida', word: 'حَمِدَ', syllables: ['حَ', 'مِ', 'دَ'] },
-  { id: 'ghamura', word: 'غَمُرَ', syllables: ['غَ', 'مُ', 'رَ'] },
-  { id: 'masaka', word: 'مَسَكَ', syllables: ['مَ', 'سَ', 'كَ'] },
-  { id: 'najaha', word: 'نَجَحَ', syllables: ['نَ', 'جَ', 'حَ'] },
-  { id: 'amina', word: 'أَمِنَ', syllables: ['أَ', 'مِ', 'نَ'] },
-  { id: 'nabata', word: 'نَبَتَ', syllables: ['نَ', 'بَ', 'تَ'] },
-  { id: 'hatala', word: 'هَطَلَ', syllables: ['هَ', 'طَ', 'لَ'] },
-  { id: 'sahira', word: 'سَهِرَ', syllables: ['سَ', 'هِ', 'رَ'] },
-  { id: 'nahada', word: 'نَهَضَ', syllables: ['نَ', 'هَ', 'ضَ'] },
-  { id: 'waada', word: 'وَعَدَ', syllables: ['وَ', 'عَ', 'دَ'] },
-  { id: 'wasia', word: 'وَسِعَ', syllables: ['وَ', 'سِ', 'عَ'] },
-  { id: 'wajada', word: 'وَجَدَ', syllables: ['وَ', 'جَ', 'دَ'] },
-  { id: 'yaqifu', word: 'يَقِفُ', syllables: ['يَ', 'قِ', 'فُ'] },
-  { id: 'nasiya', word: 'نَسِيَ', syllables: ['نَ', 'سِ', 'يَ'] },
-  { id: 'yazinu', word: 'يَزِنُ', syllables: ['يَ', 'زِ', 'نُ'] },
-  { id: 'wahaba', word: 'وَهَبَ', syllables: ['وَ', 'هَ', 'بَ'] },
-]
+export type WordId = keyof typeof WORDS
 
 export interface Sentence {
   id: string
   /** With its diacritics. */
   text: string
-  /** The page it is printed on, or none for practice sentences in the book's pattern. */
+  /** The page it is printed on, or none for sentences in the book's pattern. */
   page?: number
 }
 
-export const SENTENCES: Sentence[] = [
-  { id: 'qaraa-hamad', text: 'قَرَأَ حَمَدٌ.', page: 173 },
-  { id: 'qaraa-hamad-anas', text: 'قَرَأَ حَمَدٌ مَعَ أَنَسٍ.', page: 178 },
-  { id: 'dhahaba-hamad', text: 'ذَهَبَ حَمَدٌ.', page: 183 },
-  { id: 'dhahaba-hamad-amal', text: 'ذَهَبَ حَمَدٌ وَأَمَلُ.', page: 188 },
-  { id: 'yaqifu-hamad-umar', text: 'يَقِفُ حَمَدٌ مَعَ عُمَرَ.', page: 193 },
-  // The same pattern with the unit's words (page 197).
-  { id: 'saala-anas', text: 'سَأَلَ أَنَسٌ.' },
-  { id: 'fariha-umar', text: 'فَرِحَ عُمَرُ.' },
-  { id: 'laiba-hamad-anas', text: 'لَعِبَ حَمَدٌ مَعَ أَنَسٍ.' },
-]
+export const SENTENCES = {
+  'maa-hamad-qalam': { id: 'maa-hamad-qalam', text: 'مَعَ حَمَدٍ قَلَمٌ.', page: 206 },
+  'ana-amal': { id: 'ana-amal', text: 'أَنَا أَمَلُ.', page: 222 },
+  askunu: { id: 'askunu', text: 'أَسْكُنُ فِي بَيْتٍ سَعِيدٍ.', page: 222 },
+  'ana-askunu': { id: 'ana-askunu', text: 'أَنَا أَسْكُنُ فِي بَيْتٍ سَعِيدٍ.', page: 225 },
+  'nahnu-usra': { id: 'nahnu-usra', text: 'نَحْنُ أُسْرَةٌ سَعِيدَةٌ.', page: 253 },
+  'ana-usaidu': { id: 'ana-usaidu', text: 'أَنَا أُسَاعِدُ أُمِّي.', page: 236 },
+  'ana-unazzifu': { id: 'ana-unazzifu', text: 'أَنَا أُنَظِّفُ أَسْنَانِي بَعْدَ الْأَكْلِ.', page: 236 },
+  // Page 253 asks for sentences that start with «نحن» about its pictures; these follow its
+  // pictures and the lessons' words.
+  'nahnu-nalabu': { id: 'nahnu-nalabu', text: 'نَحْنُ نَلْعَبُ فِي الْحَدِيقَةِ.' },
+  'nahnu-nakulu': { id: 'nahnu-nakulu', text: 'نَحْنُ نَأْكُلُ مَعًا.' },
+  'nahnu-nadhhabu': { id: 'nahnu-nadhhabu', text: 'نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ.' },
+  'nahnu-nuhibbu': { id: 'nahnu-nuhibbu', text: 'نَحْنُ نُحِبُّ الْكُوَيْتَ.' },
+  'ana-aqrau': { id: 'ana-aqrau', text: 'أَنَا أَقْرَأُ الْقِصَّةَ.' },
+  'ana-ashrabu': { id: 'ana-ashrabu', text: 'أَنَا أَشْرَبُ الْحَلِيبَ.' },
+  'ana-aktubu': { id: 'ana-aktubu', text: 'أَنَا أَكْتُبُ بِالْقَلَمِ.' },
+} as const satisfies Record<string, Sentence>
+
+export type SentenceId = keyof typeof SENTENCES
+
+/** The book's questions and sentence beginnings, read before the choices (no closing stop). */
+export const STEMS = {
+  writing: 'أَحْتَاجُ عِنْدَ الْكِتَابَةِ إِلَى',
+  'amal-house': 'تَسْكُنُ أَمَلُ فِي بَيْتٍ',
+  'hamad-holds': 'مَاذَا يُمْسِكُ حَمَدٌ بِيَدِهِ؟',
+  'amal-lives': 'أَيْنَ تَسْكُنُ أَمَلُ؟',
+  'who-pen': 'مَعَ مَنِ الْقَلَمُ؟',
+  'who-house': 'مَنْ تَسْكُنُ فِي بَيْتٍ سَعِيدٍ؟',
+  'plural-qalam': 'جَمْعُ كَلِمَةِ قَلَمٍ',
+  'plural-bayt': 'جَمْعُ كَلِمَةِ بَيْتٍ',
+  synonym: 'مُرَادِفُ كَلِمَةِ أَسْكُنُ',
+} as const
+
+export type StemId = keyof typeof STEMS
+
+// ── Shapes (البلاغة) ───────────────────────────────────────────────────────
+export type ShapeKind = 'circle' | 'oval' | 'square' | 'rectangle' | 'triangle'
+
+export const SHAPES: Record<ShapeKind, { name: string; spoken: string; id: string; shown: string }> = {
+  circle: { id: 'daira', name: 'الدائرة', spoken: 'دَائِرَة', shown: 'الدَّائِرَةُ' },
+  oval: { id: 'baydawi', name: 'الشكل البيضاوي', spoken: 'بَيْضَاوِيّ', shown: 'الشَّكْلُ الْبَيْضَاوِيُّ' },
+  square: { id: 'murabba', name: 'المربع', spoken: 'مُرَبَّع', shown: 'الْمُرَبَّعُ' },
+  rectangle: { id: 'mustatil', name: 'المستطيل', spoken: 'مُسْتَطِيل', shown: 'الْمُسْتَطِيلُ' },
+  triangle: { id: 'muthallath', name: 'المثلث', spoken: 'مُثَلَّث', shown: 'الْمُثَلَّثُ' },
+}
 
 // ── Clip ids ──────────────────────────────────────────────────────────────
 // fs/… is Modern Standard Arabic (Layla, with diacritics); ar/… is Kuwaiti (Maryam).
-const letterId = (char: string) => letterOf(char).id
-const wordId = (word: string) => {
-  const entry = WORDS[word]
-  if (!entry) throw new Error(`${word} is not in WORDS`)
-  return entry.id
-}
-
 export const clip = {
-  name: (char: string) => `fs/name/${letterId(char)}`,
-  starts: (char: string) => `fs/starts/${letterId(char)}`,
-  word: (word: string) => `fs/word/${wordId(word)}`,
-  blend: (id: string) => `fs/blend/${id}`,
-  sentence: (id: string) => `fs/sentence/${id}`,
+  word: (id: WordId) => `fs/word/${WORDS[id].id}`,
+  shape: (kind: ShapeKind) => `fs/word/${SHAPES[kind].id}`,
+  sentence: (id: SentenceId) => `fs/sentence/${id}`,
+  stem: (id: StemId) => `fs/stem/${id}`,
   /** Maryam's line `n` (from 0) for a question style. */
   line: (group: LineGroup, n = 0) => `ar/q/${group}-${n + 1}`,
   ar: (group: ArGroup, n = 0) => `ar/ui/${group}-${n + 1}`,
@@ -407,69 +222,68 @@ export const clip = {
 
 // ── Lessons and the book's instruction lines ──────────────────────────────
 export const TOPICS: Topic[] = [
-  { id: 'picture', title: 'الصورة المناسبة للحرف', card: 'تحديد الصورة المناسبة للحرف المحدد', art: ['txt:ف', '🐘'] },
-  { id: 'sound', title: 'صوت الحرف والصورة', card: 'كتابة صوت الحرف الدال على الصورة', art: ['🦌', 'txt:غ'] },
-  { id: 'missing', title: 'الحرف الناقص', card: 'إكمال الكلمة بالحرف الناقص', art: ['🍎', 'txt:؟'] },
-  { id: 'blend', title: 'تركيب الكلمة', card: 'تركيب الحروف لتكوين كلمة', art: ['🧩', 'txt:+'] },
-  { id: 'handwriting', title: 'نسخ الجملة', card: 'نسخ جملة بخط جميل', art: ['✏️', 'txt:م'] },
+  { id: 'understand', title: 'الفهم والاستيعاب', card: 'الدرسان الأول والثاني', art: ['🏠', '✏️'] },
+  { id: 'sentences', title: 'الكلمات والجمل', card: 'أصل – أرتب – أكمل', art: ['🧩', '📝'] },
+  { id: 'vocab', title: 'الحصيلة اللغوية', card: 'الجمع والمرادف', art: ['🏘️', '✏️'] },
+  { id: 'rhetoric', title: 'البلاغة', card: 'الأشكال والمجموعات', art: ['🔺', '⚽'] },
+  // Apple draws its family emoji as grey outlines: groups of people are single faces side by side.
+  { id: 'pronouns', title: 'السلامة اللغوية', card: 'أنا ونحن · ص ٢٣٦ و٢٥٣', art: ['🙋', '👫'] },
+  { id: 'handwriting', title: 'أكتب بخط جميل', card: 'جمل الدرسين', art: ['📒', '✏️'] },
 ]
 
 export const FORMATS: Record<Format, FormatInfo> = {
-  'pic-for-letter': { instruction: 'أختار الصورة المناسبة للحرف', part: 1 },
-  'letter-sound': { instruction: 'أشاهد – أكتب صوت الحرف المناسب للصورة', part: 2 },
-  missing: { instruction: 'أكمل الكلمة بالحرف الناقص', part: 3 },
-  blend: { instruction: 'أركب الحروف لتكوين كلمة', part: 4 },
-  copy: { instruction: 'أنسخ الجملة بخط جميل', part: 5 },
+  completion: { instruction: 'أختار التكملة الصحيحة', part: 1 },
+  scene: { instruction: 'أختار الصورة المعبرة عن الدرس', part: 1 },
+  question: { instruction: 'أقرأ – أختار الإجابة الصحيحة', part: 1 },
+  same: { instruction: 'أختار الكلمة المشابهة', part: 2 },
+  order: { instruction: 'أرتب – أقرأ', part: 2 },
+  fill: { instruction: 'أكمل – أقرأ', part: 2 },
+  'plural-pic': { instruction: 'أضع العلامة تحت الصورة المناسبة', part: 3 },
+  'plural-word': { instruction: 'أختار الجمع المناسب', part: 3 },
+  synonym: { instruction: 'أختار التكملة الصحيحة', part: 3 },
+  'odd-shape': { instruction: 'ألاحظ – أحوط الشكل المختلف', part: 4 },
+  'like-shape': { instruction: 'أختار الصورة المشابهة للشكل', part: 4 },
+  'odd-one': { instruction: 'ألاحظ – أختار الشيء الذي لا ينتمي إلى المجموعة', part: 4 },
+  find: { instruction: 'أقرأ – أحوط الكلمة', part: 5 },
+  pronoun: { instruction: 'أختار – أكمل الجملة بالكلمة المناسبة', part: 5 },
+  copy: { instruction: 'أنسخ الجملة بخط جميل', part: 6 },
 }
 
 /** The mock test's question headings, as on the school's test paper. */
-export const PART_TITLES = ['', 'السؤال الأول', 'السؤال الثاني', 'السؤال الثالث', 'السؤال الرابع', 'السؤال الخامس'] as const
+export const PART_TITLES = ['', 'السؤال الأول', 'السؤال الثاني', 'السؤال الثالث', 'السؤال الرابع', 'السؤال الخامس', 'السؤال السادس'] as const
 
 // ── What Maryam says for each question style ──────────────────────────────
 // Several lines per style, in different shapes (a question, a tip, a picture to imagine),
-// written for this quiz rather than taken from the family's other quizzes. The letter, word or
-// sentence (Layla) is said just before the line.
+// written for this quiz rather than taken from the family's other quizzes. Layla's word,
+// question or sentence is said just before the line.
 export const ASK_LINES = {
-  // After the letter's name.
-  'pic-for-letter': [
-    'وين الصورة اللي تبدأ بهالحرف؟',
-    'نسمع اسم كل صورة، ونختار اللي أولها هالحرف.',
-    'أي صورة اسمها يبدأ بهالحرف؟',
-    'ننتبه لأول صوت في اسم الصورة.',
-  ],
-  // After the picture's word.
-  'letter-sound': [
-    'نكتب حرف أول صوت نسمعه.',
-    'نقول اسم الصورة على مهل، ونكتب أول حرف فيها.',
-    'بأي حرف تبدأ هالكلمة؟ نكتبه في المربع.',
-    'نسمع الكلمة زين، ونلقى حرفها الأول.',
-  ],
-  // After the word.
-  missing: [
-    'الكلمة ناقصها حرف، شنو هو؟',
-    'نقرا الكلمة مع الصورة، ونكمل الحرف الناقص.',
-    'حرف طاح من الكلمة، نرجعه مكانه.',
-    'نسمع الكلمة على مهل، وين الحرف الناقص؟',
-  ],
-  blend: [
-    'نركب الحروف مع بعض، شنو الكلمة؟',
-    'نقرا الحروف من اليمين، حرف حرف، ونلقى الكلمة.',
-    'ثلاثة حروف تصير كلمة وحدة، أي كلمة؟',
-    'نجمع الحروف بالترتيب، ونختار الكلمة اللي تطلع.',
-  ],
+  completion: ['شنو يكمل الجملة صح؟', 'نقرا البداية، ونختار التكملة.', 'وحدة بس تكمل الجملة، وينها؟'],
+  scene: ['أي صورة تحكي هالجملة؟', 'نسمع الجملة، ونلقى صورتها.', 'الصورة اللي تشبه الدرس، وينها؟'],
+  question: ['جواب السؤال في الدرس، شنو هو؟', 'نتذكر الدرس، ونختار الجواب.', 'سؤال سهل، نختار الصح.'],
+  // Same word and finding أنا or نحن: after the word.
+  same: ['ندور عليها، نفسها بالضبط.', 'نطالع حرف حرف، وين نفس الكلمة؟', 'كلمات تتشابه، وحدة بس هي نفسها.'],
+  order: ['ندوس الكلمات بالترتيب، ونسوي الجملة.', 'نرتبها كلمة كلمة، من أول الجملة.', 'نرتب الكلمات، وتطلع جملة حلوة.'],
+  fill: ['الجملة ناقصها كلمة، شنو هي؟', 'نقرا الجملة، ونحط الكلمة الناقصة.', 'كلمة ضايعة، نرجعها مكانها.'],
+  plural: ['الجمع يعني وايد، مو واحد.', 'شنو جمع هالكلمة؟', 'نختار الجمع، أكثر من اثنين.'],
+  synonym: ['المرادف كلمة بنفس المعنى.', 'أي كلمة معناها مثلها؟', 'كلمة ثانية تعطي نفس المعنى، وينها؟'],
+  // The different shape and the odd one out.
+  odd: ['وحدة مو مثل الباقين، وينها؟', 'نطالع زين، شنو اللي يختلف؟', 'أي وحدة ما تناسب البقية؟'],
+  // After the shape's name.
+  'like-shape': ['أي صورة شكلها مثله؟', 'ندور على شي بنفس الشكل.', 'نطالع الشكل، ونلقى شي يشبهه.'],
+  pronoun: ['نطالع الصورة، أنا ولا نحن؟', 'في الصورة واحد بروحه، ولا أكثر من واحد؟', 'أنا أكتب، ونحن نكتب، شنو يناسب؟'],
   // After the sentence.
   copy: [
     'ننسخ الجملة بخط حلو، نمشي بإصبعنا فوق الرمادي.',
     'نكتب الجملة على مهل، كلمة كلمة، من اليمين.',
     'خطنا حلو ومرتب، نكتب فوق الكتابة الرمادية.',
   ],
-} as const satisfies Record<Format, readonly string[]>
+} as const satisfies Record<string, readonly string[]>
 
 export type LineGroup = keyof typeof ASK_LINES
 
 /** Maryam's lines for the moments around the questions. */
 export const AR_LINES = {
-  welcome: ['هلا والله! جاهزين نتدرب على العربي؟ نختار درس.', 'يا هلا! حروف الوحدة الثالثة تنطرنا، من وين نبدأ؟'],
+  welcome: ['هلا والله! درس حمد ودرس أمل ينطرونا، نختار درس.', 'يا هلا! جمل وكلمات حلوة اليوم، من وين نبدأ؟'],
   'test-intro': ['اختبار تجريبي مثل ورقة المدرسة، يلا نبدأ من السؤال الأول!', 'جاهزين؟ نفس أسئلة الاختبار وبنفس الترتيب، يلا!'],
   // The mock test, as each of its questions begins.
   'part-1': ['السؤال الأول'],
@@ -477,23 +291,21 @@ export const AR_LINES = {
   'part-3': ['السؤال الثالث'],
   'part-4': ['السؤال الرابع'],
   'part-5': ['السؤال الخامس'],
+  'part-6': ['السؤال السادس'],
   /** Copying: the first check did not pass. */
   'trace-again': ['شوي بعد! نكتب فوق الخط الرمادي بالضبط.', 'باقي كلمات ما كتبناها، نكملها فوق الرمادي.'],
   /** A copy that missed: before the sentence is said. */
   review: ['نطالعها مع بعض.', 'نسمع الجملة مرة ثانية.'],
   /** A wrong choice: a kind word, then the explanation. */
   retry: ['قريبة حيل!', 'ما عليه، نتعلمها الحين.', 'حلو إننا حاولنا!', 'هذي تبي تركيز شوي.', 'عادي، الغلط يعلمنا.', 'المرة الياية نضبطها!', 'نشوفها سوا.'],
-  // The explanation after a miss: each line leads into the letter or word that follows it.
-  'x-missing': ['الحرف الناقص هو', 'الكلمة ناقصها'],
-  'x-blend': ['الحروف مع بعض تصير', 'نقراها مع بعض'],
-  // Cheers: for any question, and for one kind of question.
+  // Cheers: for any question, and for one lesson.
   cheer: [
-    'الحروف صارت صحابنا!',
+    'الكلمات صارت صحابنا!',
     'قراية ولا أحلى!',
     'صح، ومن أول مرة!',
     'يا سلام على هالجواب!',
     'تبارك الله!',
-    'حروفنا قوية!',
+    'قرايتنا قوية!',
     'العربي حلو، والجواب أحلى!',
     'نجمة جديدة لنا!',
     'زين زين!',
@@ -505,15 +317,16 @@ export const AR_LINES = {
     'وصلنا للجواب الصح!',
     'صح، وبسرعة!',
   ],
-  'cheer-picture': ['الصورة والحرف أصحاب!', 'عرفناها من أول صوت!', 'نظرة وحدة وعرفناها!'],
-  'cheer-sound': ['الأذن ذكية!', 'سمعنا الصوت صح!', 'أول صوت، وأول حرف!'],
-  'cheer-missing': ['الحرف رجع لبيته!', 'كملنا الكلمة!', 'ولا حرف ناقص!'],
-  'cheer-blend': ['ركبناها صح!', 'الحروف صارت كلمة!', 'تركيب مضبوط!'],
+  'cheer-understand': ['فهمنا الدرس زين!', 'قرينا وفهمنا!'],
+  'cheer-sentences': ['الجملة صارت مرتبة!', 'كلمة كلمة، وكلها صح!'],
+  'cheer-vocab': ['كلمة يديدة صارت لنا!', 'عرفنا معناها!'],
+  'cheer-rhetoric': ['عين تلقط كل شي!', 'لقيناها بسرعة!'],
+  'cheer-pronouns': ['أنا ونحن صاروا سهلين!', 'اخترنا الكلمة اللي تناسب!'],
   'cheer-trace': ['خط يجنن!', 'كتبناها حلوة ومرتبة!', 'الجملة صارت أحلى بخطنا!'],
   /** Three, then five right answers running. */
   'streak-3': ['ثلاثة ورا بعض، كلها صح!', 'ثلاثة صح، نكمل!'],
   'streak-5': ['خمسة صح ورا بعض، عاش!', 'خمسة كلها صح، ما شاء الله!'],
-  'done-great': ['النجوم كلها لنا، والحروف بعد!', 'جولة تفرح الأهل!'],
+  'done-great': ['النجوم كلها لنا، والكلمات بعد!', 'جولة تفرح الأهل!'],
   'done-good': ['زين! نعيدها ونصير أشطر.', 'كل جولة نتعلم أكثر، نعيدها؟'],
 } as const satisfies Record<string, readonly string[]>
 
@@ -542,10 +355,20 @@ function voiced(group: LineGroup, before: string[] = []): Pick<Question, 'lines'
 type Extra = { difficulty: number }
 
 const SKILLS: Record<Format, string[]> = {
-  'pic-for-letter': ['letter_picture', 'initial_sound'],
-  'letter-sound': ['initial_sound', 'letter_writing'],
-  missing: ['missing_letter', 'spelling'],
-  blend: ['blending', 'short_vowels'],
+  completion: ['comprehension', 'sentence_completion'],
+  scene: ['comprehension', 'picture_meaning'],
+  question: ['comprehension', 'text_recall'],
+  same: ['word_recognition', 'visual_matching'],
+  order: ['sentence_order', 'reading'],
+  fill: ['sentence_completion', 'reading'],
+  'plural-pic': ['vocabulary', 'plural'],
+  'plural-word': ['vocabulary', 'plural'],
+  synonym: ['vocabulary', 'synonym'],
+  'odd-shape': ['rhetoric', 'shapes'],
+  'like-shape': ['rhetoric', 'shapes'],
+  'odd-one': ['rhetoric', 'categories'],
+  find: ['pronouns', 'word_recognition'],
+  pronoun: ['pronouns', 'grammar'],
   copy: ['handwriting', 'copying'],
 }
 
@@ -565,247 +388,558 @@ function base(key: string, topic: TopicId, kind: QuestionKind, format: Format, e
   return { key: `${topic}:${key}`, topic, kind, format, options: [] as Option[], reveal: [] as string[], explain: [] as Spoken[], note: '', skills: SKILLS[format], ...extra }
 }
 
-function pictureOf(word: string): string {
-  const art = WORDS[word]?.art
-  if (!art) throw new Error(`${word} has no picture`)
-  return art
+/** A word to choose, in the reading font. */
+const wordOption = (text: string, id = bare(text)): Option => ({ id, art: `txt:${text}`, label: bare(text) })
+/** A picture to choose. */
+const pictureOption = (id: string, art: ArtRef, label: string): Option => ({ id, art, label })
+
+interface Picture {
+  art: ArtRef
+  label: string
 }
 
-const pictureOption = (word: string): Option => ({ id: word, art: pictureOf(word), label: word, clip: clip.word(word) })
-const letterKey = (char: string): Option => ({ id: char, art: `txt:${char}`, label: `حرف ${letterOf(char).name}` })
+const sentenceText = (id: SentenceId) => SENTENCES[id].text
 
-/** Six letter keys in the book's order: the answer, its look-alikes and others from the unit. */
-function keysFor(char: string, random?: Random): Option[] {
-  const near = LOOK_ALIKE[char] ?? []
-  const rest = LETTERS.map((letter) => letter.char).filter((other) => other !== char && !near.includes(other))
-  const others = random ? pickSome(rest, 3, random) : rest.slice(0, 3)
-  const chosen = new Set([char, ...near, ...others])
-  return LETTERS.filter((letter) => chosen.has(letter.char)).map((letter) => letterKey(letter.char))
-}
-
-/** Two pictures for other letters: one for a look-alike letter where the unit has one. */
-function decoyPictures(char: string, random?: Random): string[] {
-  const near = (LOOK_ALIKE[char] ?? []).flatMap((other) => PICTURE_WORDS[other] ?? [])
-  const far = LETTERS.filter((letter) => letter.char !== char && !(LOOK_ALIKE[char] ?? []).includes(letter.char)).flatMap((letter) => PICTURE_WORDS[letter.char] ?? [])
-  if (!random) return [near[0]!, far[0]!]
-  return [pickOne(near, random), pickOne(far, random)]
-}
-
-/** 1. A letter, then the picture that starts with it (three pictures, as the book circles them). */
-function picFor(char: string, extra: Extra): Question {
-  const letter = letterOf(char)
-  const dress = (answer: string, decoys: string[]): Dress => ({
-    options: [answer, ...decoys].map(pictureOption),
-    answer,
-    reveal: [clip.word(answer)],
-    explain: [clip.word(answer), clip.starts(char)],
-    note: `${answer} تبدأ بحرف ${letter.name}`,
-  })
-  const words = PICTURE_WORDS[char]!
+/** 1a. «أختار التكملة الصحيحة»: the beginning of a sentence, and its ending among others. */
+function completion(key: string, stem: StemId, answer: Picture | string, others: readonly (Picture | string)[], pick: number, reveal: string[], extra: Extra): Question {
+  const option = (entry: Picture | string, n: number) => (typeof entry === 'string' ? wordOption(entry) : pictureOption(`p${n}`, entry.art, entry.label))
+  const dress = (decoys: (Picture | string)[]): Dress => ({ options: [answer, ...decoys].map((entry) => option(entry, entry === answer ? 0 : 1 + others.indexOf(entry))) })
+  const first = dress(others.slice(0, pick)).options!
   return {
-    ...base(letter.id, 'picture', 'pick', 'pic-for-letter', extra),
-    ...voiced('pic-for-letter', [clip.name(char)]),
-    letter: char,
-    subject: `txt:${char}`,
-    ...(dress(words[0]!, decoyPictures(char)) as Required<Pick<Dress, 'options' | 'answer' | 'reveal' | 'explain' | 'note'>>),
-    vary: (random) => dress(pickOne(words, random), decoyPictures(char, random)),
+    ...base(key, 'understand', 'pick', 'completion', extra),
+    ...voiced('completion', [clip.stem(stem)]),
+    focus: stem,
+    prompt: `${STEMS[stem]} ${GAP}`,
+    options: first,
+    answer: first[0]!.id,
+    reveal,
+    explain: reveal,
+    note: `${bare(STEMS[stem])} ${typeof answer === 'string' ? bare(answer) : answer.label}`,
+    vary: others.length > pick ? (random) => dress(pickSome(others, pick, random)) : undefined,
   }
 }
 
-/** 2. A picture, then its first letter written in the box (the review's «أشاهد - أكتب»). */
-function soundOf(char: string, extra: Extra): Question {
-  const letter = letterOf(char)
-  const dress = (word: string, keys: Option[]): Dress => ({
-    ask: [clip.word(word), clip.line('letter-sound')],
-    subject: pictureOf(word),
-    word,
-    options: keys,
-    explain: [clip.word(word), clip.starts(char)],
-    note: `${word} تبدأ بحرف ${letter.name}`,
-  })
-  const words = PICTURE_WORDS[char]!
-  const first = dress(words[0]!, keysFor(char))
+/** 1b. «الصورة المعبرة عن الدرس»: the lesson's sentences, and the picture that tells them. */
+function scene(key: string, sentences: SentenceId[], right: Picture, wrong: readonly Picture[], extra: Extra): Question {
+  const dress = (other: Picture): Dress => ({ options: [pictureOption('right', right.art, right.label), pictureOption('other', other.art, other.label)] })
   return {
-    ...base(letter.id, 'sound', 'keys', 'letter-sound', extra),
-    ...voiced('letter-sound'),
-    ...first,
-    ask: first.ask!,
-    letter: char,
+    ...base(key, 'understand', 'pick', 'scene', extra),
+    ...voiced('scene', sentences.map(clip.sentence)),
+    focus: sentences[0],
+    prompt: sentences.map(sentenceText).join(' '),
+    ...(dress(wrong[0]!) as Required<Pick<Dress, 'options'>>),
+    answer: 'right',
+    reveal: sentences.map(clip.sentence),
+    explain: sentences.map(clip.sentence),
+    note: right.label,
+    vary: (random) => dress(pickOne(wrong, random)),
+  }
+}
+
+/** 1c. A question on the lesson's text, its answer among others. */
+function question(key: string, stem: StemId, focus: SentenceId, answer: Picture | string, others: readonly (Picture | string)[], reveal: string[], extra: Extra): Question {
+  const q = completion(key, stem, answer, others, 2, reveal, extra)
+  return { ...q, ...voiced('question', [clip.stem(stem)]), format: 'question', skills: SKILLS.question, focus, prompt: STEMS[stem], note: `${bare(STEMS[stem])} ${typeof answer === 'string' ? bare(answer) : answer.label}` }
+}
+
+const LESSON_WORDS: WordId[] = ['maa', 'hamad', 'qalam', 'ana', 'amal', 'askunu', 'fi', 'bayt', 'said', 'nahnu']
+
+/** 2a. «أصل كل كلمة بالكلمة المشابهة لها», as a choice: the same word, a look-alike, another word. */
+function same(id: WordId, lookAlike: string, extra: Extra): Question {
+  const word = WORDS[id]
+  const near = LESSON_WORDS.filter((other) => other !== id)
+  const dress = (other: WordId): Dress => ({ options: [wordOption(word.text, 'same'), wordOption(lookAlike, 'look'), wordOption(WORDS[other].text, 'other')] })
+  return {
+    ...base(`same-${id}`, 'sentences', 'pick', 'same', extra),
+    ...voiced('same', [clip.word(id)]),
+    focus: id,
+    subject: `txt:${word.text}`,
+    ...(dress(near[0]!) as Required<Pick<Dress, 'options'>>),
+    answer: 'same',
+    reveal: [clip.word(id)],
+    explain: [clip.word(id)],
+    note: bare(word.text),
+    vary: (random) => dress(pickOne(near, random)),
+  }
+}
+
+/** 2b. «أرتب – أكتب – أقرأ»: the words of a sentence, shuffled, to tap in order. */
+function order(id: SentenceId, extra: Extra): Question {
+  const words = sentenceText(id).split(' ')
+  return {
+    ...base(`order-${id}`, 'sentences', 'order', 'order', extra),
+    ...voiced('order'),
+    focus: id,
+    words,
+    answer: words.map((word) => bare(word.replace(/\.$/, ''))).join(' '),
+    reveal: [clip.sentence(id)],
+    explain: [clip.sentence(id)],
+    note: sentenceText(id),
+  }
+}
+
+/** 2c. «أكمل – أقرأ»: a lesson sentence with one word missing, and its picture. */
+function fill(key: string, id: SentenceId, gap: number, decoys: string[], picture: ArtRef, extra: Extra): Question {
+  const words = sentenceText(id).split(' ')
+  const right = words[gap]!.replace(/\.$/, '')
+  const prompt = words.map((word, n) => (n === gap ? (word.endsWith('.') ? `${GAP}.` : GAP) : word)).join(' ')
+  return {
+    ...base(`fill-${key}`, 'sentences', 'pick', 'fill', extra),
+    ...voiced('fill'),
+    focus: id,
+    prompt,
+    subject: picture,
+    options: [wordOption(right, 'right'), ...decoys.map((text, n) => wordOption(text, `w${n + 1}`))],
+    answer: 'right',
+    reveal: [clip.sentence(id)],
+    explain: [clip.sentence(id)],
+    note: sentenceText(id),
+  }
+}
+
+/** 3a. «جمع كلمة (قلم)»: one, or a group (the book's two pictures). */
+function pluralPicture(key: 'qalam' | 'bayt', art: string, plural: WordId, extra: Extra): Question {
+  const stem: StemId = key === 'qalam' ? 'plural-qalam' : 'plural-bayt'
+  return {
+    ...base(`plural-${key}`, 'vocab', 'pick', 'plural-pic', extra),
+    ...voiced('plural', [clip.stem(stem)]),
+    focus: key,
+    prompt: `جَمْعُ كَلِمَةِ (${WORDS[key].text.replace(/[ٌٍ]$/, 'ٌ')}):`,
+    options: [pictureOption('many', `many:${art}`, bare(WORDS[plural].text)), pictureOption('one', art, bare(WORDS[key].text))],
+    answer: 'many',
+    reveal: [clip.word(plural)],
+    explain: [clip.stem(stem), clip.word(plural)],
+    note: `${bare(WORDS[key].text)} ← ${bare(WORDS[plural].text)}`,
+  }
+}
+
+/** 3b. «أصل كلمة (قلم) بجمعها المناسب», as a choice. */
+function pluralWord(key: 'qalam' | 'bayt', plural: WordId, decoys: string[], extra: Extra): Question {
+  const q = pluralPicture(key, '', plural, extra)
+  return {
+    ...q,
+    key: `vocab:plural-${key}-word`,
+    format: 'plural-word',
+    options: [wordOption(WORDS[plural].text, 'right'), ...decoys.map((text, n) => wordOption(text, `w${n + 1}`))],
+    answer: 'right',
+  }
+}
+
+/** 3c. «مرادف كلمة (أسكن)». */
+function synonym(extra: Extra): Question {
+  const others = ['أَلْعَبُ', 'أَكْتُبُ', 'أَرْسُمُ']
+  const dress = (decoys: string[]): Dress => ({ options: [wordOption(WORDS.aishu.text, 'right'), ...decoys.map((text) => wordOption(text))] })
+  return {
+    ...base('synonym-askunu', 'vocab', 'pick', 'synonym', extra),
+    ...voiced('synonym', [clip.stem('synonym')]),
+    focus: 'askunu',
+    prompt: 'مُرَادِفُ كَلِمَةِ (أَسْكُنُ):',
+    ...(dress(others.slice(0, 2)) as Required<Pick<Dress, 'options'>>),
+    answer: 'right',
+    reveal: [clip.word('aishu')],
+    explain: [clip.stem('synonym'), clip.word('aishu')],
+    note: 'أسكن = أعيش',
+    vary: (random) => dress(pickSome(others, 2, random)),
+  }
+}
+
+/** 4a. «أحوط الشكل المختلف»: four smiling shapes, one of another shape (page 211). */
+function oddShape(same: ShapeKind, odd: ShapeKind, extra: Extra): Question {
+  const dress = (random?: Random): Dress => {
+    const spot = random ? Math.floor(random() * 4) : 3
+    return { options: [0, 1, 2, 3].map((n) => pictureOption(n === spot ? 'odd' : `s${n}`, `face:${n === spot ? odd : same}`, n === spot ? SHAPES[odd].name : SHAPES[same].name)) }
+  }
+  return {
+    ...base(`shape-${odd}-in-${same}`, 'rhetoric', 'pick', 'odd-shape', extra),
+    ...voiced('odd'),
+    focus: `shape-${same}`,
+    ...(dress() as Required<Pick<Dress, 'options'>>),
+    answer: 'odd',
+    reveal: [clip.shape(odd)],
+    explain: [clip.shape(odd)],
+    note: `${SHAPES[odd].name} يختلف عن ${SHAPES[same].name}`,
+    vary: (random) => dress(random),
+  }
+}
+
+/** Everyday things by their shape (page 211: the ball, the window, the set square, the notebook). */
+const BY_SHAPE: Partial<Record<ShapeKind, Picture[]>> = {
+  circle: [
+    { art: '⚽', label: 'كرة' },
+    { art: '🍪', label: 'بسكويتة' },
+    { art: '🕐', label: 'ساعة' },
+    { art: '🍩', label: 'دونات' },
+  ],
+  square: [{ art: '🪟', label: 'شباك' }],
+  triangle: [
+    { art: '📐', label: 'مسطرة مثلثة' },
+    { art: '🍕', label: 'قطعة بيتزا' },
+  ],
+  rectangle: [
+    { art: '🚪', label: 'باب' },
+    { art: '📱', label: 'هاتف' },
+    { art: '💵', label: 'نقود' },
+  ],
+}
+
+/** 4b. «أصل بين الأشكال المتشابهة» / «ألون الصور المشابهة لشكل الـ ■», as a choice. */
+function likeShape(kind: ShapeKind, extra: Extra): Question {
+  // A square and an oblong are not told apart here: they never stand against each other.
+  const kin = (a: ShapeKind, b: ShapeKind) => a === b || (['square', 'rectangle'].includes(a) && ['square', 'rectangle'].includes(b))
+  const others = (Object.keys(BY_SHAPE) as ShapeKind[]).filter((other) => !kin(other, kind))
+  const dress = (random?: Random): Dress => {
+    const own = BY_SHAPE[kind]!
+    const right = random ? pickOne(own, random) : own[0]!
+    const shapes = random ? pickSome(others, 2, random) : others.slice(0, 2)
+    const wrong = shapes.map((other) => (random ? pickOne(BY_SHAPE[other]!, random) : BY_SHAPE[other]![0]!))
+    return {
+      options: [pictureOption('right', right.art, right.label), ...wrong.map((entry, n) => pictureOption(`w${n + 1}`, entry.art, entry.label))],
+      note: `${right.label} شكلها مثل ${SHAPES[kind].name}`,
+    }
+  }
+  const first = dress()
+  return {
+    ...base(`like-${kind}`, 'rhetoric', 'pick', 'like-shape', extra),
+    ...voiced('like-shape', [clip.shape(kind)]),
+    focus: `shape-${kind}`,
+    subject: `shape:${kind}`,
+    prompt: SHAPES[kind].shown,
     options: first.options!,
-    explain: first.explain!,
+    answer: 'right',
+    reveal: [clip.shape(kind)],
+    explain: [clip.shape(kind)],
     note: first.note!,
-    answer: char,
-    reveal: [clip.name(char)],
-    vary: (random) => dress(pickOne(words, random), keysFor(char, random)),
+    vary: (random) => dress(random),
   }
 }
 
-/** 3. A word with one letter missing and its picture (each lesson's «أكمل»). */
-function missing(word: string, index: number, extra: Extra): Question {
-  const letters = lettersOf(word)
-  const char = letters[index]!
+interface Group {
+  id: string
+  /** What the group is, for the feedback. */
+  name: string
+  members: Picture[]
+  odd: Picture[]
+  instruction?: string
+}
+
+/** 4c. Three of a group and one that does not belong (pages 227: the room, the school bag, the chairs). */
+const GROUPS: Group[] = [
+  {
+    id: 'room',
+    name: 'الغرفة',
+    instruction: 'ألاحظ – أميز الشيء الذي لا ينتمي إلى الغرفة',
+    members: [
+      { art: '🛏️', label: 'سرير' },
+      { art: '🕰️', label: 'ساعة' },
+      { art: '📚', label: 'كتب' },
+      { art: '🪑', label: 'كرسي' },
+      { art: '💡', label: 'مصباح' },
+    ],
+    odd: [
+      { art: '🐴', label: 'حصان' },
+      { art: '🐄', label: 'بقرة' },
+      { art: '🐪', label: 'جمل' },
+    ],
+  },
+  {
+    id: 'school',
+    name: 'أدوات المدرسة',
+    members: [
+      { art: '✏️', label: 'قلم' },
+      { art: '📕', label: 'كتاب' },
+      { art: '📏', label: 'مسطرة' },
+      { art: '🖍️', label: 'ألوان' },
+      { art: '✂️', label: 'مقص' },
+      { art: '🎒', label: 'حقيبة' },
+    ],
+    odd: [
+      { art: '🧸', label: 'دمية' },
+      { art: '🍌', label: 'موز' },
+      { art: '🐟', label: 'سمكة' },
+    ],
+  },
+  {
+    id: 'fruit',
+    name: 'الفواكه',
+    members: [
+      { art: '🍎', label: 'تفاحة' },
+      { art: '🍌', label: 'موز' },
+      { art: '🍇', label: 'عنب' },
+      { art: '🍊', label: 'برتقالة' },
+      { art: '🍓', label: 'فراولة' },
+      { art: '🍉', label: 'بطيخ' },
+    ],
+    odd: [
+      { art: '🚗', label: 'سيارة' },
+      { art: '🧦', label: 'جوارب' },
+      { art: '✏️', label: 'قلم' },
+    ],
+  },
+  {
+    id: 'animals',
+    name: 'الحيوانات',
+    members: [
+      { art: '🐱', label: 'قطة' },
+      { art: '🐶', label: 'كلب' },
+      { art: '🐰', label: 'أرنب' },
+      { art: '🐮', label: 'بقرة' },
+      { art: '🐑', label: 'خروف' },
+      { art: '🐔', label: 'دجاجة' },
+    ],
+    odd: [
+      { art: '🍎', label: 'تفاحة' },
+      { art: '🚌', label: 'حافلة' },
+      { art: '🪑', label: 'كرسي' },
+    ],
+  },
+  {
+    id: 'vehicles',
+    name: 'وسائل النقل',
+    members: [
+      { art: '🚗', label: 'سيارة' },
+      { art: '🚌', label: 'حافلة' },
+      { art: '✈️', label: 'طائرة' },
+      { art: '🚂', label: 'قطار' },
+      { art: '🚢', label: 'سفينة' },
+    ],
+    odd: [
+      { art: '🌳', label: 'شجرة' },
+      { art: '🍌', label: 'موز' },
+      { art: '🐱', label: 'قطة' },
+    ],
+  },
+  {
+    id: 'clothes',
+    name: 'الملابس',
+    members: [
+      { art: '👕', label: 'قميص' },
+      { art: '👖', label: 'بنطلون' },
+      { art: '👗', label: 'فستان' },
+      { art: '🧦', label: 'جوارب' },
+      { art: '🧢', label: 'قبعة' },
+      { art: '🧥', label: 'معطف' },
+    ],
+    odd: [
+      { art: '🥕', label: 'جزر' },
+      { art: '⚽', label: 'كرة' },
+      { art: '🐟', label: 'سمكة' },
+    ],
+  },
+  {
+    id: 'sea',
+    name: 'حيوانات البحر',
+    members: [
+      { art: '🐟', label: 'سمكة' },
+      { art: '🐬', label: 'دلفين' },
+      { art: '🐙', label: 'أخطبوط' },
+      { art: '🦀', label: 'سلطعون' },
+      { art: '🐳', label: 'حوت' },
+    ],
+    odd: [
+      { art: '🐪', label: 'جمل' },
+      { art: '🦁', label: 'أسد' },
+      { art: '🐔', label: 'دجاجة' },
+    ],
+  },
+  {
+    id: 'kitchen',
+    name: 'أدوات المطبخ',
+    members: [
+      { art: '🍳', label: 'مقلاة' },
+      { art: '🥄', label: 'ملعقة' },
+      { art: '🍴', label: 'شوكة وسكين' },
+      { art: '🍽️', label: 'صحن' },
+      { art: '🫖', label: 'إبريق' },
+    ],
+    odd: [
+      { art: '⚽', label: 'كرة' },
+      { art: '🧸', label: 'دمية' },
+      { art: '🚗', label: 'سيارة' },
+    ],
+  },
+]
+
+function oddOne(group: Group, extra: Extra): Question {
+  const dress = (random?: Random): Dress => {
+    const members = random ? pickSome(group.members, 3, random) : group.members.slice(0, 3)
+    const odd = random ? pickOne(group.odd, random) : group.odd[0]!
+    return {
+      options: [pictureOption('odd', odd.art, odd.label), ...members.map((entry, n) => pictureOption(`m${n + 1}`, entry.art, entry.label))],
+      note: `${odd.label} لا ينتمي إلى ${group.name}`,
+    }
+  }
+  const first = dress()
   return {
-    ...base(wordId(word), 'missing', 'keys', 'missing', extra),
-    ...voiced('missing', [clip.word(word)]),
-    letter: char,
-    subject: pictureOf(word),
-    word,
-    gap: index,
-    options: keysFor(char),
-    answer: char,
-    reveal: [clip.word(word)],
-    explain: [clip.word(word), { line: 'x-missing' }, clip.name(char)],
-    note: word,
-    vary: (random) => ({ options: keysFor(char, random) }),
+    ...base(`group-${group.id}`, 'rhetoric', 'pick', 'odd-one', extra),
+    ...voiced('odd'),
+    instruction: group.instruction,
+    focus: group.id,
+    options: first.options!,
+    answer: 'odd',
+    note: first.note!,
+    vary: (random) => dress(random),
   }
 }
 
-const bareLetters = (blend: Blend) => blend.syllables.map((syllable) => lettersOf(syllable)[0]!)
-
-/** Words of the bank that share the most letters with this one, closest first. */
-function nearBlends(blend: Blend): Blend[] {
-  const mine = bareLetters(blend)
-  const score = (other: Blend) => {
-    const theirs = bareLetters(other)
-    const same = theirs.filter((char, n) => char === mine[n]).length
-    const shared = theirs.filter((char) => mine.includes(char)).length
-    return same * 2 + shared
-  }
-  return BLENDS.filter((other) => other.id !== blend.id)
-    .map((other) => ({ other, value: score(other) }))
-    .sort((a, b) => b.value - a.value || a.other.id.localeCompare(b.other.id))
-    .map((entry) => entry.other)
-}
-
-/** 4. Letters with short vowels, joined into the word they make (the book's «أركب»). */
-function blendQ(blend: Blend, extra: Extra): Question {
-  const near = nearBlends(blend)
-  const option = (entry: Blend): Option => ({ id: entry.id, art: `txt:${entry.word}`, label: entry.word })
-  const dress = (others: Blend[]): Dress => ({ options: [blend, ...others].map(option) })
+/** 5a. «أقرأ – أحوط كلمة (أنا)» (page 236) and «أقرأ – أظلل كلمة (نحن)» (page 253). */
+function find(id: 'ana' | 'nahnu', instruction: string, decoys: string[], extra: Extra): Question {
+  const word = WORDS[id]
   return {
-    ...base(blend.id, 'blend', 'pick', 'blend', extra),
-    ...voiced('blend'),
-    syllables: blend.syllables,
-    ...(dress(near.slice(0, 2)) as Required<Pick<Dress, 'options'>>),
-    answer: blend.id,
-    reveal: [clip.blend(blend.id)],
-    explain: [{ line: 'x-blend' }, clip.blend(blend.id)],
-    note: `${blend.syllables.join(' + ')} = ${blend.word}`,
-    vary: (random) => dress(pickSome(near.slice(0, 6), 2, random)),
+    ...base(`find-${id}`, 'pronouns', 'pick', 'find', extra),
+    ...voiced('same', [clip.word(id)]),
+    instruction,
+    focus: id,
+    options: [wordOption(word.text, 'right'), ...decoys.map((text, n) => wordOption(text, `w${n + 1}`))],
+    answer: 'right',
+    reveal: [clip.word(id)],
+    explain: [clip.word(id)],
+    note: bare(word.text),
   }
 }
 
-/** 5. Copy a sentence: write over the grey sentence with a finger. */
-function copyQ(sentence: Sentence, extra: Extra): Question {
+/** 5b. «أختار – أكمل الجملة بالكلمة المناسبة» (pages 236 and 253): أنا or نحن, by its picture. */
+function pronoun(id: SentenceId, picture: ArtRef, extra: Extra): Question {
+  const words = sentenceText(id).split(' ')
+  const right = bare(words[0]!) === 'أنا' ? 'ana' : 'nahnu'
   return {
-    ...base(sentence.id, 'handwriting', 'trace', 'copy', extra),
-    ...voiced('copy', [clip.sentence(sentence.id)]),
-    text: sentence.text,
-    answer: sentence.text,
-    reveal: [clip.sentence(sentence.id)],
-    explain: [clip.sentence(sentence.id)],
-    note: sentence.text,
+    ...base(id, 'pronouns', 'pick', 'pronoun', extra),
+    ...voiced('pronoun'),
+    focus: id,
+    prompt: [GAP, ...words.slice(1)].join(' '),
+    subject: picture,
+    options: [wordOption(WORDS.ana.text, 'ana'), wordOption(WORDS.nahnu.text, 'nahnu')],
+    answer: right,
+    reveal: [clip.sentence(id)],
+    explain: [clip.word(right), clip.sentence(id)],
+    note: sentenceText(id),
+  }
+}
+
+/** 6. «أكتب»: write over the grey sentence with a finger. */
+function copy(id: SentenceId, extra: Extra): Question {
+  return {
+    ...base(id, 'handwriting', 'trace', 'copy', extra),
+    ...voiced('copy', [clip.sentence(id)]),
+    focus: id,
+    text: sentenceText(id),
+    answer: sentenceText(id),
+    reveal: [clip.sentence(id)],
+    explain: [clip.sentence(id)],
+    note: sentenceText(id),
   }
 }
 
 const d = (difficulty: number): Extra => ({ difficulty })
-const sentence = (id: string) => SENTENCES.find((entry) => entry.id === id)!
+
+// The lessons' two people and their pictures.
+const HAMAD_PEN: Picture = { art: 'scene:👦|✏️', label: 'حمد ومعه قلم' }
+const AMAL_HOUSE: Picture = { art: 'scene:👧|🏠', label: 'أمل عند بيتها' }
 
 export const QUESTIONS: Question[] = [
-  // 1. The picture for the letter (look-alike letters ف ق ك and ن ي are harder)
-  picFor('غ', d(30)),
-  picFor('ف', d(30)),
-  picFor('ق', d(35)),
-  picFor('ك', d(30)),
-  picFor('ل', d(25)),
-  picFor('م', d(20)),
-  picFor('ن', d(30)),
-  picFor('ه', d(30)),
-  picFor('و', d(25)),
-  picFor('ي', d(30)),
+  // 1. الفهم والاستيعاب: pages 208 and 224, and the lessons' questions (pages 207 and 223)
+  completion(
+    'writing',
+    'writing',
+    { art: '✏️', label: 'قلم' },
+    [
+      { art: '✂️', label: 'مقص' },
+      { art: '🎒', label: 'حقيبة' },
+      { art: '🧸', label: 'دمية' },
+      { art: '⚽', label: 'كرة' },
+      { art: '🍎', label: 'تفاحة' },
+    ],
+    3,
+    [clip.stem('writing'), clip.word('qalam')],
+    d(25),
+  ),
+  completion('amal-house', 'amal-house', 'سَعِيدٍ', ['كَبِيرٍ', 'نَظِيفٍ'], 2, [clip.stem('amal-house'), clip.word('said')], d(40)),
+  scene('lesson-1', ['maa-hamad-qalam'], HAMAD_PEN, [
+    { art: 'scene:👦|🇰🇼', label: 'حمد ومعه علم' },
+    { art: 'scene:👦|⚽', label: 'حمد ومعه كرة' },
+    { art: 'scene:👦|🎈', label: 'حمد ومعه بالون' },
+  ], d(20)),
+  scene('lesson-2', ['ana-amal', 'askunu'], AMAL_HOUSE, [
+    { art: 'scene:👧|🌳', label: 'أمل في الحديقة' },
+    { art: 'scene:👧|🏫', label: 'أمل في المدرسة' },
+    { art: 'scene:👧|🏖️', label: 'أمل على البحر' },
+  ], d(20)),
+  question('hamad-holds', 'hamad-holds', 'maa-hamad-qalam', { art: '✏️', label: 'قلم' }, [
+    { art: '🇰🇼', label: 'علم' },
+    { art: '⚽', label: 'كرة' },
+  ], [clip.sentence('maa-hamad-qalam')], d(25)),
+  question('amal-lives', 'amal-lives', 'askunu', { art: '🏠', label: 'في بيت' }, [
+    { art: '🌳', label: 'في حديقة' },
+    { art: '🏫', label: 'في مدرسة' },
+  ], [clip.sentence('askunu')], d(30)),
+  question('who-pen', 'who-pen', 'maa-hamad-qalam', 'حَمَدٍ', ['أَمَلَ', 'أَنَسٍ'], [clip.sentence('maa-hamad-qalam')], d(35)),
+  question('who-house', 'who-house', 'askunu', 'أَمَلُ', ['حَمَدٌ', 'أَنَسٌ'], [clip.sentence('ana-amal'), clip.sentence('askunu')], d(35)),
 
-  // 2. The sound of the picture's first letter
-  soundOf('غ', d(40)),
-  soundOf('ف', d(40)),
-  soundOf('ق', d(45)),
-  soundOf('ك', d(40)),
-  soundOf('ل', d(35)),
-  soundOf('م', d(30)),
-  soundOf('ن', d(40)),
-  soundOf('ه', d(40)),
-  soundOf('و', d(35)),
-  soundOf('ي', d(40)),
+  // 2. The same word (pages 208 and 224, with a look-alike), the words in order (209, 225),
+  //    the missing word (209, 225)
+  same('maa', 'مَعًا', d(35)),
+  same('hamad', 'حَامِدٍ', d(40)),
+  same('qalam', 'عَلَمٌ', d(40)),
+  same('ana', 'أَنْتَ', d(40)),
+  same('amal', 'أَكَلَ', d(40)),
+  same('askunu', 'يَسْكُنُ', d(45)),
+  same('fi', 'فِيلٌ', d(35)),
+  same('bayt', 'بِنْتٍ', d(45)),
+  same('said', 'بَعِيدٍ', d(45)),
+  same('nahnu', 'نَحْلٌ', d(45)),
+  order('maa-hamad-qalam', d(30)),
+  order('askunu', d(40)),
+  order('ana-askunu', d(50)),
+  order('nahnu-usra', d(35)),
+  order('ana-usaidu', d(35)),
+  order('nahnu-nalabu', d(45)),
+  fill('qalam', 'maa-hamad-qalam', 2, ['فِي', 'أَسْكُنُ'], HAMAD_PEN.art, d(25)),
+  fill('hamad', 'maa-hamad-qalam', 1, ['فِي', 'أَنَا'], HAMAD_PEN.art, d(35)),
+  fill('maa', 'maa-hamad-qalam', 0, ['أَنَا', 'بَيْتٌ'], HAMAD_PEN.art, d(40)),
+  fill('amal', 'ana-amal', 1, ['فِي', 'مَعَ'], 'scene:👧|👋', d(25)),
+  fill('bayt', 'askunu', 2, ['أَنَا', 'مَعَ'], AMAL_HOUSE.art, d(35)),
+  fill('said', 'askunu', 3, ['فِي', 'أَنَا'], AMAL_HOUSE.art, d(40)),
+  fill('askunu', 'askunu', 0, ['مَعَ', 'فِي'], AMAL_HOUSE.art, d(45)),
 
-  // 3. The missing letter: each lesson's «أكمل» words, then words from its pages
-  missing('ببغاء', 2, d(50)),
-  missing('مغناطيس', 1, d(50)),
-  missing('دماغ', 3, d(45)),
-  missing('فراشة', 0, d(30)),
-  missing('تفاح', 1, d(40)),
-  missing('رغيف', 3, d(45)),
-  missing('صوف', 2, d(40)),
-  missing('خروف', 3, d(40)),
-  missing('ضفدع', 1, d(45)),
-  missing('قرش', 0, d(30)),
-  missing('نقود', 1, d(45)),
-  missing('ورق', 2, d(40)),
-  missing('صندوق', 4, d(45)),
-  missing('قطار', 0, d(30)),
-  missing('كرة', 0, d(30)),
-  missing('سمكة', 2, d(45)),
-  missing('ديك', 2, d(40)),
-  missing('نيزك', 3, d(45)),
-  missing('شباك', 3, d(45)),
-  missing('مكنسة', 1, d(45)),
-  missing('حليب', 1, d(45)),
-  missing('عسل', 2, d(40)),
-  missing('برتقال', 5, d(50)),
-  missing('طفل', 2, d(40)),
-  missing('جمل', 2, d(40)),
-  missing('بصل', 2, d(40)),
-  missing('مقص', 0, d(30)),
-  missing('شمس', 1, d(40)),
-  missing('سلم', 2, d(40)),
-  missing('شمعة', 1, d(45)),
-  missing('نملة', 1, d(45)),
-  missing('منع', 1, d(45)),
-  missing('وزن', 2, d(45)),
-  missing('عين', 2, d(40)),
-  missing('أنف', 1, d(45)),
-  missing('سنجاب', 1, d(45)),
-  missing('حصان', 3, d(45)),
-  missing('عنب', 1, d(45)),
-  missing('وجه', 2, d(50)),
-  missing('مياه', 3, d(50)),
-  missing('مهرج', 1, d(50)),
-  missing('نهر', 1, d(50)),
-  missing('فهد', 1, d(50)),
-  missing('هدية', 0, d(35)),
-  missing('وعاء', 0, d(35)),
-  missing('موز', 1, d(40)),
-  missing('دلو', 2, d(45)),
-  missing('جرو', 2, d(45)),
-  missing('حوت', 1, d(45)),
-  missing('صاروخ', 3, d(45)),
-  missing('زيتون', 3, d(45)),
-  missing('يد', 0, d(30)),
-  missing('بيت', 1, d(40)),
-  missing('بيض', 1, d(40)),
-  missing('سيارة', 1, d(45)),
-  missing('كرسي', 3, d(45)),
+  // 3. الحصيلة اللغوية: the plural of قلم (page 210) and بيت (page 226), the synonym of أسكن (226)
+  pluralPicture('qalam', '✏️', 'aqlam', d(20)),
+  pluralPicture('bayt', '🏠', 'buyut', d(20)),
+  pluralWord('qalam', 'aqlam', ['أَعْلَامٌ', 'قَلَمٌ'], d(40)),
+  pluralWord('bayt', 'buyut', ['بَيْتٌ', 'بَنَاتٌ'], d(40)),
+  synonym(d(45)),
 
-  // 4. Building a word: the unit's «أركب» rows
-  ...BLENDS.map((blend, n) => blendQ(blend, d([30, 40, 40, 45, 30, 35, 40, 40, 35, 50, 40, 40, 30, 40, 40, 45, 35, 40, 45, 35, 35, 40, 50, 40, 35, 40, 35, 45, 40, 45, 40, 45, 40, 45, 45, 45, 40][n]!))),
+  // 4. البلاغة: the different shape and the like shapes (page 211), what does not belong (227)
+  oddShape('circle', 'oval', d(35)),
+  oddShape('square', 'triangle', d(20)),
+  oddShape('triangle', 'circle', d(20)),
+  oddShape('circle', 'square', d(25)),
+  oddShape('square', 'rectangle', d(45)),
+  likeShape('circle', d(25)),
+  likeShape('square', d(35)),
+  likeShape('triangle', d(30)),
+  likeShape('rectangle', d(35)),
+  ...GROUPS.map((group) => oddOne(group, d(group.id === 'room' ? 30 : 25))),
 
-  // 5. Copying a sentence: the book's five, then three in their pattern
-  copyQ(sentence('qaraa-hamad'), d(30)),
-  copyQ(sentence('qaraa-hamad-anas'), d(45)),
-  copyQ(sentence('dhahaba-hamad'), d(30)),
-  copyQ(sentence('dhahaba-hamad-amal'), d(40)),
-  copyQ(sentence('yaqifu-hamad-umar'), d(45)),
-  copyQ(sentence('saala-anas'), d(30)),
-  copyQ(sentence('fariha-umar'), d(30)),
-  copyQ(sentence('laiba-hamad-anas'), d(45)),
+  // 5. السلامة اللغوية: أنا (page 236) and نحن (page 253)
+  find('ana', 'أقرأ – أحوط كلمة (أنا)', ['أَمَلُ', 'نَحْنُ', 'أَنْتَ'], d(30)),
+  find('nahnu', 'أقرأ – أظلل كلمة (نحن)', ['نَحْتٌ', 'لَحْنٌ', 'نَحْلٌ'], d(45)),
+  pronoun('nahnu-usra', 'scene:👨👩👧|🏠', d(30)),
+  pronoun('ana-usaidu', 'scene:👧|🧹', d(40)),
+  pronoun('ana-unazzifu', 'scene:🧒|🪥', d(35)),
+  pronoun('ana-askunu', AMAL_HOUSE.art, d(35)),
+  pronoun('nahnu-nalabu', 'scene:👧👦|⚽', d(35)),
+  pronoun('nahnu-nakulu', 'scene:👨👩👧|🍽️', d(35)),
+  pronoun('nahnu-nadhhabu', 'scene:👧👦|🏫', d(40)),
+  pronoun('nahnu-nuhibbu', 'scene:👧👦|🇰🇼', d(40)),
+  pronoun('ana-aqrau', 'scene:🧒|📖', d(30)),
+  pronoun('ana-ashrabu', 'scene:🧒|🥛', d(30)),
+  pronoun('ana-aktubu', 'scene:🧒|✏️', d(35)),
+
+  // 6. «أكتب»: the lessons' sentences (pages 209 and 225) and the language pages' (236, 253)
+  copy('maa-hamad-qalam', d(30)),
+  copy('ana-amal', d(25)),
+  copy('askunu', d(45)),
+  copy('nahnu-usra', d(40)),
+  copy('ana-usaidu', d(40)),
 ]
 
 /** Cheers for any question. */
@@ -814,17 +948,18 @@ export const CHEERS: Line[] = arLines('cheer')
 /** Kind words after a wrong choice. */
 export const RETRIES: Line[] = arLines('retry')
 
-const OWN_CHEERS: Record<Format, ArGroup> = {
-  'pic-for-letter': 'cheer-picture',
-  'letter-sound': 'cheer-sound',
-  missing: 'cheer-missing',
-  blend: 'cheer-blend',
-  copy: 'cheer-trace',
+const OWN_CHEERS: Record<TopicId, ArGroup> = {
+  understand: 'cheer-understand',
+  sentences: 'cheer-sentences',
+  vocab: 'cheer-vocab',
+  rhetoric: 'cheer-rhetoric',
+  pronouns: 'cheer-pronouns',
+  handwriting: 'cheer-trace',
 }
 
-/** Cheers made for this kind of question. */
-export function ownCheers(question: Pick<Question, 'format'>): Line[] {
-  return arLines(OWN_CHEERS[question.format])
+/** Cheers made for this lesson's questions. */
+export function ownCheers(question: Pick<Question, 'topic'>): Line[] {
+  return arLines(OWN_CHEERS[question.topic])
 }
 
 /** The streak cheers, by how many right answers ran. */
@@ -851,10 +986,10 @@ function groupCues<G extends string>(lines: Record<G, readonly string[]>, id: (g
 export function audioCues(): AudioCue[] {
   const fs = (id: string, text: string): AudioCue => ({ id, text, voice: 'fs' })
   return [
-    ...LETTERS.flatMap((letter) => [fs(clip.name(letter.char), `حَرْفُ ${letter.spoken}.`), fs(clip.starts(letter.char), `تَبْدَأُ بِحَرْفِ ${letter.spoken}.`)]),
-    ...Object.entries(WORDS).map(([word, entry]) => fs(clip.word(word), `${entry.spoken}.`)),
-    ...BLENDS.map((blend) => fs(clip.blend(blend.id), `${blend.word}.`)),
-    ...SENTENCES.map((entry) => fs(clip.sentence(entry.id), entry.text)),
+    ...(Object.keys(WORDS) as WordId[]).map((id) => fs(clip.word(id), `${WORDS[id].spoken}.`)),
+    ...(Object.keys(SHAPES) as ShapeKind[]).map((kind) => fs(clip.shape(kind), `${SHAPES[kind].spoken}.`)),
+    ...(Object.keys(SENTENCES) as SentenceId[]).map((id) => fs(clip.sentence(id), SENTENCES[id].text)),
+    ...(Object.keys(STEMS) as StemId[]).map((id) => fs(clip.stem(id), STEMS[id])),
     ...groupCues(ASK_LINES, clip.line),
     ...groupCues(AR_LINES, clip.ar),
   ]
@@ -867,19 +1002,15 @@ export function lineClips(group: LineGroup): string[] {
 
 /** Every clip a question can play in any of its draws, with any of its lines. */
 function questionClips(question: Question): string[] {
-  const clips = [...question.ask, ...question.reveal, ...question.options.flatMap((option) => (option.clip ? [option.clip] : []))]
+  const clips = [...question.ask, ...question.reveal]
   clips.push(...lineClips(question.lines))
   for (const item of question.explain) clips.push(...(typeof item === 'string' ? [item] : arLines(item.line).map((line) => line.clip)))
-  // A draw can bring any picture word of the unit, and the letter's «تبدأ بحرف».
-  if (question.format === 'pic-for-letter' || question.format === 'letter-sound') {
-    clips.push(...Object.values(PICTURE_WORDS).flat().map(clip.word))
-  }
   return clips
 }
 
 /** Every clip a round needs, so it can be loaded before the first question. */
 export function roundClips(questions: Question[]): string[] {
-  const moments: ArGroup[] = ['trace-again', 'review', 'retry', 'part-1', 'part-2', 'part-3', 'part-4', 'part-5']
+  const moments: ArGroup[] = ['trace-again', 'review', 'retry', 'part-1', 'part-2', 'part-3', 'part-4', 'part-5', 'part-6']
   return [
     ...new Set([
       ...questions.flatMap(questionClips),
