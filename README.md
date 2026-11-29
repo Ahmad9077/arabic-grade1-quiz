@@ -25,7 +25,7 @@ for every style and moment, dealt so none repeats twice running, no «…» in a
 Pictures are emoji. One copy for every child.
 
 ## Status
-Preview only: not yet published. The second test (unit 3 letters) is live on the Hub until this is approved.
+Published 29 November 2026 after the family’s approval: live on the Hub at https://haya-nt3lm.com/arabic-grade1-quiz/ (it replaced the second test). Not assigned to any account.
 
 ## Development
 ```bash
