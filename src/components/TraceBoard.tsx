@@ -221,8 +221,14 @@ function buildTarget(layout: Layout): Target {
   return { cols, rows, words, near, points }
 }
 
+/** How far around the finger counts as written: this sets what is accepted, so it stays as it was. */
 function penWidth(layout: Layout): number {
   return Math.max(11, layout.stroke * 1.8)
+}
+
+/** The line the child sees: about a pencil's width, half the counted reach (the family found the old one too thick). */
+function inkWidth(layout: Layout): number {
+  return Math.max(5, layout.stroke * 0.9)
 }
 
 interface TraceBoardProps {
@@ -316,7 +322,7 @@ export function TraceBoard({ text, locked, onMiss, onDone }: TraceBoardProps) {
     const ctx = canvas.getContext('2d')!
     const from = last.current ?? { x, y }
     ctx.strokeStyle = PEN
-    ctx.lineWidth = penWidth(layout)
+    ctx.lineWidth = inkWidth(layout)
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     ctx.beginPath()
