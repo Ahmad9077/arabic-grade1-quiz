@@ -1,7 +1,12 @@
 import { Art } from '../art/Art'
+import { EDITION_ID } from '../edition'
 import { BigButton, PreviewBadge, order } from './ui'
 
-const ORBIT = ['✏️', 'txt:قَلَم', '🏠', 'txt:أَمَل', '👫', 'txt:نَحْنُ', '🔺', 'txt:أَنَا']
+// The lessons' words and pictures around the name; سعود's card has Hamad's lesson and page 220, not Amal's text or the shapes.
+const ORBIT =
+  EDITION_ID === 'saud'
+    ? ['✏️', 'txt:قَلَم', '🏠', 'txt:حَمَد', '👫', 'txt:نَحْنُ', '📕', 'txt:أَنَا']
+    : ['✏️', 'txt:قَلَم', '🏠', 'txt:أَمَل', '👫', 'txt:نَحْنُ', '🔺', 'txt:أَنَا']
 
 export function Splash({ onStart }: { onStart: () => void }) {
   return (
