@@ -1,4 +1,5 @@
-import { ASK_LINES, CHEERS, RETRIES, STREAKS, arLines, clip, ownCheers, shown, type ArGroup, type Line, type Question, type Random } from '../data/catalog'
+import { ASK_LINES, arLines, cheers, clip, ownCheers, retries, shown, streaks, type ArGroup, type EditionId, type Line, type Question, type Random } from '../data/catalog'
+import { EDITION_ID } from '../edition'
 import { deck } from './variety'
 
 /**
@@ -12,34 +13,34 @@ export function voiceQuestion(question: Question, random: Random = Math.random, 
 }
 
 /** One of Maryam's lines for a moment, never the one said last time. */
-export function sayLine(group: ArGroup, random: Random = Math.random): Line {
-  return deck(`ar:${group}`, arLines(group)).next(random)
+export function sayLine(group: ArGroup, random: Random = Math.random, edition: EditionId = EDITION_ID): Line {
+  return deck(`ar:${edition}:${group}`, arLines(group, edition)).next(random)
 }
 
 /**
  * The cheer for a right answer: a streak cheer on the third and fifth right answer running,
  * otherwise now and then one made for this lesson, otherwise any cheer.
  */
-export function cheerFor(question: Question, streak: number, random: Random = Math.random): Line {
-  const streakLines = STREAKS[streak]
-  if (streakLines) return deck(`streak:${streak}`, streakLines).next(random)
+export function cheerFor(question: Question, streak: number, random: Random = Math.random, edition: EditionId = EDITION_ID): Line {
+  const streakLines = streaks(edition)[streak]
+  if (streakLines) return deck(`streak:${edition}:${streak}`, streakLines).next(random)
   const own = ownCheers(question)
   if (own.length > 0 && random() < 0.4) return deck(`cheer:${question.topic}`, own).next(random)
-  return deck('cheer', CHEERS).next(random)
+  return deck(`cheer:${edition}`, cheers(edition)).next(random)
 }
 
 /** The kind word after a wrong choice. */
-export function kindWord(random: Random = Math.random): Line {
-  return deck('retry', RETRIES).next(random)
+export function kindWord(random: Random = Math.random, edition: EditionId = EDITION_ID): Line {
+  return deck(`retry:${edition}`, retries(edition)).next(random)
 }
 
 /** How to find the answer, as clips: Maryam's connecting lines take their turn too. */
-export function explainClips(question: Question, random: Random = Math.random): string[] {
-  return question.explain.map((item) => (typeof item === 'string' ? item : sayLine(item.line, random).clip))
+export function explainClips(question: Question, random: Random = Math.random, edition: EditionId = EDITION_ID): string[] {
+  return question.explain.map((item) => (typeof item === 'string' ? item : sayLine(item.line, random, edition).clip))
 }
 
 /** The line at the end of a round. */
-export function doneLine(great: boolean, random: Random = Math.random): Line {
+export function doneLine(great: boolean, random: Random = Math.random, edition: EditionId = EDITION_ID): Line {
   const group = great ? 'done-great' : 'done-good'
-  return deck(group, arLines(group)).next(random)
+  return deck(`${edition}:${group}`, arLines(group, edition)).next(random)
 }

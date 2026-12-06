@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test'
-import { QUESTIONS, bare, type Question } from '../../src/data/catalog'
+import { EDITIONS, QUESTIONS, bare, type Question } from '../../src/data/catalog'
 
 export async function start(page: Page, path = '/') {
   await page.goto(path)
@@ -48,7 +48,8 @@ export async function current(page: Page, record = true): Promise<{ section: Loc
   const section = page.locator('section.question')
   const key = await section.getAttribute('data-question-key')
   if (key && record) lastKey.set(page, await marker(page))
-  const question = QUESTIONS.find((q) => q.key === key)
+  // The main edition's questions, or one made for سعود's edition.
+  const question = QUESTIONS.find((q) => q.key === key) ?? EDITIONS.saud.questions.find((q) => q.key === key)
   if (!question) throw new Error(`Unknown question on screen: ${key}`)
   return { section, question }
 }

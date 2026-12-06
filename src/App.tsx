@@ -4,6 +4,7 @@ import { Narrator } from './audio/player'
 import { NarratorContext } from './audio/NarratorContext'
 import { setSfxEnabled } from './audio/sfx'
 import { arLines, type TopicId } from './data/catalog'
+import { APP_ROOT, EDITION_ID } from './edition'
 import { loadProgress, recordRound, saveProgress, type SavedProgress } from './domain/progress'
 import { buildPractice, buildTest, starsFor } from './domain/round'
 import { sayLine } from './domain/voice'
@@ -36,7 +37,7 @@ function screenKey(screen: Screen): string {
 }
 
 export default function App({ context, bridge }: { context: BootstrapContext; bridge: HubBridge }) {
-  const narrator = useMemo(() => new Narrator(import.meta.env.BASE_URL), [])
+  const narrator = useMemo(() => new Narrator(APP_ROOT ?? import.meta.env.BASE_URL), [])
   const [screen, setScreen] = useState<Screen>({ name: 'splash' })
   const [progress, setProgress] = useState<SavedProgress>(() => loadProgress())
   const [muted, setMuted] = useState(readMuted)
@@ -65,7 +66,7 @@ export default function App({ context, bridge }: { context: BootstrapContext; br
     wakeAudio()
     setScreen({ name: 'home' })
     void narrator.play([{ clip: sayLine('welcome').clip }])
-    narrator.preload(arLines('test-intro').map((line) => line.clip))
+    narrator.preload(arLines('test-intro', EDITION_ID).map((line) => line.clip))
   }, [narrator])
 
   const startPractice = useCallback(

@@ -1,9 +1,9 @@
 import { Art } from '../art/Art'
-import { TOPICS, type TopicId } from '../data/catalog'
+import type { TopicId } from '../data/catalog'
+import { EDITION } from '../edition'
 import { toneStyle } from '../data/tones'
 import { arabicNumber } from '../domain/format'
 import type { SavedProgress } from '../domain/progress'
-import { TEST_SIZE } from '../domain/round'
 import { HUB_URL } from '../hub/bootstrap'
 import { LetterBlocks } from './Splash'
 import { PreviewBadge, SoundToggle, Stars, order } from './ui'
@@ -35,18 +35,18 @@ export function Home({ progress, muted, onToggleSound, onOpenTopic, onStartTest 
           </span>
           <span className="test-banner-text">
             <span className="test-banner-title">الاختبار التجريبي</span>
-            <span className="test-banner-sub">{arabicNumber(TEST_SIZE)} سؤالا بترتيب أسئلة الاختبار</span>
+            <span className="test-banner-sub">{arabicNumber(EDITION.test.length)} سؤالا بترتيب أسئلة الاختبار</span>
             <Stars count={progress.stars.test ?? 0} size="sm" />
           </span>
         </button>
 
         <h2 className="section-title rise" style={order(1)}>
           أسئلة الاختبار
-          <span className="section-sub">الدرس الأول ص ٢٠٦–٢١١ · الدرس الثاني ص ٢٢٢–٢٢٧ · السلامة اللغوية ص ٢٣٦ و٢٥٣</span>
+          <span className="section-sub">{EDITION.pages}</span>
         </h2>
 
         <div className="topic-grid">
-          {TOPICS.map((topic, index) => (
+          {EDITION.topics.map((topic, index) => (
             <button
               key={topic.id}
               type="button"

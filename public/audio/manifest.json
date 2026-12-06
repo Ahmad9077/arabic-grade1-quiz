@@ -54,6 +54,24 @@
       "durationMs": 4252,
       "bytes": 34524
     },
+    "ar/q/express-1": {
+      "text": "نطالع الصورة، شنو مع حمد؟",
+      "hash": "127b6ed6cc1378c4",
+      "durationMs": 2715,
+      "bytes": 22194
+    },
+    "ar/q/express-2": {
+      "text": "حمد ماسك شي بإيده، شنو هو؟",
+      "hash": "f021c7fdd77f50b0",
+      "durationMs": 2932,
+      "bytes": 24075
+    },
+    "ar/q/express-3": {
+      "text": "الصورة تقول لنا شنو الكلمة الناقصة.",
+      "hash": "c8fe6871c6bbc464",
+      "durationMs": 3023,
+      "bytes": 24702
+    },
     "ar/q/fill-1": {
       "text": "الجملة ناقصها كلمة، شنو هي؟",
       "hash": "d1948c846cd87337",
@@ -179,6 +197,24 @@
       "hash": "ec73f1368dc6d9ca",
       "durationMs": 2320,
       "bytes": 19060
+    },
+    "ar/q/rename-1": {
+      "text": "نشيل اسم حمد، ونحط اسم سعود مكانه.",
+      "hash": "f52a7bfa71fc3abf",
+      "durationMs": 3303,
+      "bytes": 27001
+    },
+    "ar/q/rename-2": {
+      "text": "الجملة الحين عن سعود، وين اسمه؟",
+      "hash": "c71d65ef5af6bfcb",
+      "durationMs": 3006,
+      "bytes": 24702
+    },
+    "ar/q/rename-3": {
+      "text": "اسم سعود بدال اسم حمد، نختاره.",
+      "hash": "78a31b9e5810f195",
+      "durationMs": 3305,
+      "bytes": 27001
     },
     "ar/q/same-1": {
       "text": "ندور عليها، نفسها بالضبط.",
@@ -522,6 +558,114 @@
       "durationMs": 1911,
       "bytes": 15925
     },
+    "ar/ui/saud/cheer-1": {
+      "text": "كفو يا سعود!",
+      "hash": "193e77e1a8d36d55",
+      "durationMs": 1360,
+      "bytes": 11536
+    },
+    "ar/ui/saud/cheer-2": {
+      "text": "عفية عليك يا بطل!",
+      "hash": "a2e282fbc51f76df",
+      "durationMs": 2000,
+      "bytes": 16552
+    },
+    "ar/ui/saud/cheer-3": {
+      "text": "شاطر يا سعود!",
+      "hash": "d02f0afcf9edeacc",
+      "durationMs": 1425,
+      "bytes": 11954
+    },
+    "ar/ui/saud/cheer-4": {
+      "text": "يا سلام عليك يا بطل العربي!",
+      "hash": "fe716ad0ba7a67c5",
+      "durationMs": 2901,
+      "bytes": 23866
+    },
+    "ar/ui/saud/cheer-5": {
+      "text": "إنت نجم القراية يا سعود!",
+      "hash": "64c53bedb886d084",
+      "durationMs": 2407,
+      "bytes": 19896
+    },
+    "ar/ui/saud/cheer-6": {
+      "text": "قريتها صح يا بطل!",
+      "hash": "71e1dcac1cb22af1",
+      "durationMs": 2033,
+      "bytes": 16761
+    },
+    "ar/ui/saud/done-good-1": {
+      "text": "زين يا سعود! تعيدها وتصير أشطر.",
+      "hash": "3d4eae1ffffef749",
+      "durationMs": 3209,
+      "bytes": 26165
+    },
+    "ar/ui/saud/done-good-2": {
+      "text": "كل جولة تتعلم أكثر يا بطل، نعيدها؟",
+      "hash": "c360750f583f7a1c",
+      "durationMs": 3371,
+      "bytes": 27628
+    },
+    "ar/ui/saud/done-great-1": {
+      "text": "النجوم كلها لك يا سعود!",
+      "hash": "d3fc9bf7b3289352",
+      "durationMs": 2480,
+      "bytes": 20314
+    },
+    "ar/ui/saud/done-great-2": {
+      "text": "جولة تفرح الأهل، بيض الله ويهك يا بطل!",
+      "hash": "3d6052a7db1bf1a2",
+      "durationMs": 4072,
+      "bytes": 33061
+    },
+    "ar/ui/saud/retry-1": {
+      "text": "قريبة يا سعود!",
+      "hash": "e5bed60fec695db1",
+      "durationMs": 1535,
+      "bytes": 12790
+    },
+    "ar/ui/saud/retry-2": {
+      "text": "ولا يهمك يا بطل!",
+      "hash": "df38c65e04f8bf45",
+      "durationMs": 1718,
+      "bytes": 14253
+    },
+    "ar/ui/saud/streak-3-1": {
+      "text": "ثلاثة صح يا سعود، كمل!",
+      "hash": "9466447d49ed978c",
+      "durationMs": 2248,
+      "bytes": 18642
+    },
+    "ar/ui/saud/streak-5-1": {
+      "text": "خمسة ورا بعض يا بطل، ما شاء الله!",
+      "hash": "515c2ca997573a56",
+      "durationMs": 3231,
+      "bytes": 26374
+    },
+    "ar/ui/saud/test-intro-1": {
+      "text": "يا سعود، هذا اختبار تجريبي مثل ورقة المدرسة، يلا نبدأ من السؤال الأول!",
+      "hash": "933ffaf773e2fcb2",
+      "durationMs": 5784,
+      "bytes": 46854
+    },
+    "ar/ui/saud/test-intro-2": {
+      "text": "جاهز يا بطل؟ نفس أسئلة الاختبار وبنفس الترتيب، يلا!",
+      "hash": "dab6e86a02600049",
+      "durationMs": 4705,
+      "bytes": 38286
+    },
+    "ar/ui/saud/welcome-1": {
+      "text": "هلا سعود! درس حمد وكلماته ينطرونك، اختار درس.",
+      "hash": "0a87ef563e7d7067",
+      "durationMs": 4614,
+      "bytes": 37450
+    },
+    "ar/ui/saud/welcome-2": {
+      "text": "يا هلا بالبطل! جمل وكلمات حلوة اليوم، من وين تبي تبدأ؟",
+      "hash": "961e210d31a30571",
+      "durationMs": 4818,
+      "bytes": 39122
+    },
     "ar/ui/streak-3-1": {
       "text": "ثلاثة ورا بعض، كلها صح!",
       "hash": "03e47dbbeb3ec7ea",
@@ -630,11 +774,47 @@
       "durationMs": 2480,
       "bytes": 20314
     },
+    "fs/sentence/maa-hamad-alam": {
+      "text": "مَعَ حَمَدٍ عَلَمٌ.",
+      "hash": "c1773f7770f0eec5",
+      "durationMs": 2000,
+      "bytes": 16552
+    },
+    "fs/sentence/maa-hamad-haqiba": {
+      "text": "مَعَ حَمَدٍ حَقِيبَةٌ.",
+      "hash": "25a1e3a91bf9952a",
+      "durationMs": 2012,
+      "bytes": 16761
+    },
+    "fs/sentence/maa-hamad-kitab": {
+      "text": "مَعَ حَمَدٍ كِتَابٌ.",
+      "hash": "1b2c920775677723",
+      "durationMs": 2000,
+      "bytes": 16552
+    },
+    "fs/sentence/maa-hamad-kura": {
+      "text": "مَعَ حَمَدٍ كُرَةٌ.",
+      "hash": "a2da16a114b043ce",
+      "durationMs": 1945,
+      "bytes": 16134
+    },
     "fs/sentence/maa-hamad-qalam": {
       "text": "مَعَ حَمَدٍ قَلَمٌ.",
       "hash": "e79bdd57d4a77bc3",
       "durationMs": 1880,
       "bytes": 15507
+    },
+    "fs/sentence/maa-saud-kitab": {
+      "text": "مَعَ سُعُودٍ كِتَابٌ.",
+      "hash": "0bc002203229db30",
+      "durationMs": 2031,
+      "bytes": 16761
+    },
+    "fs/sentence/maa-saud-qalam": {
+      "text": "مَعَ سُعُودٍ قَلَمٌ.",
+      "hash": "438d897b638f7966",
+      "durationMs": 2090,
+      "bytes": 17179
     },
     "fs/sentence/nahnu-nadhhabu": {
       "text": "نَحْنُ نَذْهَبُ إِلَى الْمَدْرَسَةِ.",
@@ -726,6 +906,12 @@
       "durationMs": 958,
       "bytes": 8193
     },
+    "fs/word/alam": {
+      "text": "عَلَم.",
+      "hash": "f63205ab874d6828",
+      "durationMs": 844,
+      "bytes": 7357
+    },
     "fs/word/amal": {
       "text": "أَمَل.",
       "hash": "69876ffdae03d2f0",
@@ -786,6 +972,24 @@
       "durationMs": 837,
       "bytes": 7357
     },
+    "fs/word/haqiba": {
+      "text": "حَقِيبَة.",
+      "hash": "11251a4bdc9f8804",
+      "durationMs": 997,
+      "bytes": 8611
+    },
+    "fs/word/kitab": {
+      "text": "كِتَاب.",
+      "hash": "e5f34a7034ed9b51",
+      "durationMs": 876,
+      "bytes": 7566
+    },
+    "fs/word/kura": {
+      "text": "كُرَة.",
+      "hash": "e6890d57c18a6dd9",
+      "durationMs": 878,
+      "bytes": 7566
+    },
     "fs/word/maa": {
       "text": "مَعْ.",
       "hash": "fd3c9c780442ecb9",
@@ -827,6 +1031,12 @@
       "hash": "b8baea2e3558e3d1",
       "durationMs": 1038,
       "bytes": 8820
+    },
+    "fs/word/saud": {
+      "text": "سُعُود.",
+      "hash": "d4e39a6627354965",
+      "durationMs": 1120,
+      "bytes": 9447
     }
   }
 }

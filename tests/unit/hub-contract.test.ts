@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { QUESTIONS } from '../../src/data/catalog'
+import { EDITIONS, QUESTIONS } from '../../src/data/catalog'
 import { bootstrapQuiz } from '../../src/hub/bootstrap'
 import { HubBridge, levelFor, type Attempt } from '../../src/hub/bridge'
 import type { HubWindow } from '../../src/hub/contracts'
@@ -55,6 +55,14 @@ describe('hub contract', () => {
     expect(sql).toContain("'arabic-grade1',\n  'اللغة العربية - الأول الابتدائي',\n  'https://ahmad9077.github.io/arabic-grade1-quiz/'")
     expect(sql).not.toMatch(/insert into public\.quiz_assignments/i)
     for (const question of QUESTIONS) expect(sql).toContain(`('arabic-grade1', '${question.key}'`)
+  })
+
+  it('ships سعود’s edition as a quiz of its own, built into its own page', () => {
+    const sql = fs.readFileSync('integration/seed-arabic-grade1-saud.sql', 'utf8')
+    for (const question of EDITIONS.saud.questions) expect(sql).toContain(`('arabic-grade1-saud', '${question.key}'`)
+    expect(sql).toContain('  190\n)')
+    expect(sql).not.toMatch(/insert into public\.quiz_assignments/i)
+    expect(fs.readFileSync('vite.config.ts', 'utf8')).toContain("saud: fileURLToPath(new URL('saud/index.html', import.meta.url))")
   })
 
   it('keeps the manifest id and production path in step with the code', () => {

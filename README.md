@@ -24,6 +24,22 @@ Arabic voice); instructions, help lines and cheers in Kuwaiti (Maryam), written 
 for every style and moment, dealt so none repeats twice running, no «…» in a spoken line (it is read as a sigh).
 Pictures are emoji. One copy for every child.
 
+## سعود's edition (`saud/`)
+A second copy of the site for the Hub group of سعود, built from the same bundle: its page
+`saud/index.html` marks the root with `data-edition="saud"`, and `EDITIONS` in `src/data/catalog.ts` gives it its
+own Hub quiz (`arabic-grade1-saud`), lessons, questions, mock test, stars and lines. Nothing of the main edition
+changes: same quiz id, keys, test and clips.
+
+- His school's card (second test, Monday 7 December 2026): الفهم والاستيعاب pages 208–209, التعبير page 220,
+  الحصيلة اللغوية page 226 (the plural of بيت, the synonym of أسكن), البلاغة page 227 (what does not belong),
+  السلامة اللغوية pages 236 and 253. 46 questions in seven lessons; a 15-question mock test (3 · 5 · 2 · 1 · 3 · 1).
+- «التعبير» is his own lesson, with keys of its own (`expression:…`): «أكمل – أقرأ: مع حمد ……» by the picture of
+  what Hamad holds, then «أستبدل باسم حمد اسمي» — his name chosen, the sentence ordered, and «مَعَ سُعُودٍ قَلَمٌ.» copied.
+- Maryam speaks to a boy there, with his name now and then: his own greeting, test opening and round endings, and
+  cheers and kind words that join the shared ones (`ar/ui/saud/…`). The shared lines speak to every child alike.
+- Its Hub seed is `integration/seed-arabic-grade1-saud.sql`; it creates no assignments and joins no group.
+- A preview page of it alone: `npm run build:preview && node scripts/make-artifact-page.mjs saud`.
+
 ## Status
 Published 29 November 2026 after the family’s approval: live on the Hub at https://haya-nt3lm.com/arabic-grade1-quiz/ (it replaced the second test). Not assigned to any account.
 
@@ -41,4 +57,5 @@ npm run build:hub      # production Hub build into dist-hub/ (base /arabic-grade
   if the balance check times out, `ELEVEN_KNOWN_REMAINING=<credits>` lets it go on),
   `python3 scripts/check-audio.py` (local whisper transcription, no cloud; one-word clips are best re-checked after a
   lead-in clip), `python3 scripts/check-breaths.py public/audio` (sighs and long breaths inside a clip).
-- Hub seed: `npm run generate:hub-seed` → `integration/seed-arabic-grade1.sql` (removes the earlier tests' profiles).
+- Hub seeds: `npm run generate:hub-seed` → `integration/seed-arabic-grade1.sql` (removes the earlier tests' profiles)
+  and `integration/seed-arabic-grade1-saud.sql` (سعود's edition).

@@ -1,4 +1,5 @@
-import { FORMATS, PART_TITLES, QUESTIONS, type Format, type Option, type Question, type Random, type TopicId } from '../data/catalog'
+import { EDITIONS, FORMATS, PART_TITLES, type Edition, type Format, type Option, type Question, type Random, type TopicId } from '../data/catalog'
+import { EDITION } from '../edition'
 import { shuffle } from './variety'
 import { voiceQuestion } from './voice'
 
@@ -6,11 +7,10 @@ export type { Random }
 export { shuffle }
 
 export const PRACTICE_SIZE = 8
-/** Copying a sentence takes a while: a writing round is shorter. The vocabulary pages hold five questions. */
-const PRACTICE_SIZES: Partial<Record<TopicId, number>> = { handwriting: 4, vocab: 5 }
 
-export function practiceSize(topic: TopicId): number {
-  return PRACTICE_SIZES[topic] ?? PRACTICE_SIZE
+/** Questions in a lesson's round: the edition's own number for it, or the lesson's whole bank when that is smaller. */
+export function practiceSize(topic: TopicId, edition: Edition = EDITION): number {
+  return Math.min(edition.rounds[topic] ?? PRACTICE_SIZE, questionsFor(topic, edition).length)
 }
 
 /** One question of the mock test: any of these styles. */
@@ -18,23 +18,13 @@ export interface Slot {
   formats: Format[]
 }
 
-/** The mock test, in the book's order: «السؤال الأول» to «السؤال السادس». */
-export const TEST_PLAN: Slot[] = [
-  { formats: ['completion'] },
-  { formats: ['scene'] },
-  { formats: ['question'] },
-  { formats: ['same'] },
-  { formats: ['order'] },
-  { formats: ['fill'] },
-  { formats: ['plural-pic', 'plural-word'] },
-  { formats: ['synonym'] },
-  { formats: ['odd-shape', 'like-shape'] },
-  { formats: ['odd-one'] },
-  { formats: ['find'] },
-  { formats: ['pronoun'] },
-  { formats: ['pronoun'] },
-  { formats: ['copy'] },
-]
+/** An edition's mock test, in the book's order: «السؤال الأول» to «السؤال السادس». */
+export function testPlan(edition: Edition = EDITION): Slot[] {
+  return edition.test.map((formats) => ({ formats }))
+}
+
+/** The main edition's mock test. */
+export const TEST_PLAN: Slot[] = testPlan(EDITIONS.main)
 
 export const TEST_SIZE = TEST_PLAN.length
 
@@ -55,8 +45,8 @@ export function orderQuestions(
   return [...preferred, ...fresh, ...stale]
 }
 
-export function questionsFor(topic: TopicId): Question[] {
-  return QUESTIONS.filter((question) => question.topic === topic)
+export function questionsFor(topic: TopicId, edition: Edition = EDITION): Question[] {
+  return edition.questions.filter((question) => question.topic === topic)
 }
 
 /** The question with this round's own draw of pictures or words. */
@@ -70,8 +60,9 @@ export function buildPractice(
   preferredKeys: readonly string[] = [],
   recentKeys: readonly string[] = [],
   random: Random = Math.random,
+  edition: Edition = EDITION,
 ): Question[] {
-  const chosen = orderQuestions(questionsFor(topic), preferredKeys, recentKeys, random).slice(0, practiceSize(topic))
+  const chosen = orderQuestions(questionsFor(topic, edition), preferredKeys, recentKeys, random).slice(0, practiceSize(topic, edition))
   return dressRound(spreadFocus(chosen), random)
 }
 
@@ -79,10 +70,11 @@ export function buildTest(
   preferredKeys: readonly string[] = [],
   recentKeys: readonly string[] = [],
   random: Random = Math.random,
+  edition: Edition = EDITION,
 ): Question[] {
   const chosen: Question[] = []
-  for (const slot of TEST_PLAN) {
-    const pool = QUESTIONS.filter((question) => slot.formats.includes(question.format) && !chosen.includes(question))
+  for (const slot of testPlan(edition)) {
+    const pool = edition.questions.filter((question) => slot.formats.includes(question.format) && !chosen.includes(question))
     const ordered = orderQuestions(pool, preferredKeys, recentKeys, random)
     // Each sentence or word once across the test where the bank allows it.
     const seen = new Set(chosen.map((question) => question.focus).filter(Boolean))
@@ -120,10 +112,11 @@ function spreadFocus(questions: Question[]): Question[] {
 }
 
 /** The test's heading for question `index`: «السؤال الأول», and whether this question opens its part. */
-export function testSlot(index: number): { part: number; title: string; first: boolean } {
+export function testSlot(index: number, edition: Edition = EDITION): { part: number; title: string; first: boolean } {
   const partOf = (slot: Slot) => FORMATS[slot.formats[0]!].part
-  const slot = TEST_PLAN[index] ?? TEST_PLAN[0]!
-  const before = TEST_PLAN[index - 1]
+  const plan = testPlan(edition)
+  const slot = plan[index] ?? plan[0]!
+  const before = plan[index - 1]
   const part = partOf(slot)
   return { part, title: PART_TITLES[part], first: !before || partOf(before) !== part }
 }

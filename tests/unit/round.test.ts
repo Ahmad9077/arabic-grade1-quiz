@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { FORMATS, QUESTIONS, SENTENCES, TOPICS } from '../../src/data/catalog'
-import { TEST_PLAN, TEST_SIZE, arrangeOptions, buildPractice, buildTest, instructionFor, orderQuestions, practiceSize, starsFor, testSlot } from '../../src/domain/round'
+import { EDITIONS, FORMATS, QUESTIONS, SENTENCES, TOPICS } from '../../src/data/catalog'
+import { TEST_PLAN, TEST_SIZE, arrangeOptions, buildPractice, buildTest, instructionFor, orderQuestions, practiceSize, starsFor, testPlan, testSlot } from '../../src/domain/round'
 
 function seeded(seed: number) {
   let value = seed
@@ -81,6 +81,42 @@ describe('rounds', () => {
   it('shuffles the choices', () => {
     const moved = QUESTIONS.filter((q) => q.kind === 'pick').some((q) => arrangeOptions(q, seeded(9)).map((o) => o.id).join() !== q.options.map((o) => o.id).join())
     expect(moved).toBe(true)
+  })
+
+  it('builds سعود’s rounds from his edition only', () => {
+    const saud = EDITIONS.saud
+    const keys = new Set(saud.questions.map((q) => q.key))
+    for (const topic of saud.topics.map((t) => t.id)) {
+      const round = buildPractice(topic, [], [], seeded(4), saud)
+      expect(round, topic).toHaveLength(practiceSize(topic, saud))
+      expect(round.every((q) => q.topic === topic && keys.has(q.key)), topic).toBe(true)
+      expect(new Set(round.map((q) => q.key)).size, topic).toBe(round.length)
+    }
+    expect(practiceSize('expression', saud)).toBe(8)
+    expect(practiceSize('handwriting', saud)).toBe(4)
+  })
+
+  it('builds سعود’s fifteen-question mock test in the paper’s order, with «التعبير» in the second question', () => {
+    const saud = EDITIONS.saud
+    const plan = testPlan(saud)
+    for (let seed = 1; seed < 30; seed += 1) {
+      const round = buildTest([], [], seeded(seed), saud)
+      expect(round).toHaveLength(15)
+      expect(round.map((q) => FORMATS[q.format].part)).toEqual([1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 5, 5, 5, 6])
+      round.forEach((q, n) => expect(plan[n]!.formats).toContain(q.format))
+      expect(new Set(round.map((q) => q.key)).size).toBe(15)
+      expect(round.every((q) => saud.questions.some((entry) => entry.key === q.key))).toBe(true)
+      expect(round[6]!.key).toMatch(/^expression:fill-/)
+      expect(round[7]!.key).toMatch(/^expression:(name|order)-/)
+    }
+    expect(testSlot(3, saud)).toMatchObject({ part: 2, title: 'السؤال الثاني', first: true })
+    expect(testSlot(7, saud)).toMatchObject({ part: 2, first: false })
+    expect(testSlot(8, saud)).toMatchObject({ part: 3, title: 'السؤال الثالث', first: true })
+    expect(testSlot(10, saud)).toMatchObject({ part: 4, title: 'السؤال الرابع', first: true })
+    expect(testSlot(11, saud)).toMatchObject({ part: 5, title: 'السؤال الخامس', first: true })
+    expect(testSlot(14, saud)).toMatchObject({ part: 6, title: 'السؤال السادس', first: true })
+    // The main edition's test is as it was.
+    expect(TEST_PLAN).toHaveLength(14)
   })
 
   it('awards stars generously for young learners', () => {

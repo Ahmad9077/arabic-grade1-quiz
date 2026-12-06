@@ -1,4 +1,5 @@
-import { QUIZ_ID, type TopicId } from '../data/catalog'
+import type { TopicId } from '../data/catalog'
+import { QUIZ_ID } from '../edition'
 
 // v2: the second test (22 November 2026) has new lessons and question keys.
 const STORAGE_KEY = `${QUIZ_ID}:progress:v2`

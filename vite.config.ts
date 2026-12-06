@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -15,6 +16,13 @@ export default defineConfig(({ mode }) => {
       outDir: isHubBuild ? 'dist-hub' : 'dist',
       target: 'es2022',
       assetsInlineLimit: 0,
+      // Two pages share one bundle: the main edition at the root and سعود's in saud/.
+      rollupOptions: {
+        input: {
+          main: fileURLToPath(new URL('index.html', import.meta.url)),
+          saud: fileURLToPath(new URL('saud/index.html', import.meta.url)),
+        },
+      },
     },
   }
 })

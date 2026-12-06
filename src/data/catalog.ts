@@ -19,11 +19,22 @@
 // moment, dealt so the same words do not come twice running. Spoken lines carry no «…» (the voice
 // reads it as a sigh). Wording never speaks to a girl or a boy.
 // Question keys are permanent Hub identifiers: never rename or reuse one.
+//
+// Editions. The site is published more than once, each copy its own Hub quiz with its own
+// questions, stars and results (see EDITIONS at the end of this file):
+//   `main` — the school card above; its wording never speaks to a girl or a boy.
+//   `saud` — a boy called سعود (a Hub group of his own), his school's card for Monday
+//            7 December 2026: الفهم والاستيعاب pp. 208–209, التعبير p. 220, الحصيلة اللغوية
+//            p. 226, البلاغة p. 227, السلامة اللغوية pp. 236 and 253. Maryam speaks to a boy and
+//            says his name now and then; page 220 puts his name in the lesson's sentence.
+// A new card for one edition changes that edition's lists only.
 // This file is self-contained so Node scripts can import it directly.
 
 export const QUIZ_ID = 'arabic-grade1'
 
-export type TopicId = 'understand' | 'sentences' | 'vocab' | 'rhetoric' | 'pronouns' | 'handwriting'
+export type EditionId = 'main' | 'saud'
+
+export type TopicId = 'understand' | 'sentences' | 'expression' | 'vocab' | 'rhetoric' | 'pronouns' | 'handwriting'
 export type QuestionKind = 'pick' | 'order' | 'trace'
 export type Format =
   | 'completion'
@@ -32,6 +43,8 @@ export type Format =
   | 'same'
   | 'order'
   | 'fill'
+  | 'express'
+  | 'rename'
   | 'plural-pic'
   | 'plural-word'
   | 'synonym'
@@ -149,6 +162,12 @@ export const WORDS = {
   aqlam: { id: 'aqlam', text: 'أَقْلَامٌ', spoken: 'أَقْلَام' },
   buyut: { id: 'buyut', text: 'بُيُوتٌ', spoken: 'بُيُوت' },
   aishu: { id: 'aishu', text: 'أَعِيشُ', spoken: 'أَعِيشُ' },
+  // Page 220 («التعبير»): what else Hamad may hold, and the child's own name in his place.
+  kitab: { id: 'kitab', text: 'كِتَابٌ', spoken: 'كِتَاب' },
+  kura: { id: 'kura', text: 'كُرَةٌ', spoken: 'كُرَة' },
+  alam: { id: 'alam', text: 'عَلَمٌ', spoken: 'عَلَم' },
+  haqiba: { id: 'haqiba', text: 'حَقِيبَةٌ', spoken: 'حَقِيبَة' },
+  saud: { id: 'saud', text: 'سُعُودٍ', spoken: 'سُعُود' },
 } as const satisfies Record<string, Word>
 
 export type WordId = keyof typeof WORDS
@@ -178,6 +197,13 @@ export const SENTENCES = {
   'ana-aqrau': { id: 'ana-aqrau', text: 'أَنَا أَقْرَأُ الْقِصَّةَ.' },
   'ana-ashrabu': { id: 'ana-ashrabu', text: 'أَنَا أَشْرَبُ الْحَلِيبَ.' },
   'ana-aktubu': { id: 'ana-aktubu', text: 'أَنَا أَكْتُبُ بِالْقَلَمِ.' },
+  // Page 220: «أكمل – أقرأ: مع حمد ……» and «أستبدل باسم حمد اسمي، ثم أعيد كتابة الجملة».
+  'maa-hamad-kitab': { id: 'maa-hamad-kitab', text: 'مَعَ حَمَدٍ كِتَابٌ.' },
+  'maa-hamad-kura': { id: 'maa-hamad-kura', text: 'مَعَ حَمَدٍ كُرَةٌ.' },
+  'maa-hamad-alam': { id: 'maa-hamad-alam', text: 'مَعَ حَمَدٍ عَلَمٌ.' },
+  'maa-hamad-haqiba': { id: 'maa-hamad-haqiba', text: 'مَعَ حَمَدٍ حَقِيبَةٌ.' },
+  'maa-saud-qalam': { id: 'maa-saud-qalam', text: 'مَعَ سُعُودٍ قَلَمٌ.' },
+  'maa-saud-kitab': { id: 'maa-saud-kitab', text: 'مَعَ سُعُودٍ كِتَابٌ.' },
 } as const satisfies Record<string, Sentence>
 
 export type SentenceId = keyof typeof SENTENCES
@@ -238,6 +264,8 @@ export const FORMATS: Record<Format, FormatInfo> = {
   same: { instruction: 'أختار الكلمة المشابهة', part: 2 },
   order: { instruction: 'أرتب – أقرأ', part: 2 },
   fill: { instruction: 'أكمل – أقرأ', part: 2 },
+  express: { instruction: 'أكمل – أقرأ', part: 2 },
+  rename: { instruction: 'أستبدل باسم حمد اسمي', part: 2 },
   'plural-pic': { instruction: 'أضع العلامة تحت الصورة المناسبة', part: 3 },
   'plural-word': { instruction: 'أختار الجمع المناسب', part: 3 },
   synonym: { instruction: 'أختار التكملة الصحيحة', part: 3 },
@@ -264,6 +292,9 @@ export const ASK_LINES = {
   same: ['ندور عليها، نفسها بالضبط.', 'نطالع حرف حرف، وين نفس الكلمة؟', 'كلمات تتشابه، وحدة بس هي نفسها.'],
   order: ['ندوس الكلمات بالترتيب، ونسوي الجملة.', 'نرتبها كلمة كلمة، من أول الجملة.', 'نرتب الكلمات، وتطلع جملة حلوة.'],
   fill: ['الجملة ناقصها كلمة، شنو هي؟', 'نقرا الجملة، ونحط الكلمة الناقصة.', 'كلمة ضايعة، نرجعها مكانها.'],
+  // Page 220, in سعود's edition: what Hamad holds in the picture, then his own name for Hamad's.
+  express: ['نطالع الصورة، شنو مع حمد؟', 'حمد ماسك شي بإيده، شنو هو؟', 'الصورة تقول لنا شنو الكلمة الناقصة.'],
+  rename: ['نشيل اسم حمد، ونحط اسم سعود مكانه.', 'الجملة الحين عن سعود، وين اسمه؟', 'اسم سعود بدال اسم حمد، نختاره.'],
   plural: ['الجمع يعني وايد، مو واحد.', 'شنو جمع هالكلمة؟', 'نختار الجمع، أكثر من اثنين.'],
   synonym: ['المرادف كلمة بنفس المعنى.', 'أي كلمة معناها مثلها؟', 'كلمة ثانية تعطي نفس المعنى، وينها؟'],
   // The different shape and the odd one out.
@@ -332,13 +363,39 @@ export const AR_LINES = {
 
 export type ArGroup = keyof typeof AR_LINES
 
+/**
+ * What Maryam says to سعود: to a boy, with his name now and then. `instead` takes the place of
+ * the shared lines of a moment, `also` joins them in the same deck.
+ */
+const SAUD_LINES: { instead: Partial<Record<ArGroup, readonly string[]>>; also: Partial<Record<ArGroup, readonly string[]>> } = {
+  instead: {
+    welcome: ['هلا سعود! درس حمد وكلماته ينطرونك، اختار درس.', 'يا هلا بالبطل! جمل وكلمات حلوة اليوم، من وين تبي تبدأ؟'],
+    'test-intro': ['يا سعود، هذا اختبار تجريبي مثل ورقة المدرسة، يلا نبدأ من السؤال الأول!', 'جاهز يا بطل؟ نفس أسئلة الاختبار وبنفس الترتيب، يلا!'],
+    'done-great': ['النجوم كلها لك يا سعود!', 'جولة تفرح الأهل، بيض الله ويهك يا بطل!'],
+    'done-good': ['زين يا سعود! تعيدها وتصير أشطر.', 'كل جولة تتعلم أكثر يا بطل، نعيدها؟'],
+  },
+  also: {
+    cheer: ['كفو يا سعود!', 'عفية عليك يا بطل!', 'شاطر يا سعود!', 'يا سلام عليك يا بطل العربي!', 'إنت نجم القراية يا سعود!', 'قريتها صح يا بطل!'],
+    retry: ['قريبة يا سعود!', 'ولا يهمك يا بطل!'],
+    'streak-3': ['ثلاثة صح يا سعود، كمل!'],
+    'streak-5': ['خمسة ورا بعض يا بطل، ما شاء الله!'],
+  },
+}
+
+const EDITION_LINES: Partial<Record<EditionId, typeof SAUD_LINES>> = { saud: SAUD_LINES }
+
 export interface Line {
   text: string
   clip: string
 }
 
-export function arLines(group: ArGroup): Line[] {
-  return AR_LINES[group].map((text, n) => ({ text, clip: clip.ar(group, n) }))
+/** Maryam's lines for a moment, as one edition says them. */
+export function arLines(group: ArGroup, edition: EditionId = 'main'): Line[] {
+  const shared = AR_LINES[group].map((text, n) => ({ text, clip: clip.ar(group, n) }))
+  const own = EDITION_LINES[edition]
+  if (!own) return shared
+  const mine = (lines: readonly string[] = []) => lines.map((text, n) => ({ text, clip: `ar/ui/${edition}/${group}-${n + 1}` }))
+  return own.instead[group] ? mine(own.instead[group]) : [...shared, ...mine(own.also[group])]
 }
 
 /** A spoken line as it is shown on screen. */
@@ -361,6 +418,8 @@ const SKILLS: Record<Format, string[]> = {
   same: ['word_recognition', 'visual_matching'],
   order: ['sentence_order', 'reading'],
   fill: ['sentence_completion', 'reading'],
+  express: ['expression', 'sentence_completion'],
+  rename: ['expression', 'sentence_building'],
   'plural-pic': ['vocabulary', 'plural'],
   'plural-word': ['vocabulary', 'plural'],
   synonym: ['vocabulary', 'synonym'],
@@ -464,11 +523,12 @@ function same(id: WordId, lookAlike: string, extra: Extra): Question {
 }
 
 /** 2b. «أرتب – أكتب – أقرأ»: the words of a sentence, shuffled, to tap in order. */
-function order(id: SentenceId, extra: Extra): Question {
+function order(id: SentenceId, extra: Extra, own?: { topic: TopicId; format: Format; instruction: string }): Question {
   const words = sentenceText(id).split(' ')
   return {
-    ...base(`order-${id}`, 'sentences', 'order', 'order', extra),
+    ...base(`order-${id}`, own?.topic ?? 'sentences', 'order', own?.format ?? 'order', extra),
     ...voiced('order'),
+    ...(own ? { instruction: own.instruction } : {}),
     focus: id,
     words,
     answer: words.map((word) => bare(word.replace(/\.$/, ''))).join(' '),
@@ -494,6 +554,52 @@ function fill(key: string, id: SentenceId, gap: number, decoys: string[], pictur
     reveal: [clip.sentence(id)],
     explain: [clip.sentence(id)],
     note: sentenceText(id),
+  }
+}
+
+/** The things Hamad may hold on page 220, each with its word. */
+const HELD: { word: WordId; sentence: SentenceId; art: ArtRef }[] = [
+  { word: 'qalam', sentence: 'maa-hamad-qalam', art: 'scene:👦|✏️' },
+  { word: 'kitab', sentence: 'maa-hamad-kitab', art: 'scene:👦|📕' },
+  { word: 'kura', sentence: 'maa-hamad-kura', art: 'scene:👦|⚽' },
+  { word: 'alam', sentence: 'maa-hamad-alam', art: 'scene:👦|🇰🇼' },
+  { word: 'haqiba', sentence: 'maa-hamad-haqiba', art: 'scene:👦|🎒' },
+]
+
+/** «التعبير» (page 220), «أكمل – أقرأ: مع حمد ……»: the picture says which word ends the sentence. */
+function express(word: WordId, extra: Extra): Question {
+  const held = HELD.find((entry) => entry.word === word)!
+  const others = HELD.filter((entry) => entry !== held).map((entry) => entry.word)
+  const dress = (decoys: WordId[]): Dress => ({ options: [wordOption(WORDS[word].text, 'right'), ...decoys.map((id) => wordOption(WORDS[id].text, id))] })
+  return {
+    ...base(`fill-${word}`, 'expression', 'pick', 'express', extra),
+    ...voiced('express'),
+    focus: held.sentence,
+    prompt: `مَعَ حَمَدٍ ${GAP}.`,
+    subject: held.art,
+    ...(dress(others.slice(0, 2)) as Required<Pick<Dress, 'options'>>),
+    answer: 'right',
+    reveal: [clip.sentence(held.sentence)],
+    explain: [clip.sentence(held.sentence)],
+    note: sentenceText(held.sentence),
+    vary: (random) => dress(pickSome(others, 2, random)),
+  }
+}
+
+/** «التعبير» (page 220), «أستبدل باسم حمد اسمي»: the lesson's sentence, with the child's name for Hamad's. */
+function rename(key: string, from: SentenceId, to: SentenceId, picture: ArtRef, extra: Extra): Question {
+  const words = sentenceText(to).split(' ')
+  return {
+    ...base(`name-${key}`, 'expression', 'pick', 'rename', extra),
+    ...voiced('rename', [clip.sentence(from)]),
+    focus: to,
+    prompt: [words[0], GAP, ...words.slice(2)].join(' '),
+    subject: picture,
+    options: [wordOption(WORDS.saud.text, 'right'), wordOption(WORDS.hamad.text, 'hamad'), wordOption('أَمَلَ', 'amal')],
+    answer: 'right',
+    reveal: [clip.sentence(to)],
+    explain: [clip.sentence(to)],
+    note: sentenceText(to),
   }
 }
 
@@ -816,10 +922,11 @@ function pronoun(id: SentenceId, picture: ArtRef, extra: Extra): Question {
 }
 
 /** 6. «أكتب»: write over the grey sentence with a finger. */
-function copy(id: SentenceId, extra: Extra): Question {
+function copy(id: SentenceId, extra: Extra, instruction?: string): Question {
   return {
     ...base(id, 'handwriting', 'trace', 'copy', extra),
     ...voiced('copy', [clip.sentence(id)]),
+    ...(instruction ? { instruction } : {}),
     focus: id,
     text: sentenceText(id),
     answer: sentenceText(id),
@@ -942,15 +1049,157 @@ export const QUESTIONS: Question[] = [
   copy('ana-usaidu', d(40)),
 ]
 
+// ── سعود's edition ────────────────────────────────────────────────────────
+// His card's pages only. Questions shared with the main edition keep their keys; the ones made
+// for him (page 220, and his name in the lesson's sentence) have keys of their own.
+const SAUD_SHARED = new Set([
+  // الفهم والاستيعاب, pages 208–209: the first lesson only
+  'understand:writing',
+  'understand:lesson-1',
+  'understand:hamad-holds',
+  'understand:who-pen',
+  'sentences:same-maa',
+  'sentences:same-hamad',
+  'sentences:same-qalam',
+  'sentences:order-maa-hamad-qalam',
+  'sentences:fill-qalam',
+  'sentences:fill-hamad',
+  'sentences:fill-maa',
+  // الحصيلة اللغوية, page 226 (the card names the plural of بيت)
+  'vocab:plural-bayt',
+  'vocab:plural-bayt-word',
+  'vocab:synonym-askunu',
+  // «أكتب»: pages 209, 236 and 253
+  'handwriting:maa-hamad-qalam',
+  'handwriting:ana-usaidu',
+  'handwriting:nahnu-usra',
+])
+
+/** البلاغة on page 227 is what does not belong (the shapes are page 211); السلامة اللغوية is whole, but for the second lesson's own sentence. */
+const inSaudCard = (question: Question): boolean =>
+  SAUD_SHARED.has(question.key) ||
+  (question.topic === 'rhetoric' && question.format === 'odd-one') ||
+  (question.topic === 'pronouns' && question.key !== 'pronouns:ana-askunu')
+
+const RENAME_THEN_ORDER = 'أستبدل باسم حمد اسمي، ثم أرتب الجملة'
+const RENAME_THEN_WRITE = 'أستبدل باسم حمد اسمي، ثم أعيد كتابة الجملة'
+
+const SAUD_OWN: Question[] = [
+  // التعبير, page 220
+  express('qalam', d(20)),
+  express('kitab', d(25)),
+  express('kura', d(25)),
+  express('alam', d(35)),
+  express('haqiba', d(30)),
+  rename('qalam', 'maa-hamad-qalam', 'maa-saud-qalam', 'scene:🙋‍♂️|✏️', d(35)),
+  rename('kitab', 'maa-hamad-kitab', 'maa-saud-kitab', 'scene:🙋‍♂️|📕', d(35)),
+  order('maa-saud-qalam', d(40), { topic: 'expression', format: 'rename', instruction: RENAME_THEN_ORDER }),
+  copy('maa-saud-qalam', d(35), RENAME_THEN_WRITE),
+]
+
+const SAUD_TOPICS: Topic[] = [
+  { id: 'understand', title: 'الفهم والاستيعاب', card: 'ص ٢٠٨ و٢٠٩', art: ['👦', '✏️'] },
+  { id: 'sentences', title: 'الكلمات والجمل', card: 'أصل – أرتب – أكمل · ص ٢٠٨ و٢٠٩', art: ['🧩', '📝'] },
+  { id: 'expression', title: 'التعبير', card: 'ص ٢٢٠', art: ['📕', '💬'] },
+  { id: 'vocab', title: 'الحصيلة اللغوية', card: 'ص ٢٢٦', art: ['🏘️', '🏠'] },
+  { id: 'rhetoric', title: 'البلاغة', card: 'ص ٢٢٧', art: ['🛏️', '🐴'] },
+  { id: 'pronouns', title: 'السلامة اللغوية', card: 'أنا ونحن · ص ٢٣٦ و٢٥٣', art: ['🙋', '👫'] },
+  { id: 'handwriting', title: 'أكتب بخط جميل', card: 'جمل الدروس', art: ['📒', '✏️'] },
+]
+
+/** One published copy of the site: a Hub quiz with its own lessons, questions and mock test. */
+export interface Edition {
+  id: EditionId
+  quizId: string
+  /** The Hub's name for it. */
+  title: string
+  /** Its page under the site's address. */
+  path: string
+  /** The school card's pages, under the home screen's heading. */
+  pages: string
+  topics: Topic[]
+  questions: Question[]
+  /** The mock test: one question of any of these styles per place, in the paper's order. */
+  test: Format[][]
+  /** Questions in a lesson's round, where it is not the usual eight. */
+  rounds: Partial<Record<TopicId, number>>
+}
+
+export const EDITIONS: Record<EditionId, Edition> = {
+  main: {
+    id: 'main',
+    quizId: QUIZ_ID,
+    title: 'اللغة العربية - الأول الابتدائي',
+    path: '',
+    pages: 'الدرس الأول ص ٢٠٦–٢١١ · الدرس الثاني ص ٢٢٢–٢٢٧ · السلامة اللغوية ص ٢٣٦ و٢٥٣',
+    topics: TOPICS,
+    questions: QUESTIONS,
+    test: [
+      ['completion'],
+      ['scene'],
+      ['question'],
+      ['same'],
+      ['order'],
+      ['fill'],
+      ['plural-pic', 'plural-word'],
+      ['synonym'],
+      ['odd-shape', 'like-shape'],
+      ['odd-one'],
+      ['find'],
+      ['pronoun'],
+      ['pronoun'],
+      ['copy'],
+    ],
+    // Copying a sentence takes a while: a writing round is shorter. The vocabulary pages hold five questions.
+    rounds: { handwriting: 4, vocab: 5 },
+  },
+  saud: {
+    id: 'saud',
+    quizId: 'arabic-grade1-saud',
+    title: 'اللغة العربية - سعود',
+    path: 'saud/',
+    pages: 'الدرس الأول ص ٢٠٨ و٢٠٩ و٢٢٠ · الدرس الثاني ص ٢٢٦ و٢٢٧ و٢٣٦ · الدرس الثالث ص ٢٥٣',
+    topics: SAUD_TOPICS,
+    questions: [...QUESTIONS.filter(inSaudCard), ...SAUD_OWN].sort(
+      (a, b) => SAUD_TOPICS.findIndex((topic) => topic.id === a.topic) - SAUD_TOPICS.findIndex((topic) => topic.id === b.topic),
+    ),
+    test: [
+      ['completion'],
+      ['scene'],
+      ['question'],
+      ['same'],
+      ['order'],
+      ['fill'],
+      ['express'],
+      ['rename'],
+      ['plural-pic', 'plural-word'],
+      ['synonym'],
+      ['odd-one'],
+      ['find'],
+      ['pronoun'],
+      ['pronoun'],
+      ['copy'],
+    ],
+    rounds: { handwriting: 4 },
+  },
+}
+
 /** Cheers for any question. */
-export const CHEERS: Line[] = arLines('cheer')
+export function cheers(edition: EditionId = 'main'): Line[] {
+  return arLines('cheer', edition)
+}
 
 /** Kind words after a wrong choice. */
-export const RETRIES: Line[] = arLines('retry')
+export function retries(edition: EditionId = 'main'): Line[] {
+  return arLines('retry', edition)
+}
+
+export const CHEERS: Line[] = cheers()
 
 const OWN_CHEERS: Record<TopicId, ArGroup> = {
   understand: 'cheer-understand',
   sentences: 'cheer-sentences',
+  expression: 'cheer-sentences',
   vocab: 'cheer-vocab',
   rhetoric: 'cheer-rhetoric',
   pronouns: 'cheer-pronouns',
@@ -963,9 +1212,8 @@ export function ownCheers(question: Pick<Question, 'topic'>): Line[] {
 }
 
 /** The streak cheers, by how many right answers ran. */
-export const STREAKS: Record<number, Line[]> = {
-  3: arLines('streak-3'),
-  5: arLines('streak-5'),
+export function streaks(edition: EditionId = 'main'): Record<number, Line[]> {
+  return { 3: arLines('streak-3', edition), 5: arLines('streak-5', edition) }
 }
 
 export interface AudioCue {
@@ -992,6 +1240,14 @@ export function audioCues(): AudioCue[] {
     ...(Object.keys(STEMS) as StemId[]).map((id) => fs(clip.stem(id), STEMS[id])),
     ...groupCues(ASK_LINES, clip.line),
     ...groupCues(AR_LINES, clip.ar),
+    // The lines one edition says for itself.
+    ...(Object.keys(EDITION_LINES) as EditionId[]).flatMap((edition) =>
+      (Object.keys(AR_LINES) as ArGroup[]).flatMap((group) =>
+        arLines(group, edition)
+          .filter((line) => line.clip.startsWith(`ar/ui/${edition}/`))
+          .map((line) => ({ id: line.clip, text: bare(line.text), voice: 'ar' as const })),
+      ),
+    ),
   ]
 }
 
@@ -1009,14 +1265,14 @@ function questionClips(question: Question): string[] {
 }
 
 /** Every clip a round needs, so it can be loaded before the first question. */
-export function roundClips(questions: Question[]): string[] {
+export function roundClips(questions: Question[], edition: EditionId = 'main'): string[] {
   const moments: ArGroup[] = ['trace-again', 'review', 'retry', 'part-1', 'part-2', 'part-3', 'part-4', 'part-5', 'part-6']
   return [
     ...new Set([
       ...questions.flatMap(questionClips),
-      ...moments.flatMap((group) => arLines(group).map((line) => line.clip)),
-      ...[...CHEERS, ...questions.flatMap(ownCheers), ...Object.values(STREAKS).flat()].map((line) => line.clip),
-      ...[...arLines('done-great'), ...arLines('done-good')].map((line) => line.clip),
+      ...moments.flatMap((group) => arLines(group, edition).map((line) => line.clip)),
+      ...[...cheers(edition), ...questions.flatMap(ownCheers), ...Object.values(streaks(edition)).flat()].map((line) => line.clip),
+      ...[...arLines('done-great', edition), ...arLines('done-good', edition)].map((line) => line.clip),
     ]),
   ]
 }
