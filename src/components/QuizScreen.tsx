@@ -44,6 +44,8 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
   const [said, setSaid] = useState<{ line: Spoken; replay: Cue[] }>({ line: CHEERS[0]!, replay: [] })
   const streak = useRef(0)
   const [confirmExit, setConfirmExit] = useState(false)
+  // The word choice being read aloud: its tile lights up.
+  const [speaking, setSpeaking] = useState<string | null>(null)
   const tileRefs = useRef(new Map<string, HTMLButtonElement>())
   const bodyRef = useRef<HTMLDivElement>(null)
 
@@ -53,7 +55,15 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
   const tone = round.kind === 'test' ? question.topic : round.tone
   const correctOption = question.options.find((option) => option.id === question.answer)
   const revealCues: Cue[] = question.reveal.map((id, n) => ({ clip: id, gap: n === 0 ? 300 : 220 }))
-  const askCues = useMemo<Cue[]>(() => question.ask.map((id, n) => ({ clip: id, gap: n === 0 ? 0 : 160 })), [question])
+  // The question, then each word choice in the order the tiles stand (an edition that reads its choices).
+  const askCues = useMemo<Cue[]>(
+    () => [
+      ...question.ask.map((id, n) => ({ clip: id, gap: n === 0 ? 0 : 160, onStart: () => setSpeaking(null) })),
+      ...options.flatMap((option, n) => (option.clip ? [{ clip: option.clip, gap: n === 0 ? 380 : 260, onStart: () => setSpeaking(option.id) }] : [])),
+    ],
+    [question, options],
+  )
+  const ask = (cues: Cue[]) => void narrator.play(cues).then((finished) => finished && setSpeaking(null))
 
   // Load every clip of the round up front, so no question waits for its audio.
   useEffect(() => {
@@ -67,7 +77,7 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
       ...(slot?.first ? [{ clip: sayLine(`part-${slot.part}` as 'part-1').clip, gap: 300 }] : []),
     ]
     const opening = before.length > 0 ? [...before, { ...askCues[0]!, gap: 500 }, ...askCues.slice(1)] : askCues
-    const timer = window.setTimeout(() => void narrator.play(opening), ASK_DELAY_MS)
+    const timer = window.setTimeout(() => ask(opening), ASK_DELAY_MS)
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the intro plays once, before question one
   }, [askCues, narrator])
@@ -92,11 +102,13 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
   }, [phase])
 
   function replay() {
-    void narrator.play(phase === 'asking' ? askCues : said.replay)
+    if (phase === 'asking') ask(askCues)
+    else void narrator.play(said.replay)
   }
 
   function settle(correct: boolean, chosenId: string, anchor?: HTMLElement | null) {
     setPhase('answered')
+    setSpeaking(null)
     setAttempts((list) => [...list, { questionKey: question.key, chosen: chosenId, correct }])
     // A miss explains the answer: the word, or the sentence it makes.
     const explainCues: Cue[] = explainClips(question).map((id, n) => ({ clip: id, gap: n === 0 ? 300 : 220 }))
@@ -133,6 +145,7 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
     setIndex(index + 1)
     setPhase('asking')
     setChosen(null)
+    setSpeaking(null)
   }
 
   const lastCorrect = attempts.at(-1)?.correct ?? false
@@ -237,7 +250,7 @@ export function QuizScreen({ round, intro = false, onExit, onFinish }: QuizScree
                       <button
                         ref={tileRef(option.id)}
                         type="button"
-                        className={`option ${optionKind(option.art)} ${state}`}
+                        className={`option ${optionKind(option.art)} ${state} ${!answered && speaking === option.id ? 'is-speaking' : ''}`}
                         onClick={() => answer(option)}
                         disabled={answered}
                         aria-label={option.label}

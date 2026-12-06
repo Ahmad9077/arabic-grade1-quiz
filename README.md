@@ -37,6 +37,11 @@ changes: same quiz id, keys, test and clips.
   what Hamad holds, then «أستبدل باسم حمد اسمي» — his name chosen, the sentence ordered, and «مَعَ سُعُودٍ قَلَمٌ.» copied.
 - Maryam speaks to a boy there, with his name now and then: his own greeting, test opening and round endings, and
   cheers and kind words that join the shared ones (`ar/ui/saud/…`). The shared lines speak to every child alike.
+- Where the choices are words, Layla reads each one after the question while its tile lights up (the user's
+  request, 6 December 2026): `readsChoices: true` on the edition makes a round give every word tile its clip
+  (`readChoices` in the catalog; pictures and shapes are not read). The words that only stand among his choices are
+  `CHOICE_WORDS`, recorded as `fs/word/<id>` like the lesson's words. Whisper mishears a single word checked alone:
+  check a new word after a carrier clip. The main edition does not read its choices.
 - Its Hub seed is `integration/seed-arabic-grade1-saud.sql`; it creates no assignments and joins no group.
 - A preview page of it alone: `npm run build:preview && node scripts/make-artifact-page.mjs saud`.
 

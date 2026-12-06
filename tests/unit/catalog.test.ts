@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   AR_LINES,
   ASK_LINES,
+  CHOICE_WORDS,
   EDITIONS,
   FORMATS,
   GAP,
@@ -10,14 +11,17 @@ import {
   QUIZ_ID,
   SENTENCES,
   TOPICS,
+  WORDS,
   arLines,
   audioCues,
   bare,
+  choiceClip,
+  readChoices,
   roundClips,
   type ArGroup,
   type Question,
 } from '../../src/data/catalog'
-import { dressQuestion, practiceSize, questionsFor, scrambleWords } from '../../src/domain/round'
+import { buildPractice, buildTest, dressQuestion, practiceSize, questionsFor, scrambleWords } from '../../src/domain/round'
 import OTHER_QUIZ_LINES from './other-quiz-lines.json'
 
 const DIACRITICS = /[ً-ْٰ]/
@@ -311,5 +315,63 @@ describe('سعود’s edition', () => {
     const all = roundClips(dressed, 'saud')
     for (const id of all) expect(ids.has(id), id).toBe(true)
     expect(all).toEqual(expect.arrayContaining(['ar/ui/saud/cheer-1', 'ar/ui/saud/done-great-1', 'ar/ui/saud/retry-1', 'fs/sentence/maa-saud-qalam']))
+  })
+})
+
+describe('reading the word choices aloud', () => {
+  const saud = EDITIONS.saud
+  const cues = new Map(audioCues().map((cue) => [cue.id, cue]))
+  const draws = (q: Question) => [q, ...Array.from({ length: 30 }, (_, n) => dressQuestion(q, seeded(n + 3)))]
+
+  it('is on for سعود’s edition only', () => {
+    expect(saud.readsChoices).toBe(true)
+    expect(EDITIONS.main.readsChoices).toBe(false)
+  })
+
+  it('gives each word choice of his questions, in any draw, Layla’s clip of that very word', () => {
+    let words = 0
+    for (const q of saud.questions) {
+      for (const draw of draws(q)) {
+        for (const option of readChoices(draw).options) {
+          if (!option.art.startsWith('txt:')) {
+            // Pictures and shapes are not read.
+            expect(option.clip, `${q.key} ${option.id}`).toBeUndefined()
+            continue
+          }
+          words += 1
+          expect(option.clip, `${q.key} ${option.art}`).toBe(choiceClip(option.art.slice(4)))
+          const cue = cues.get(option.clip!)
+          expect(cue?.voice, `${q.key} ${option.art}`).toBe('fs')
+          expect(bare(cue!.text).replace(/\.$/, ''), `${q.key} ${option.art}`).toBe(textOf(option.art))
+          expect(fs.existsSync(`public/audio/${option.clip}.mp3`), option.clip).toBe(true)
+        }
+      }
+    }
+    expect(words).toBeGreaterThan(100)
+  })
+
+  it('reads in every style that has word choices', () => {
+    const read = new Set(saud.questions.filter((q) => readChoices(q).options.some((option) => option.clip)).map((q) => q.format))
+    expect([...read].sort()).toEqual(['express', 'fill', 'find', 'plural-word', 'pronoun', 'question', 'rename', 'same', 'synonym'])
+  })
+
+  it('keeps one clip for one spelling: no two recorded words share their letters', () => {
+    const all = [...Object.values(WORDS), ...Object.values(CHOICE_WORDS)]
+    expect(new Set(all.map((word) => bare(word.text))).size).toBe(all.length)
+    expect(new Set(all.map((word) => word.id)).size).toBe(all.length)
+    expect(choiceClip('أَمَلَ')).toBe('fs/word/amal')
+    expect(choiceClip('بَيْتٌ')).toBe('fs/word/bayt')
+    expect(choiceClip('نَحْلٌ')).toBe('fs/word/nahl')
+    expect(choiceClip('كَبِيرٍ')).toBeUndefined()
+  })
+
+  it('reaches his rounds and his mock test, with the clips loaded for the round, and not the main edition’s', () => {
+    const round = [...saud.topics.flatMap((topic) => buildPractice(topic.id, [], [], seeded(7), saud)), ...buildTest([], [], seeded(9), saud)]
+    const wordTiles = round.flatMap((q) => q.options.filter((option) => option.art.startsWith('txt:')))
+    expect(wordTiles.length).toBeGreaterThan(20)
+    for (const option of wordTiles) expect(option.clip, option.art).toBeTruthy()
+    expect(roundClips(round, 'saud')).toEqual(expect.arrayContaining(wordTiles.map((option) => option.clip!)))
+    const main = [...EDITIONS.main.topics.flatMap((topic) => buildPractice(topic.id, [], [], seeded(7), EDITIONS.main)), ...buildTest([], [], seeded(9), EDITIONS.main)]
+    expect(main.some((q) => q.options.some((option) => option.clip))).toBe(false)
   })
 })

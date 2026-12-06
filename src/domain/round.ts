@@ -1,4 +1,4 @@
-import { EDITIONS, FORMATS, PART_TITLES, type Edition, type Format, type Option, type Question, type Random, type TopicId } from '../data/catalog'
+import { EDITIONS, FORMATS, PART_TITLES, readChoices, type Edition, type Format, type Option, type Question, type Random, type TopicId } from '../data/catalog'
 import { EDITION } from '../edition'
 import { shuffle } from './variety'
 import { voiceQuestion } from './voice'
@@ -63,7 +63,7 @@ export function buildPractice(
   edition: Edition = EDITION,
 ): Question[] {
   const chosen = orderQuestions(questionsFor(topic, edition), preferredKeys, recentKeys, random).slice(0, practiceSize(topic, edition))
-  return dressRound(spreadFocus(chosen), random)
+  return dressRound(spreadFocus(chosen), random, edition)
 }
 
 export function buildTest(
@@ -81,18 +81,21 @@ export function buildTest(
     const pick = ordered.find((question) => !question.focus || !seen.has(question.focus)) ?? ordered[0]
     if (pick) chosen.push(pick)
   }
-  return dressRound(chosen, random)
+  return dressRound(chosen, random, edition)
 }
 
-/** Each question's draw and its turn of Maryam's lines, never the same line twice in a round. */
-function dressRound(questions: Question[], random: Random): Question[] {
+/**
+ * Each question's draw and its turn of Maryam's lines, never the same line twice in a round.
+ * An edition that reads its choices gets each word choice's clip.
+ */
+function dressRound(questions: Question[], random: Random, edition: Edition): Question[] {
   const said = new Map<string, number[]>()
   return questions.map((question) => {
     const dressed = dressQuestion(question, random)
     const before = said.get(dressed.lines) ?? []
     const voiced = voiceQuestion(dressed, random, before)
     said.set(dressed.lines, [...before, Number(voiced.ask.at(-1)!.split('-').at(-1)) - 1])
-    return voiced
+    return edition.readsChoices ? readChoices(voiced) : voiced
   })
 }
 

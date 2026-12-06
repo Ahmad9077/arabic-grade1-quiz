@@ -69,6 +69,8 @@ export interface Option {
   art: ArtRef
   /** Accessible name. */
   label: string
+  /** A word choice read aloud while its tile lights up, in an edition that reads its choices. */
+  clip?: string
 }
 
 /** A clip, or one of Maryam's connecting lines (a round picks which of its variants). */
@@ -171,6 +173,24 @@ export const WORDS = {
 } as const satisfies Record<string, Word>
 
 export type WordId = keyof typeof WORDS
+
+/**
+ * Words that only stand among the choices of سعود's questions (a look-alike, another name, another
+ * verb). His edition reads every word choice aloud, so these are recorded too.
+ */
+export const CHOICE_WORDS = {
+  anas: { id: 'anas', text: 'أَنَسٍ', spoken: 'أَنَس' },
+  maan: { id: 'maan', text: 'مَعًا', spoken: 'مَعًا' },
+  hamid: { id: 'hamid', text: 'حَامِدٍ', spoken: 'حَامِد' },
+  banat: { id: 'banat', text: 'بَنَاتٌ', spoken: 'بَنَات' },
+  alabu: { id: 'alabu', text: 'أَلْعَبُ', spoken: 'أَلْعَبُ' },
+  aktubu: { id: 'aktubu', text: 'أَكْتُبُ', spoken: 'أَكْتُبُ' },
+  arsumu: { id: 'arsumu', text: 'أَرْسُمُ', spoken: 'أَرْسُمُ' },
+  anta: { id: 'anta', text: 'أَنْتَ', spoken: 'أَنْتَ' },
+  naht: { id: 'naht', text: 'نَحْتٌ', spoken: 'نَحْت' },
+  lahn: { id: 'lahn', text: 'لَحْنٌ', spoken: 'لَحْن' },
+  nahl: { id: 'nahl', text: 'نَحْلٌ', spoken: 'نَحْل' },
+} as const satisfies Record<string, Word>
 
 export interface Sentence {
   id: string
@@ -1123,6 +1143,8 @@ export interface Edition {
   test: Format[][]
   /** Questions in a lesson's round, where it is not the usual eight. */
   rounds: Partial<Record<TopicId, number>>
+  /** Layla reads each word choice aloud after the question, while its tile lights up. */
+  readsChoices: boolean
 }
 
 export const EDITIONS: Record<EditionId, Edition> = {
@@ -1152,6 +1174,7 @@ export const EDITIONS: Record<EditionId, Edition> = {
     ],
     // Copying a sentence takes a while: a writing round is shorter. The vocabulary pages hold five questions.
     rounds: { handwriting: 4, vocab: 5 },
+    readsChoices: false,
   },
   saud: {
     id: 'saud',
@@ -1181,7 +1204,25 @@ export const EDITIONS: Record<EditionId, Edition> = {
       ['copy'],
     ],
     rounds: { handwriting: 4 },
+    // The user's request, 6 December 2026: where the choices are words, read them to him.
+    readsChoices: true,
   },
+}
+
+// ── Reading the word choices aloud ────────────────────────────────────────
+/** Layla's clip of a word choice, by its letters: the same word with another ending is the same clip. */
+export function choiceClip(text: string): string | undefined {
+  const word = [...Object.values(WORDS), ...Object.values(CHOICE_WORDS)].find((entry) => bare(entry.text) === bare(text))
+  return word ? `fs/word/${word.id}` : undefined
+}
+
+/** The question with its word choices read aloud: pictures and shapes stay silent. */
+export function readChoices(question: Question): Question {
+  const read = (option: Option): Option => {
+    const said = option.art.startsWith('txt:') ? choiceClip(option.art.slice(4)) : undefined
+    return said ? { ...option, clip: said } : option
+  }
+  return { ...question, options: question.options.map(read) }
 }
 
 /** Cheers for any question. */
@@ -1235,6 +1276,7 @@ export function audioCues(): AudioCue[] {
   const fs = (id: string, text: string): AudioCue => ({ id, text, voice: 'fs' })
   return [
     ...(Object.keys(WORDS) as WordId[]).map((id) => fs(clip.word(id), `${WORDS[id].spoken}.`)),
+    ...Object.values(CHOICE_WORDS).map((word) => fs(`fs/word/${word.id}`, `${word.spoken}.`)),
     ...(Object.keys(SHAPES) as ShapeKind[]).map((kind) => fs(clip.shape(kind), `${SHAPES[kind].spoken}.`)),
     ...(Object.keys(SENTENCES) as SentenceId[]).map((id) => fs(clip.sentence(id), SENTENCES[id].text)),
     ...(Object.keys(STEMS) as StemId[]).map((id) => fs(clip.stem(id), STEMS[id])),
@@ -1258,7 +1300,7 @@ export function lineClips(group: LineGroup): string[] {
 
 /** Every clip a question can play in any of its draws, with any of its lines. */
 function questionClips(question: Question): string[] {
-  const clips = [...question.ask, ...question.reveal]
+  const clips = [...question.ask, ...question.reveal, ...question.options.flatMap((option) => (option.clip ? [option.clip] : []))]
   clips.push(...lineClips(question.lines))
   for (const item of question.explain) clips.push(...(typeof item === 'string' ? [item] : arLines(item.line).map((line) => line.clip)))
   return clips

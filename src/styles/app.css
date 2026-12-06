@@ -1119,11 +1119,12 @@ p {
 }
 
 
+/* The word being read aloud: lit, and kept inside the paper box on a phone. */
 .option.is-speaking {
-  transform: scale(1.05);
+  transform: scale(1.02);
   border-color: var(--deep);
   background: var(--tint);
-  box-shadow: 0 6px 0 var(--deep), 0 0 0 6px var(--tone);
+  box-shadow: 0 6px 0 var(--deep), 0 0 0 4px var(--tone);
 }
 
 .option.is-correct {

@@ -906,6 +906,18 @@
       "durationMs": 958,
       "bytes": 8193
     },
+    "fs/word/aktubu": {
+      "text": "أَكْتُبُ.",
+      "hash": "8418310489d23265",
+      "durationMs": 883,
+      "bytes": 7566
+    },
+    "fs/word/alabu": {
+      "text": "أَلْعَبُ.",
+      "hash": "cfac6daf18ec0a76",
+      "durationMs": 860,
+      "bytes": 7357
+    },
     "fs/word/alam": {
       "text": "عَلَم.",
       "hash": "f63205ab874d6828",
@@ -924,17 +936,41 @@
       "durationMs": 669,
       "bytes": 5894
     },
+    "fs/word/anas": {
+      "text": "أَنَس.",
+      "hash": "79306566d9e62db4",
+      "durationMs": 792,
+      "bytes": 6939
+    },
+    "fs/word/anta": {
+      "text": "أَنْتَ.",
+      "hash": "f37e79aed5881c23",
+      "durationMs": 760,
+      "bytes": 6730
+    },
     "fs/word/aqlam": {
       "text": "أَقْلَام.",
       "hash": "6f4c089f083a5faa",
       "durationMs": 996,
       "bytes": 8611
     },
+    "fs/word/arsumu": {
+      "text": "أَرْسُمُ.",
+      "hash": "098a35f5926d62e4",
+      "durationMs": 889,
+      "bytes": 7775
+    },
     "fs/word/askunu": {
       "text": "أَسْكُنُ.",
       "hash": "0265bc8cbe687059",
       "durationMs": 918,
       "bytes": 7984
+    },
+    "fs/word/banat": {
+      "text": "بَنَات.",
+      "hash": "6970b308aa469e54",
+      "durationMs": 994,
+      "bytes": 8611
     },
     "fs/word/baydawi": {
       "text": "بَيْضَاوِيّ.",
@@ -972,6 +1008,12 @@
       "durationMs": 837,
       "bytes": 7357
     },
+    "fs/word/hamid": {
+      "text": "حَامِد.",
+      "hash": "d28e1795f6bebb3d",
+      "durationMs": 960,
+      "bytes": 8193
+    },
     "fs/word/haqiba": {
       "text": "حَقِيبَة.",
       "hash": "11251a4bdc9f8804",
@@ -990,11 +1032,23 @@
       "durationMs": 878,
       "bytes": 7566
     },
+    "fs/word/lahn": {
+      "text": "لَحْن.",
+      "hash": "9acf041ae2ea8de3",
+      "durationMs": 827,
+      "bytes": 7148
+    },
     "fs/word/maa": {
       "text": "مَعْ.",
       "hash": "fd3c9c780442ecb9",
       "durationMs": 690,
       "bytes": 6103
+    },
+    "fs/word/maan": {
+      "text": "مَعًا.",
+      "hash": "825b4d9d57d34730",
+      "durationMs": 753,
+      "bytes": 6521
     },
     "fs/word/murabba": {
       "text": "مُرَبَّع.",
@@ -1014,11 +1068,23 @@
       "durationMs": 1109,
       "bytes": 9447
     },
+    "fs/word/nahl": {
+      "text": "نَحْل.",
+      "hash": "3234a33ec565b44c",
+      "durationMs": 896,
+      "bytes": 7775
+    },
     "fs/word/nahnu": {
       "text": "نَحْنُ.",
       "hash": "9c1a0fbf2dcd3b64",
       "durationMs": 844,
       "bytes": 7357
+    },
+    "fs/word/naht": {
+      "text": "نَحْت.",
+      "hash": "2afdc84c8a149aa8",
+      "durationMs": 1200,
+      "bytes": 10074
     },
     "fs/word/qalam": {
       "text": "قَلَم.",

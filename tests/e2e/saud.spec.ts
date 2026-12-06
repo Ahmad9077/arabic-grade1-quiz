@@ -91,3 +91,48 @@ test('production build asks the Hub guard for سعود’s own quiz', async ({ p
   expect(await page.evaluate(() => (window as unknown as { __guardQuizId: string }).__guardQuizId)).toBe('arabic-grade1-saud')
   await expect(page.locator('.preview-badge')).toHaveCount(0)
 })
+
+test('his page reads the word choices aloud, each tile lighting up in its turn', async ({ page }) => {
+  test.setTimeout(60_000)
+  const audio: string[] = []
+  page.on('request', (req) => {
+    const { pathname } = new URL(req.url())
+    if (pathname.endsWith('.mp3')) audio.push(pathname)
+  })
+  await start(page, '/saud/')
+  // «السلامة اللغوية»: every question there has word choices («أنا», «نحن» and their look-alikes).
+  await page.locator('.topic-card[data-topic="pronouns"]').click()
+  const { section } = await current(page, false)
+  const tiles = await section.locator('.option.option-text').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-option')))
+  expect(tiles.length).toBeGreaterThanOrEqual(2)
+  // After the question, every tile takes its turn, and none stays lit.
+  const lit = new Set<string>()
+  await expect
+    .poll(
+      async () => {
+        for (const id of await page.locator('.option.is-speaking').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-option') ?? ''))) lit.add(id)
+        return lit.size
+      },
+      { timeout: 30_000, intervals: [100] },
+    )
+    .toBe(tiles.length)
+  await expect(page.locator('.option.is-speaking')).toHaveCount(0, { timeout: 10_000 })
+  expect(audio.filter((path) => path.startsWith('/audio/fs/word/')).length).toBeGreaterThanOrEqual(2)
+  // A tap while a word is being read answers at once and ends the reading.
+  await page.locator('.speaker-button').first().click()
+  await expect(page.locator('.option.is-speaking')).toHaveCount(1, { timeout: 15_000 })
+  await answer(page, true)
+  await expect(page.locator('.option.is-speaking')).toHaveCount(0)
+})
+
+test('the main page does not read its word choices', async ({ page }) => {
+  await start(page)
+  await page.locator('.topic-card[data-topic="pronouns"]').click()
+  await current(page, false)
+  let lit = 0
+  for (let n = 0; n < 40; n += 1) {
+    lit += await page.locator('.option.is-speaking').count()
+    await page.waitForTimeout(150)
+  }
+  expect(lit).toBe(0)
+})
