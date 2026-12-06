@@ -43,6 +43,8 @@ changes: same quiz id, keys, test and clips.
 ## Status
 Published 29 November 2026 after the family’s approval: live on the Hub at https://haya-nt3lm.com/arabic-grade1-quiz/ (it replaced the second test). Not assigned to any account.
 
+سعود's edition was published 6 December 2026 after the family’s approval, at https://haya-nt3lm.com/arabic-grade1-quiz/saud/ (Hub quiz `arabic-grade1-saud`, migration 038).
+
 ## Development
 ```bash
 npm install
